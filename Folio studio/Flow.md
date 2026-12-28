@@ -1,0 +1,64 @@
+# Editing and handoff
+
+persist writes the draft and queues an IndexedDB save. Save progress writes immediately. startStudio restores the newest available draft before rendering. Export JSON downloads a portable file. Browser storage belongs to this browser and file address and can be removed by clearing site data.
+
+Restoration reads folio.restored.1 first. On its first run it loads recent pages from folio.home.2 and replaces Home with the earlier folio.ppt.1 or folio.studio.1 Home. These source drafts remain untouched.
+
+Home uses folio.home.2 storage. Earlier draft restores the previous PPT or original editor draft without deletion. Activity opens the chart controls. activity renders Skyline or Calendar from saved daily counts, using labeled sample data when none exists. Import accepts an array of date/count objects and stores it in Save design. The current template is a fixed desktop canvas.
+
+Home → Design → Headphone cat sets the saved movement mode. draw calls mountCat after layout. Preview runs tick for walking and rests, avoid for pointer proximity and react for clicks. stopCat removes the animation and listeners on page changes.
+
+New PPT template restores the four starter pages. Earlier draft reads the original browser draft. Save design before switching. Select a post or project and scroll the Design panel for details. Use ## at the start of a line for headings. Preview expands posts in place and opens project details above the list. Duplicate a Role to add a connected branch. Double-click the SD portrait or activity graph to replace it.
+
+Open index.html in Chrome. Select a thumbnail, then drag an object or double-click text. Choose References to attach screenshots or paste feature notes. Preview opens the visitor view. Escape returns to editing.
+
+sheet renders the canvas and thumbnails. panel binds controls to the selected element. record stores undo snapshots. persist saves a browser draft. Save design downloads all pages and images. Open restores a saved JSON file. Review private references before sharing the file.
+
+## 2026-12-27 · M1
+
+Use the [app setup](app/README.md) for the new local Worker. The root prototype remains independent.
+T02 starts with the session guard. Denied requests never reach a workspace.
+T03 opens the private list, submits a named design once and reads its head. Retry the identical request after interruption.
+T33 redirects a fresh development browser to /local while API requests still require identity.
+T34 uses Tab and Enter to pick a local account, verifies it and returns to the private workspace.
+
+T05 validates the full snapshot, stages its private bytes and commits the head, history entry and receipt together. Retry the same request after uncertainty. Compare both copies on a stale head.
+T04 opens My designs → Start blank → enter a design name → Create design. The Folio Studio mark returns to My designs.
+T35 returns directly to the active bound workspace after verification. A pending invitation can bind once.
+T36 keeps a saved card clickable after the thumbnail request fails.
+T06 choose Add text → type → Enter. Double-click or Edit text to revise. After reopening the design choose a local copy or the cloud head.
+T37 initializes the protected shell before loading private documents over the API.
+
+T08 reserves an upload, resumes missing chunks and validates the finished image. Insert its exact manifest entry only after completion. Never use original bytes for visitor delivery.
+T07 Ctrl/Cmd+S or Save progress finishes typing and flushes pending edits. Only the latest acknowledgment displays Cloud saved. Sign in to sync requires a verified original session.
+T38 opens References for the selection, records inputs and switches target with selection.
+T10 adds a page, names a section, then links to it through the Button inspector. Preview tests both directions.
+T12 begins at a saved revision, creates a private visitor review and records both inspections.
+T09 uses Image → choose file → Insert image. Reopen local work after interruptions, then retry sync. Select an image and press Enter to change it. Cancel preserves the original.
+
+T25 open retained snapshot → preview a design or page → inspect differences → cancel or confirm the digest. Read the new revision on success. The previous head is checkpointed. A stale base requires another preview.
+T11 opens Preview on the current page. Select a size or enter a width, test links, then escape the menu and preview to resume editing.
+
+T26 open Compare versions → inspect both branches → keep both or protect the replaced copy. A second race reloads differences. Escape returns to the same editor.
+
+T13 Review freezes a candidate → pass desktop and phone → request POST P/exports → poll GET P/exports/:id until ready → GET ?download=1. The service packages after the response through the request execution context, validates relative files, anchors and media digests, and streams only a verified private ZIP. Missing checks or a stale head returns a review conflict; DELETE cancels a preparing job without touching project state; expiry removes staged bytes and pins lazily.
+T14 opens Review, saves, checks two widths, prepares an archive and downloads the verified site. Subsequent edits require a new review.
+T39 refreshes the existing archive job when cancellation arrives after completion.
+
+- T17 · M1 local editor supports semantic text, selected emphasis and destinations. Deselect → Site style → Apply changes the base. Use site style removes a block override. Chromium checked saved and offline HTML output.
+
+- T18 · Select an object → drag its grip to a marked edge or open Move to with Enter → choose a destination → verify the new reading order in Layers and the narrow result in Preview. Undo reverses one move.
+
+- T16 · Pages → select a thumbnail or section → Design → preview a change of address, Home, destination or deletion. Repair collisions, retarget or remove links, confirm once, then Undo or Preview to verify. Copies start outside navigation as drafts.
+
+- T19 · Select a section in Layers → Design → Grid → set Gap and Minimum card width. Select an image → adjust the frame and focal point → Apply frame → compare the phone view in Review.
+
+- T20 · Freeform group → add or move layers → position and order → preview ungroup or Undo. Editor-only names and locks stay out of the visitor projection. Verified in local Chromium.
+
+- T23 · My designs → Writing → preview Home, Writing and the sample article → name and create. Select and replace sample items, include approved ones, then use the parent page inspector to add dated entries. Review lists only included entries. Read each extracted article and follow Back to return without scripts.
+
+- T21 · Select Phone layout, choose Auto, Stack or Arrange, then adjust scoped fields or reset. Shared fit logic runs in Preview, Review and offline ZIP. Script-free pages start stacked.
+
+- T22 · Project → New project → Edit content → include on this page → duplicate to another page. Select the copy → Link content → compare → confirm. Unlink or remove a placement without deleting the source.
+
+- T24 · Review → scan seven widths → Fix in editor → repair selected object → Return to Review → save and rescan → confirm desktop/phone → prepare website ZIP. Warnings permit continuation. Failed scans expose retry.

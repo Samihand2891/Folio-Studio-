@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict'
+import {actor,button,launch,origin} from './helpers.mjs'
+import {client,db} from '../workers/client.mjs'
+
+const workspace='structure-'+crypto.randomUUID()
+const probe=()=>fetch(origin+'/api/session',{headers:{cookie:'folio-local=C'}})
+assert.equal((await probe()).status,403,'Run separately from other C fixture tests')
+const browser=await launch()
+try{
+ db(`INSERT INTO memberships(workspace_id,issuer,email) VALUES ('${workspace}','local','c@example.invalid')`)
+ const c=await client('C')
+ const title='A portfolio in progress'
+ const section=(id,text,children,anchor)=>({id,kind:'section',text,anchor,children,state:'included',layout:{}})
+ const link=(id,text,pageId,sectionId)=>({id,kind:'link',text,children:[],state:'included',layout:{},link:{kind:'page',pageId,sectionId}})
+ const document={
+   version:2,site:{title,homeId:'home',pageIds:['home','work','blog','notes'],navigation:['home','work','blog'],theme:{}},
+   pages:{
+     home:{id:'home',name:'Home',slug:'home',state:'included',sections:['intro']},
+     work:{id:'work',name:'Work',slug:'work',state:'included',sections:['projects']},
+     blog:{id:'blog',name:'Blog',slug:'blog',state:'included',sections:[]},
+     notes:{id:'notes',name:'Notes',slug:'notes',parentId:'blog',state:'included',sections:[]}
+   },
+   nodes:{
+     intro:section('intro','Intro',['jump','read'],'projects'),
+     jump:link('jump','See projects','work','projects'),
+     read:link('read','Read blog','notes'),
+     projects:section('projects','Projects',['title','self'],'projects'),
+     title:{id:'title',kind:'heading',text:'Project archive',children:[],state:'included',layout:{}},
+     self:link('self','Jump to archive','work','projects')
+   },records:{},assets:{},private:{projects:{notes:'PRIVATE_STRUCTURE'}}
+ }
+ const {projectId}=await c('POST','/projects',{title,document,mutationId:crypto.randomUUID()})
+ const page=await browser.newPage({viewport:{width:1440,height:900}})
+ page.setDefaultTimeout(8000)
+ await actor(page,'C')
+ await button(page,/A portfolio in progress/).click()
+ await page.getByLabel('Home canvas').waitFor()
+ assert.equal(await button(page,'Delete page').isDisabled(),true)
+ await button(page,'Open page Work').click()
+ await button(page,'Projects').click()
+ await button(page,'Move to page').click()
+ const move=page.getByRole('dialog',{name:'Move section · Projects'})
+ await move.getByRole('alert').waitFor()
+ await move.getByRole('button',{name:'Use available section address'}).click()
+ await page.screenshot({path:'evidence/t16-desktop.png'})
+ await move.getByRole('button',{name:'Move section',exact:true}).click()
+ await page.getByLabel('Home canvas').getByRole('heading',{name:'Project archive'}).waitFor()
+ await button(page,'Undo').click()
+ await page.getByLabel('Work canvas').getByRole('heading',{name:'Project archive'}).waitFor()
+ await button(page,'Redo').click()
+ await page.getByLabel('Home canvas').getByRole('heading',{name:'Project archive'}).waitFor()
+ await button(page,'Preview').click()
+ const preview=page.getByRole('dialog',{name:'Draft preview'})
+ assert.equal(await preview.getByRole('link',{name:'See projects'}).getAttribute('href'),'#projects-2')
+ await preview.getByRole('link',{name:'See projects'}).click()
+ assert(await preview.getByRole('heading',{name:'Project archive'}).evaluate(el=>el===document.activeElement))
+ await button(page,'Exit preview').click()
+ await button(page,'Open page Work').click()
+ await page.getByLabel('Page name',{exact:true}).last().fill('Selected work')
+ await page.getByLabel('Page name',{exact:true}).last().press('Enter')
+ await page.getByLabel('Selected work canvas').waitFor()
+ await button(page,'Change address').click()
+ const address=page.getByRole('dialog',{name:'Change address · Selected work'})
+ await address.getByRole('textbox',{name:'Page address'}).fill('blog')
+ await address.getByRole('alert').waitFor()
+ assert.equal(await address.getByRole('button',{name:'Apply address'}).isDisabled(),true)
+ await address.getByRole('button',{name:'Cancel'}).click()
+ await page.waitForFunction(()=>document.activeElement?.textContent==='Change address')
+ await button(page,'Open page Home').click()
+ await button(page,'Duplicate page').click()
+ await page.getByLabel('Home copy canvas').waitFor()
+ assert.equal(await page.getByLabel('Include in website').isChecked(),false)
+ assert.equal(await page.getByLabel('Show in navigation').isChecked(),false)
+ await button(page,'Preview').click()
+ assert.equal(await preview.getByRole('link',{name:'Jump to archive'}).getAttribute('href'),'#projects-2')
+ await button(page,'Exit preview').click()
+ await button(page,'Undo').click()
+ await button(page,'Open page Blog').click()
+ await button(page,'Delete page').click()
+ const deletion=page.getByRole('dialog',{name:'Delete page · Blog'})
+ await deletion.getByText(/Also removes nested pages Notes/).waitFor()
+ await deletion.getByText('Home · Read blog').waitFor()
+ await page.keyboard.press('Escape')
+ await page.waitForFunction(()=>document.activeElement?.textContent==='Delete page')
+ await button(page,'Delete page').click()
+ await deletion.getByLabel('Replacement destination').selectOption({label:'Home · Projects'})
+ await deletion.getByRole('button',{name:'Retarget and delete'}).click()
+ await page.getByLabel('Home canvas').waitFor()
+ assert.equal(await button(page,'Open page Notes').count(),0)
+ await button(page,'Undo').click()
+ await page.getByLabel('Blog canvas').waitFor()
+ await page.waitForFunction(()=>document.activeElement?.dataset.pageThumb==='blog')
+ await button(page,'Open page Notes').waitFor()
+ await button(page,'Redo').click()
+ await button(page,/Add page/).click()
+ await page.getByRole('dialog').getByLabel('Page name').fill('Photos')
+ await button(page,'Create page').click()
+ await button(page,'Move earlier').click()
+ await button(page,'Set as Home').click()
+ await button(page,'Set Home').click()
+ assert.equal(await button(page,'Delete page').isDisabled(),true)
+ await button(page,'Undo').click()
+ await button(page,'Button').click()
+ await page.getByLabel('Link type').selectOption('external')
+ await page.getByLabel('Website address').fill('http://example.invalid')
+ await button(page,'Apply link').click()
+ await page.getByRole('alert').filter({hasText:/https:/}).waitFor()
+ await page.getByLabel('Website address').fill('https://example.invalid')
+ await button(page,'Apply link').click()
+ await button(page,'Save progress').click()
+ await page.getByText('Cloud saved',{exact:true}).waitFor()
+ const saved=(await c('GET','/projects/'+projectId)).document
+ assert.equal(saved.site.homeId,'home')
+ assert.equal(saved.pages[saved.site.pageIds[1]].name,'Photos')
+ assert.equal(saved.nodes.read.link.sectionId,'projects')
+ assert.equal(Object.values(saved.nodes).find(n=>n.link?.kind==='external').link.url,'https://example.invalid')
+ await page.reload()
+ await button(page,/A portfolio in progress/).click()
+ await button(page,'Preview').click()
+ await button(page,'Phone').click()
+ const linkToProjects=preview.getByRole('link',{name:'Read blog'})
+ assert.equal(await linkToProjects.getAttribute('href'),'#projects-2')
+ await linkToProjects.click()
+ await page.screenshot({path:'evidence/t16-phone.png'})
+ console.log('T16 move, collision repair, copy, delete, restore, focus, reorder, Home, validation and reopen passed')
+}finally{
+ await browser.close()
+ db(`UPDATE memberships SET active=0,subject=NULL,email='${workspace}@example.invalid' WHERE workspace_id='${workspace}' AND issuer='local'`)
+ assert.equal((await probe()).status,403)
+}

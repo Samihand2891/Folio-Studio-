@@ -1,0 +1,13 @@
+.text-composer{display:grid;gap:8px;min-width:0}
+.text-composer textarea{padding:0;border:0;background:transparent;border-radius:0;min-height:1.5em}
+.inline-tools,.type-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.studio .inline-tools button{padding:4px 9px;font-size:12px}
+.studio .inline-tools button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.inline-destination{padding:10px;background:#faf9fd;border:1px solid var(--line);border-radius:8px}
+.type-settings,.site-style>div{display:grid;gap:9px;min-width:0}
+.type-settings select,.type-settings input{width:100%;min-width:0}
+.type-settings .type-color{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.type-settings .type-color input{width:40px;height:32px;padding:3px}
+.site-style{padding-top:11px;margin-top:6px;border-top:1px solid var(--line)}
+.site-style summary{cursor:pointer;font-weight:600}
+.site-style[open]>div{margin-top:11px}

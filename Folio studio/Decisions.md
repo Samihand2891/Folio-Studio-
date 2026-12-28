@@ -1,0 +1,67 @@
+# Design decisions
+
+Save progress stores the full document and embedded images in IndexedDB within the current browser. Export remains an optional portable backup. GitHub statistics use actual imported counts or explicitly labeled sample data. Coding-time and editor statistics were replaced with contribution-derived metrics because no coding-time data is connected.
+
+User rejected the Home layout overwrite and skyline chart. Restore the earlier user-edited Home on first load using the existing browser draft, while retaining recent edits to other pages. Store subsequent edits separately without deleting older drafts.
+
+Home follows the compact editorial arrangement of 5iri.me and maanastyagi.com. About Me stays explicitly unfinished. The contribution skyline is inspired by github/gh-skyline. The sample period is fixed and labeled. Actual imported daily counts determine chart heights and totals. Browser tokens are unnecessary for this editor template. Live GitHub refresh belongs to the hosted implementation.
+
+The headphone cat is an original inline SVG inspired by the supplied drawing. It stays still and ignores clicks during editing. Preview uses wandering, retreat, sitting, sleeping and click responses inspired by maanastyagi.com. Reduced motion keeps it still.
+
+The PowerPoint starter uses its own browser storage key to preserve previous drafts. GitHub activity is an editable illustration until connected to live data. Ask an agent remains reserved. Project details use a dialog so closing it preserves scroll position.
+
+The editor runs locally, separate from the portfolio repository. A fixed 960px canvas preserves placement during editing. Responsive layouts belong to the later site build. Embedded WebP images keep the handoff portable. Reference code remains plain text.
+
+## Standing direction for portfolio builds
+
+Use the Folio layout for content, hierarchy and placement. During implementation, also review Sammihan’s page references, screenshots, templates, source code and links. Adapt the requested typography, spacing, colors, components and interactions to his profile and to mobile screens. Treat the editor’s default styling as provisional. Distinguish visible details from inferred motion.
+
+For Hire Me, use the supplied screenshot from [the reference portfolio](https://www.theguyshetoldyounottoworryabout.com/) as a visual guide. Pair a short introduction and selectively bolded phrases with a branching role diagram. In dark mode use a near-black background, white heading, muted body, rounded luminous outlines and thin connectors with orange, teal and violet highlights. Use Sammihan’s own roles in ASIC design and verification, LLM inference and accelerator architecture, and ML engineering unless his later design changes them.
+
+## 2026-12-27 · Local M1 implementation
+
+See [implementation choices](design-decisions.md) for reversible defaults. Use the 14.x adapter with Wrangler-based local bindings. Revisit the SVGO dependency advisories before staging.
+T02 binds invitations once, using a local-only synthetic identity in development.
+T03 uses UUID creation receipts scoped to the actor and workspace. Asset-free starter bodies only until verified media support.
+T33 isolates the test entry route from hosted authentication.
+T34 uses equal-weight A and B controls, available only to local development.
+
+T05 keeps acknowledgements by actor, workspace, project and mutation. A replay returns the saved version even when newer edits exist.
+T04 uses a name dialog before creating Blank. A shared device clears the current view at sign-out.
+T35 retains the original invitation binding even if the verified address changes.
+T36 keeps workspace sketches independent of the full visitor preview.
+T06 groups typing into one undo while preserving every local input in a separate FolioStudio.beta database.
+T37 limits framework inline script authorization to two application-owned shells.
+
+T08 retains the source separately from a checked WebP display variant. Keep reference assets private. Confirm remote Images service behavior and pricing before staging.
+T07 keeps local and remote save indicators independent. Every cloud retry verifies the original creator and workspace.
+T38 keeps pasted URLs as inert private text. No external loading.
+T10 separates menu membership, page inclusion, display name and address.
+T12 projects the pinned revision deterministically and disables confirmation when its fingerprint changes.
+T09 persists local image blobs in the scoped outbox. Server revisions contain verified asset IDs only.
+
+T25 binds a replacement to the previewed content and current head. A changed linked record receives a local copy during page restore. See [implementation choices](design-decisions.md).
+T11 uses container width for site layout and separate magnification for viewing. Classic-script menu controls enhance links in the packaged site.
+
+T26 makes Keep both the primary conflict action. Consent and a complete private backup protect local work before switching to the cloud version.
+T13 downloads website ZIPs only from a reviewed head with both device checks, using frozen relative routes, verified display media, private staged bytes and a 24-hour expiry. Archive names and paths never come from uploaded filenames, and no hosting handle or live pointer is created. See [implementation choices](design-decisions.md) for the visitor-descriptor and cleanup tradeoffs.
+T14 uses a visitor preview and checklist inside one dialog. Phone and desktop each have a confirmation.
+T39 uses the API error code to distinguish a completed cancellation race from a stale review.
+
+- T17 · M1 local editor supports semantic text, selected emphasis and destinations. Deselect → Site style → Apply changes the base. Use site style removes a block override. Chromium checked saved and offline HTML output.
+
+- T18 · M1 uses measured edge zones, an explicit drag grip and the same validated move command for keyboard and pointer. Center drops request a choice.
+
+- T16 · Keep page order independent of menu order. Resolve links by ID until rendering and copy internal targets to their new IDs. Keep a removed button as an unresolved object for repair.
+
+- T19 · Preserve source images and use a bounded placement frame. A loading image takes the same space as its decoded result. Focal point percentages stay local to each placement.
+
+- T20 · Freeform group → add or move layers → position and order → preview ungroup or Undo. Editor-only names and locks stay out of the visitor projection. Verified in local Chromium.
+
+- T23 · Generate each list from dated child pages. A page name supplies its entry title. Existing page IDs resolve the list and return links. Keep sample inclusion explicit, including after an edit.
+
+- T21 · Select Phone layout, choose Auto, Stack or Arrange, then adjust scoped fields or reset. Shared fit logic runs in Preview, Review and offline ZIP. Script-free pages start stacked.
+
+- T22 · Place projects as explicit drafts. Preserve displaced content in Unused projects when linking and make an independent record for each duplicate or unlink. Give each placement a separate crop, destination and summary visibility.
+
+- T24 · Use the same visitor renderer in an isolated shadow tree for private measurements. Preserve uncertain overlap as a warning. Fix selects the object and keeps a return to a fresh Review; a failed scan cannot approve website output.

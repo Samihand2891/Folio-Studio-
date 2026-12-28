@@ -1,0 +1,39 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "typecheck": "astro check",
+    "test": "tsx --test tests/contracts/*.test.ts",
+    "build": "astro build",
+    "smoke": "node tests/smoke.mjs",
+    "migrate": "wrangler d1 migrations apply DB --local",
+    "seed": "wrangler d1 execute DB --local --file tests/fixtures/seed.sql",
+    "db": "wrangler d1 execute DB --local --command",
+    "test:session": "node tests/workers/session.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "node": "^24.24.0",
+    "playwright": "^1.61.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/react": "^7.1.11",
+    "astro": "^7.5.3",
+    "fflate": "0.8.4",
+    "jose": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "type": "module"
+}

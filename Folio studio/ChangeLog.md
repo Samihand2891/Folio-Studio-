@@ -1,0 +1,66 @@
+# Folio Studio
+
+Added Save progress and automatic browser storage using IndexedDB, with restoration on reopen. Kept JSON download as Export JSON. Restyled the GitHub calendar after suhospace.dev with contribution statistics and green squares. Expanded short activity blocks and shifted following elements to prevent overlap.
+
+Restored Home from the browser draft saved before the layout redesign. Preserved all older storage entries. Reverted the GitHub display to the simple contribution grid.
+
+Refined Home with a compact portrait, draft About Me, quote and Now section. Added interactive contribution Skyline and Calendar with dated tooltips, totals and JSON import. Saved this template separately from earlier browser drafts.
+
+Added an interactive headphone cat to Home with Roam, Stay and Off modes.
+
+Added the PowerPoint starter, separate draft storage, inline articles, two project images with captions, skill chips, animated role connections and sample activity. Captured PPT.png and Roles.png in Chrome.
+
+Recorded the reference-based styling workflow and Hire Me diagram direction in Decisions.md.
+
+Added four editable portfolio pages, element tools, layers, day/night preview, article and project dialogs, image uploads, page references, local drafts and portable design files.
+
+## 2026-12-27 · T01
+
+Added a separate local Astro 7 / React 19 Worker under app/, lockfile, boundaries and synthetic v1 fixture. Prototype checksum unchanged. No deployment.
+T02 added Worker admission middleware, scoped session and local D1 fixtures. Access provisioning remains pending.
+T03 creates validated private documents and reads immutable R2 bodies through a D1 head.
+T33 added a local-only entry redirect. Check node tests/workers/access.mjs with fixtures enabled.
+T34 added a keyboard-accessible local account picker with original line artwork.
+
+T05 added atomic revision saves, history, exact retries and conflict detection under app/. Local Worker checks use a synthetic B design.
+T04 added the private workspace, blank editor surface, retry and sign-out. Browser checks live in app/tests/browser.
+T35 verifies signed synthetic Access claims and prevents redundant membership writes.
+T36 adds viewport-triggered Home thumbnails and a failed-preview fallback.
+T06 added inline headings, empty sections, Layers, undo and device recovery. Earlier browser keys are untouched.
+T37 enforces response restrictions and per-request script nonces in the Worker.
+
+T08 added resumable private images, verified original and display representations, scoped deduplication, quota checks and revision associations.
+T07 added queued sync, exact retry after lost response, offline reconnect and a sign-in pause.
+T38 supports private page and object notes with the local outbox, sync and undo.
+T10 adds private pages, section anchors, navigation settings and two-way preview links.
+T12 adds scoped review snapshots, structural issues and separate device checks.
+T09 adds image insertion, crop and replacement, durable media retry, semantic figure rendering and captions.
+
+T25 added authorized checkpoints, a comparison and preview contract, immutable page and design restores, previous-head protection and internal delayed cleanup. No production sweep or user migration.
+T11 adds working draft visits, width presets, zoom, responsive menu, browser Back and local media preview.
+
+T26 added visual comparison, checkpoint-first replacement, a separate private copy, consent-based emergency backup and quota guards. Reused the verified Pencil studies test fixture at capacity.
+
+## 2026-12-28 · T13
+
+Added private website ZIP export jobs, frozen-review validation, relative-link and anchor checks, streamed verified archives with progress, cancellation, expiry and lazy pin/object cleanup. The shared visitor projection now carries used display descriptors and uses renderer version `folio-static-3`. Local Worker, contract and extracted-browser checks pass; no deployment, handle or publication was created. See [state.md](state.md) for the lightweight-model task record and remaining re-evaluation points.
+T14 connects Review and website ZIP controls to the real Worker, with separate confirmations, preparation and download.
+T39 handles an export that completes just before cancellation. Review reloads the same job and shows its ready file.
+
+- T17 · M1 local editor supports semantic text, selected emphasis and destinations. Deselect → Site style → Apply changes the base. Use site style removes a block override. Chromium checked saved and offline HTML output.
+
+- T18 · Added responsive rows, placement commands, edge guides, zoom, keyboard Move to and nested Layers. Corrected unscaled sheet padding at 50%. Verified all four placements and narrow reflow in Chromium against local Workers.
+
+- 2026-12-28 · T16. Page and section restructuring in the editor, stable nested addresses, navigation labels, validated link controls and impact dialogs. Added local structure and focus checks.
+
+- T19 · Added grid controls and reversible image sizing, crop focus and circle masks to editor and visitor output. Confirmed 584/583 px wrap, blocked media loading and a phone ZIP in local Chromium.
+
+- T20 · Freeform group → add or move layers → position and order → preview ungroup or Undo. Editor-only names and locks stay out of the visitor projection. Verified in local Chromium.
+
+- 2026-12-28 · T23. Added a previewable original Writing starter, private sample controls, editable nested dated pages, automatic index and native return links, adjustable reading width, site background beyond short content and a keyboard shortcut to the canvas.
+
+- T21 · Select Phone layout, choose Auto, Stack or Arrange, then adjust scoped fields or reset. Shared fit logic runs in Preview, Review and offline ZIP. Script-free pages start stacked.
+
+- T22 · Added basic project cards and a reusable project library. Linked title, summary and source image coexist with independent placement fields. Confirmed linked edits, local crop, unlink and undo, delete impact, reopen and filtered website ZIP with local Workers and Chromium.
+
+- T24 · Completed private seven-width Review scanning, merged structural/layout findings, focused repair and Return to Review. Hidden siblings retain correct attribution. Confirmed clipping and solid coverage block; decoration and external destinations warn. Chromium/local Worker repair and offline ZIP evidence recorded in state.md.

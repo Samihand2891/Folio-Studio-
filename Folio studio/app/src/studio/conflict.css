@@ -1,0 +1,15 @@
+.conflict-alert {display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff7e3;padding:12px 16px;border-radius:10px;margin-bottom:16px}
+.studio dialog.conflict {width:min(640px,94vw);max-height:90dvh;padding:24px}
+.conflict header,.conflict-actions {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.conflict header {justify-content:space-between}
+.conflict p {margin:10px 0;color:var(--muted);overflow-wrap:anywhere}
+.conflict [role=alert] {color:#7c350a;background:#fff6da;padding:10px;border-radius:8px}
+.conflict .versions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.conflict .versions section {background:#f7f6fb;padding:16px;border-radius:10px;overflow-wrap:anywhere}
+.conflict h3 {margin:0 0 8px;font-size:15px}
+.conflict .versions h3 {color:var(--accent)}
+.conflict .recovery-file {margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.studio .conflict label {display:flex;align-items:center;margin:12px 0}
+.conflict input {accent-color:var(--accent)}
+@media (max-width:540px){.studio dialog.conflict{padding:16px}.conflict button{min-height:44px}.conflict-actions button{flex:auto}.conflict h2{font-size:18px}}
+.studio dialog.conflict {color:#242330}
