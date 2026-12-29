@@ -17,7 +17,9 @@ const day=86400000
 // and stored revisions also consume space in the larger workspace budget.
 const mediaBytes=`(SELECT COALESCE(SUM(bytes),0) FROM assets WHERE workspace_id=?1 AND state!='expired')`
 export const storageBytes=`((SELECT COALESCE(SUM(bytes),0) FROM revisions WHERE workspace_id=?1 AND snapshot_state!='expired')+
- (SELECT COALESCE(SUM(bytes+display_bytes),0) FROM assets WHERE workspace_id=?1 AND state!='expired'))`
+ (SELECT COALESCE(SUM(bytes+display_bytes),0) FROM assets WHERE workspace_id=?1 AND state!='expired')+
+ (SELECT COALESCE(SUM(body_bytes),0) FROM import_sessions WHERE workspace_id=?1 AND cleaned=0)+
+ (SELECT COALESCE(SUM(CASE WHEN status='preparing' THEN 314572800 ELSE COALESCE(bytes,0) END),0) FROM website_exports WHERE workspace_id=?1 AND (body_key IS NOT NULL OR status='preparing')))`
 
 export async function lookup(db:D1Database,s:Scope,id:string){
  return db.prepare(`SELECT * FROM assets WHERE workspace_id=?1 AND id=?4 AND EXISTS(${activeOwner})`)

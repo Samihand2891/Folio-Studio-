@@ -38,3 +38,11 @@ Apply migrations through `0008_export_metadata.sql` and keep the local Worker ru
 Run `node tests/browser/conflict.mjs` on its own. The local Worker must be running and the synthetic C identity must be uninvited. The test gives C a fresh workspace, uses two independent Chromium contexts and disables that temporary membership on exit. Prior synthetic designs stay intact. Do not run at the same time as assets-quota.mjs. Compare app/evidence/t26-desktop.png and app/evidence/t26-phone.png. The [resolution controls](../spec/06-ui-design.md#t26--resolve-competing-edits) keep emergency recovery separate from website files.
 
 If synthetic A is full, workspace and sync checks can reuse the original Pencil studies creation receipt after verifying the unique project. This checks reopening. To exercise creation through the UI use an isolated test installation with space for a new design.
+
+## Private v2 recovery
+
+See [BACKUP-API.md](BACKUP-API.md). Apply migrations through 0011. Run `PATH="$PWD/node_modules/.bin:$PATH" tsx tests/workers/backups.ts` for nonpersistent local D1/R2/Images checks. The script creates and removes its own runtime config and touches no shared fixtures.
+
+## Workspace storage and closure
+
+Apply migrations through 0012. Older staged manifests reserve their maximum 2 MiB until cleanup. The recovery Worker check now also covers quota races, export reservation release, stale review digest, A/B closure protection, immediate revocation, delayed anonymized removal and retry after injected R2 failure. Run `tsx tests/workers/retention.ts` for controlled-clock retention checks with all migrations. See BACKUP-API.md for T30 routes and the explicit hosted fresh-authentication gate. Internal removal is callable by an operator job; no production cron or remote job is configured.

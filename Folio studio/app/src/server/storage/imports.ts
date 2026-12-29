@@ -1,6 +1,7 @@
 import {activeOwner,scopeArgs,type Scope} from './accounts'
 import type {Bindings} from '../services/session'
 import {digest} from '../http'
+import {storageBytes} from './assets'
 
 const guard='workspace_id=?1 AND actor=?2 AND EXISTS('+activeOwner+')'
 export type Staged={id:string,digest:string,body_key:string,expires_at:number,state:'staged'|'cancelled'|'done'}
@@ -11,11 +12,14 @@ export function findImport(db:D1Database,s:Scope,id:string,byMutation=false){
 export async function stageImport(b:Bindings,s:Scope,mutation:string,body:string,hash:string){
  const now=Date.now(),id=crypto.randomUUID(),key='imports/'+s.workspaceId+'/'+id
  if(!await b.BUCKET.put(key,body,{sha256:hash,onlyIf:{etagDoesNotMatch:'*'}}))throw Error('Storage failed')
- const result=await b.DB.prepare(`INSERT OR IGNORE INTO import_sessions
-  SELECT ?1,?2,?4,?5,?6,?7,?8,'staged' WHERE EXISTS(${activeOwner}) AND
+ let inserted=false
+ try{
+ const result=await b.DB.prepare(`INSERT OR IGNORE INTO import_sessions(workspace_id,actor,id,mutation_id,body_key,digest,expires_at,state,body_bytes)
+  SELECT ?1,?2,?4,?5,?6,?7,?8,'staged',?10 WHERE EXISTS(${activeOwner}) AND ${storageBytes}+?10<=1073741824 AND
   (SELECT COUNT(*) FROM import_sessions WHERE workspace_id=?1 AND expires_at>?9 AND state='staged')<3`)
-  .bind(...scopeArgs(s),id,mutation,key,hash,now+86400000,now).run()
- if(!result.meta.changes)await b.BUCKET.delete(key)
+  .bind(...scopeArgs(s),id,mutation,key,hash,now+86400000,now,new TextEncoder().encode(body).length).run()
+ inserted=!!result.meta.changes
+ }finally{if(!inserted)await b.BUCKET.delete(key)}
 }
 export async function readStaged(b:Bindings,row:Staged){
  const body=await (await b.BUCKET.get(row.body_key))?.text()
@@ -42,14 +46,26 @@ export async function cancelStaged(b:Bindings,s:Scope,row:Staged){
   b.DB.prepare(`DELETE FROM asset_pins WHERE workspace_id=?1 AND kind='import' AND owner_id=?4
    AND EXISTS(SELECT 1 FROM import_sessions WHERE ${guard} AND id=?4 AND state='cancelled')`).bind(...scopeArgs(s),row.id)
  ])
- if(result[0].meta.changes)await b.BUCKET.delete(row.body_key)
+ if(result[0].meta.changes)await cleanupImport(b,s,row)
  return !!result[0].meta.changes
 }
-// Keep compact mutation tombstones: an expired retry must never create a new session.
+// Terminal rows remain as compact mutation tombstones. Delete bytes before
+// recording cleanup so a failed bucket operation is retried on the next sweep.
+async function cleanupImport(b:Bindings,s:Scope,row:Staged){
+ await b.BUCKET.delete(row.body_key)
+ await b.DB.batch([
+  b.DB.prepare(`DELETE FROM asset_pins WHERE workspace_id=?1 AND kind='import' AND owner_id=?4
+   AND EXISTS(${activeOwner}) AND EXISTS(SELECT 1 FROM import_sessions WHERE ${guard} AND id=?4 AND state!='staged')`).bind(...scopeArgs(s),row.id),
+  b.DB.prepare(`DELETE FROM import_files WHERE workspace_id=?1 AND import_id=?4
+   AND EXISTS(${activeOwner}) AND EXISTS(SELECT 1 FROM import_sessions WHERE ${guard} AND id=?4 AND state!='staged')`).bind(...scopeArgs(s),row.id),
+  b.DB.prepare(`UPDATE import_sessions SET cleaned=1 WHERE ${guard} AND id=?4 AND state!='staged'`).bind(...scopeArgs(s),row.id)
+ ])
+}
 export async function expireImports(b:Bindings,s:Scope,now:number){
+ await b.DB.prepare(`UPDATE import_sessions SET state='cancelled' WHERE ${guard}
+  AND expires_at<=?4 AND state='staged'`).bind(...scopeArgs(s),now).run()
  const rows=await b.DB.prepare(`SELECT id,body_key FROM import_sessions WHERE ${guard}
-  AND expires_at<=?4 AND state='staged' LIMIT 40`).bind(...scopeArgs(s),now).all<Staged>()
- let removed=0
- for(const row of rows.results)if(await cancelStaged(b,s,row))removed++
- return removed
+  AND state!='staged' AND cleaned=0 LIMIT 40`).bind(...scopeArgs(s)).all<Staged>()
+ for(const row of rows.results)await cleanupImport(b,s,row)
+ return rows.results.length
 }

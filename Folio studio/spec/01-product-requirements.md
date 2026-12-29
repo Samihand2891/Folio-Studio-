@@ -1,5 +1,9 @@
 # 01 · Product requirements and evidence
 
+## PR-13 · Build the finished website
+
+The main creator journey is **Sketch → Describe features → Build → Try → Refine → Review → Download**. The canvas supplies structure and intent. Folio takes responsibility for the web design and working interactions. A creator can ask for shareable project details and a compact mobile index without manually constructing each route or breakpoint. See [WEB-01 through WEB-06](15-website-builder.md). The manual authoring journey below remains available throughout.
+
 ## Who should succeed
 
 **PR-01 · First-time creator.** A student, designer, developer or independent professional with text and images can start, rearrange, preview and download a working site from the interface. They never need to name a CSS property, edit a configuration file, install a theme, buy hosting or ask an agent to finish a page. Going online in beta requires a static host chosen by the creator.
@@ -10,10 +14,10 @@
 
 **PR-04 · Beta operator.** Run guided sessions with 2–3 people. Issue or revoke access, check service health and usage and investigate a failed save via an opaque request ID. Keep operator access to private content out of routine support. An operator cannot remove a copy from a third-party host. No billing, public signup, shared editing or agency roles in the proposed beta.
 
-## One creator's end-to-end journey
+## Manual editing and delivery foundation
 
-1. **PR-05 · Enter.** Accept an invitation, sign in and open a private workspace. Returning creators see named designs, last successful sync and last website export. A blank workspace offers Blank and Writing. Add Import existing Folio separately once B14 passes. Provide an obvious way to skip recommendations. No AI dependency.
-2. **PR-06 · Start.** Preview the Writing starter at desktop and phone sizes. Offer an original design with a thumbnail. Reserve filtering for a larger catalog. Starting creates an independent editable copy. Example copy is visibly marked and excluded from public output until replaced or explicitly adopted.
+1. **PR-05 · Enter.** Accept an invitation, sign in and open a private workspace. Returning creators see named designs, last successful sync and last website export. Every workspace offers Blank, Writing and the template library. Add Import existing Folio separately once B14 passes. Provide an obvious way to skip recommendations. No AI dependency.
+2. **PR-06 · Start.** Search the gallery or choose a category. Preview pages at desktop and phone sizes. Cancel to return to the same results or name the design and use the template. Starting creates an independent editable copy. Example copy is visibly marked and excluded from public output until replaced or explicitly adopted.
 3. **PR-07 · Compose.** On a laptop or desktop, drop a portrait beside text to create columns or above it to stack, arrange photos in a grid, change typography, duplicate a section, link a button to it and choose overlap intentionally. A creator must be able to start from blank and reach the same layout options a starter uses. Expose both ordinary editing and precise controls when needed.
 4. **PR-08 · Restructure.** Add, rename, reorder, duplicate and remove pages and sections. Move Projects from Work to Home, remove Blog and add Photos. Show inbound links before deletion, offer retargeting or removal, and keep navigation independent of page order. Distinguish hiding a menu link from excluding a page from publication. A site always has a designated home before publish.
 5. **PR-09 · Inspect and save.** Check phone and desktop with real links and interactions. Fix layout locally for the current display while sharing content. Return to the same selection. Save progress and reopen elsewhere once synced. Allow a deliberate portable backup even if a link or layout is broken. Distinguish offline changes from cloud durability.

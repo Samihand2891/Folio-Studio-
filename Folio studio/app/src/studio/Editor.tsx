@@ -1,3 +1,8 @@
+import {WebsiteBrief} from './WebsiteBrief'
+import type {WebsitePlan} from './websiteBrief'
+import {Appearance} from "./Appearance"
+import {WorkspaceStatus} from './WorkspaceStatus'
+import {Backup} from './Backup'
 import {VersionHistory} from './VersionHistory'
 import {focusCanvasNode,focusPage} from './PageActions'
 import {Phone} from './Phone'
@@ -29,7 +34,7 @@ import {isTextNode} from '../document'
 import {Outbox,recover,scopeKey,type Draft,type CloudState,type LocalState} from './outbox'
 import {useEditor} from './useEditor'
 
-type Props = {session: Session, project: Project, home:()=>void, signOut:()=>void}
+type Props = {session: Session, project: Project, home:()=>void, signOut:()=>void, onClosed:()=>void}
 export default function Editor(props:Props) {
   const {project,session}=props
   const [branches,setBranches]=useState<Draft[]>()
@@ -53,10 +58,10 @@ export default function Editor(props:Props) {
     <button onClick={()=>restore(null)}>Open cloud version</button>
     <button onClick={props.home}>Back to workspace</button>
   </div>
-  return <Canvas {...props} previous={previous??undefined} failedRead={failure}/>
+  return <Canvas key={scopeKey(session,project)} {...props} previous={previous??undefined} failedRead={failure}/>
 }
 
-function Canvas({project,session,home,signOut,previous,failedRead}:Props & {previous?:Draft,failedRead:boolean}){
+function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Props & {previous?:Draft,failedRead:boolean}){
   const [local,setLocal]=useState<LocalState>(previous?'Local saved':'Cloud saved')
   const [cloud,setCloud]=useState<CloudState>("")
   const [outbox]=useState(()=>new Outbox(session,project,setLocal,previous,setCloud))
@@ -76,6 +81,10 @@ function Canvas({project,session,home,signOut,previous,failedRead}:Props & {prev
   const [photo,setPhoto]=useState<{replace?:string}>()
   const [preview,setPreview]=useState(false)
   const [review,setReview]=useState(false)
+  const [backup,setBackup]=useState(false)
+  const [brief,setBrief]=useState(false)
+  const [websitePlan,setWebsitePlan]=useState<WebsitePlan>()
+  const [storage,setStorage]=useState(false)
   const [repair,setRepair]=useState(false)
   const [phone,setPhone]=useState(false)
   const [layers,setLayers]=useState(false)
@@ -142,16 +151,23 @@ function Canvas({project,session,home,signOut,previous,failedRead}:Props & {prev
     <button className="skip-canvas" onClick={e=>e.currentTarget.closest('.editor')?.querySelector<HTMLElement>('.page')?.focus()}>Skip to canvas</button>
     <header className="top">
       <Brand home={()=>leave(home)}/>
+      <Appearance/>
       <strong className="name">{doc.site.title}</strong>
       <span className="grow"/>
       <div className="save-status" role="status"><small>{local}</small>{cloud&&<small>{cloud}</small>}</div>
+      <button onClick={()=>{editor.finish();setBackup(true)}}>Export backup</button>
+      <button onClick={()=>{editor.finish();setStorage(true)}}>Storage and recovery</button>
       <VersionHistory outbox={outbox} projectId={project.projectId} editor={editor}/>
+      <button onClick={()=>{editor.finish();setBrief(true)}}>Plan website</button>
       <button onClick={()=>setPreview(true)}>Preview</button>
       <button onClick={()=>{editor.finish();setReview(true)}}>Review</button>
       <button className="primary" onClick={()=>{editor.finish();void outbox.flush()}} title="Ctrl / Cmd + S">Save progress</button>
       <button onClick={()=>leave(signOut)}>Sign out</button>
     </header>
     <style>{siteCSS}</style>
+    {brief&&<WebsiteBrief doc={doc} pageId={pageId} selected={selected} saved={websitePlan} save={setWebsitePlan} clear={()=>setWebsitePlan(undefined)} close={()=>setBrief(false)}/>}
+    {storage&&<WorkspaceStatus session={session} outbox={outbox} backup={()=>setBackup(true)} closed={onClosed} close={()=>setStorage(false)}/>}
+    {backup&&<Backup projectId={project.projectId} doc={doc} outbox={outbox} session={session} close={()=>setBackup(false)}/>}
     {photo&&<PhotoDialog editor={editor} outbox={outbox} replace={photo.replace} close={()=>setPhoto(undefined)}/>}
     {review&&<Review fix={(issue,device)=>{
       setReview(false)
@@ -202,7 +218,7 @@ function Canvas({project,session,home,signOut,previous,failedRead}:Props & {prev
           {cloud==='Sign in to sync'&&<p role="alert">Sign in with your original account, then retry. <a href={session.local?'/local':'/'} target="_blank" rel="noopener noreferrer">Sign in</a> <button onClick={()=>void outbox.flush()}>Retry sync</button></p>}
           {repair&&<p role="status">Repair the selected item, then <button onClick={()=>{editor.finish();setRepair(false);setReview(true)}}>Return to Review</button> to recheck the latest saved version.</p>}
           {cloud==='Conflict'&&<Conflict outbox={outbox} project={project} home={home}/>}
-          {cloud==='Save failed'&&<p role="alert">{outbox.mediaError||'Could not save to the cloud.'} <button onClick={()=>void outbox.flush()}>Retry sync</button></p>}
+          {cloud==='Save failed'&&<p role="alert">{outbox.lastFailure?.code==='capacity'?'Storage limit reached. Open Storage and recovery to back up pending edits or clean expired files.':outbox.mediaError||'Could not save to the cloud.'} <button onClick={()=>void outbox.flush()}>Retry sync</button></p>}
           {outbox.media.pending(doc)&&cloud!=='Save failed'&&<p role="status">{cloud==='Syncing'?'Uploading image…':'Image waiting to upload'}</p>}
           {failedRead&&<p role="alert">Local copies could not be read. Check browser storage.</p>}
           {local==='Memory only'&&<p role="alert">Local save failed. Edits are only in memory. <button onClick={()=>outbox.save(doc,pageId)}>Retry</button></p>}

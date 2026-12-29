@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict'
+import {actor,button,launch,origin} from './helpers.mjs'
+import {client,db} from '../workers/client.mjs'
+
+const workspace='appearance-'+crypto.randomUUID()
+assert.equal((await fetch(origin+'/api/session',{headers:{cookie:'folio-local=C'}})).status,403)
+const browser=await launch()
+try {
+  db(`INSERT INTO memberships(workspace_id,issuer,email) VALUES ('${workspace}','local','c@example.invalid')`)
+  const c=await client('C')
+  const project=await c('POST','/projects',{title:'Appearance test',mutationId:crypto.randomUUID()})
+  const page=await browser.newPage({colorScheme:'light',viewport:{width:1440,height:900}})
+  page.setDefaultTimeout(7000)
+  const theme=page.getByLabel('Studio appearance')
+  const colors=selector=>page.locator(selector).first().evaluate(el=>{
+    const style=getComputedStyle(el)
+    return [style.color,style.backgroundColor]
+  })
+  await page.goto(origin+'/local')
+  await theme.selectOption('dark')
+  await actor(page,'C')
+  assert.equal(await theme.inputValue(),'dark')
+  const dark=await colors('html')
+  assert.equal(dark[1],'rgb(25, 25, 33)')
+  await button(page,/Appearance test/).click()
+  await page.locator('.page').waitFor()
+  const canvas=await colors('.page')
+  await page.screenshot({path:'evidence/t40-editor.png'})
+  await theme.selectOption('light')
+  assert.deepEqual(await colors('.page'),canvas)
+  assert.equal((await colors('html'))[1],'rgb(255, 255, 255)')
+  await theme.selectOption('system')
+  await page.emulateMedia({colorScheme:'dark'})
+  assert.deepEqual(await colors('html'),dark)
+  await button(page,'Preview').click()
+  assert.equal((await colors('.folio-site'))[1],'rgb(255, 255, 255)')
+  await button(page,'Exit preview').click()
+  await button(page,'Storage and recovery').click()
+  assert.equal((await colors('dialog[open]'))[1],dark[1])
+  await page.getByText('Protected storage').waitFor()
+  await page.setViewportSize({width:390,height:844})
+  await page.screenshot({path:'evidence/t40-narrow.png'})
+  await button(page,'Close storage').click()
+  await theme.selectOption('dark')
+  await page.reload()
+  assert.equal(await theme.inputValue(),'dark')
+  assert.equal((await c('GET','/projects/'+project.projectId)).revisionId,project.revisionId)
+  console.log('Appearance modes, reload, canvas, preview, narrow dialog and revision passed')
+} finally {
+  await browser.close()
+  db(`UPDATE memberships SET active=0,subject=NULL,email=workspace_id||'@example.invalid' WHERE workspace_id='${workspace}' AND issuer='local'`)
+}

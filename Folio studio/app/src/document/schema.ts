@@ -53,7 +53,7 @@ const asset=z.strictObject({purpose:z.enum(['display','reference']),type:z.enum(
 export const documentSchema=z.strictObject({
  version:z.literal(2),
  site:z.strictObject({title,homeId:id,pageIds:z.array(id).min(1).max(30),navigation:z.array(id),navigationLabels:z.record(id,title).optional(),theme:style,
-  starter:z.strictObject({name:z.enum(['blank','writing']),version:z.int().positive()}).optional()}),
+  starter:z.strictObject({name:z.string().max(64).regex(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/),version:z.int().positive()}).optional()}),
  pages:z.record(id,page),nodes:z.record(id,node),records:z.record(id,record),assets:z.record(id,asset),
  private:z.record(id,z.strictObject({notes:text.optional(),links:z.array(text).optional(),instructions:text.optional(),
    references:z.array(id).optional(),warnings:z.array(text).optional()}))

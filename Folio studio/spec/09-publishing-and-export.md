@@ -1,6 +1,6 @@
 # 09 · Preview, publish, rollback and export
 
-**Confirmed D09–D12.** First ship the hosted editor and a ready-to-host ZIP. Testers start blank or with an original minimal writing starter, edit visually, adjust phone layouts, save, recover and download. The next milestone adds Folio hosting, direct publication and rollback. Hugo Markdown and image exchange, AI and live integrations are deferred.
+**Confirmed D09–D12.** First ship the hosted editor and a ready-to-host ZIP. Testers start blank, choose Writing or select a portfolio from the library, edit visually, adjust phone layouts, save, recover and download. The next milestone adds Folio hosting, direct publication and rollback. The initial manual trial defers Hugo exchange, external model calls and live integrations. [D18](15-website-builder.md) defines the core website builder.
 
 **Reading order for beta.** Follow PUB-01 for review, PUB-02 for links, PUB-05 for packaging and PUB-06 for tests. PUB-03 and PUB-04 describe the subsequent hosting milestone.
 
@@ -132,3 +132,15 @@ DELETE `/api/projects/{projectId}/exports/{id}` cancels a preparing job, removes
 ### T24 · Local measured eligibility
 
 Before enabling website preparation in Review, complete the private seven-width scan described in LAY-05/T24. Its blockers supplement server structural issues; warnings do not invalidate either device approval. Fix returns to the exact node and a fresh Review saves and scans the repaired candidate. A measurement failure cannot be interpreted as a pass. This browser gate does not add a public endpoint or change the server review schema. Server ownership, frozen revision and asset prerequisites remain independently enforced. A private backup requires none of these design checks.
+
+**T28 · Local v2 recovery · 2026-12-29**
+
+Offer the [v2 recovery format](../app/BACKUP-API.md) independently of Review. A single JSON file carries base64 originals. For a segmented backup, keep the manifest and each named original together. An empty files map in this manifest requires the separate originals. Report omissions and interrupted transfers before the creator discards any other copy. Restore requires explicit confirmation and creates a private design. It never changes a website.
+
+**T30 · Local workspace operations · 2026-12-29**
+
+Reserve 300 MiB atomically when a website export enters preparation. Replace that reservation with actual archive bytes on completion and release it on cancellation. When space is insufficient, preserve the draft and explain the cleanup path. A private backup can still stream without storing another archive.
+
+### T29 · Browser backup controls
+
+Export backup is separate from Review and website ZIP, with explicit private inclusion. Device backup includes pending local media and unsynced edits without passing design checks; the cloud option consumes a retained acknowledged revision through T28. A streamed or parsed failure clears the previous ready result. The complete flag cannot override a missing inline asset or an explicit omission. A separate set keeps a small manifest plus individually verified originals and requires checking the downloaded files. Restore validates the chosen v2 file and creates one new private design after inspection and consent; it never overwrites or publishes. See UI-04/T29 and app/BACKUP-API.md.

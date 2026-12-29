@@ -2,6 +2,10 @@
 
 ## 1. Product idea and owner intent
 
+**Updated direction · 29 December 2026.** Creators sketch their structure visually and describe desired features in plain language. Folio develops the sketch into an editable, polished responsive website, including navigation and working interactions. The creator can try it, refine it and take the reviewed site home. [The current overview](spec/00-overview.md) and [website builder](spec/15-website-builder.md) supersede the original single-owner and external coding-agent assumptions below. Studio controls include dark mode.
+
+### Original prototype handoff
+
 Build Folio Studio into a production application for Sammihan Deshmukh. It is a visual website editor for someone who does not understand frontend code and wants to arrange a personal website as easily as editing PowerPoint.
 
 The owner selects a page, places elements, edits text, uploads images, attaches screenshots and inspiration, and previews interactions. Progress must remain inside the studio after closing and reopening it. Exporting JSON is a separate handoff or backup action.

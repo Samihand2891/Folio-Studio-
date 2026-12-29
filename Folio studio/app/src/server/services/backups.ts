@@ -77,7 +77,7 @@ export async function backup(b:Bindings,s:Session,project:string,data:unknown){
    yield encode((first?'':',')+JSON.stringify(entry[1])+':"')
    first=false
    for(let start=0;start<bytes.length;start+=24576){
-    await checkActive(b.DB,s)
+    if(start%1048576<24576)await checkActive(b.DB,s)
     yield encode(btoa(String.fromCharCode(...bytes.subarray(start,start+24576))))
    }
    yield encode('"')

@@ -2,9 +2,11 @@
 
 Read [state.md](state.md) first. It owns current assignments and evidence. This document owns ticket scope, prerequisites and acceptance. The [specification](spec/00-overview.md) owns behavior. A fresh session can take one ready ticket without relying on chat history.
 
+[The core website builder](spec/15-website-builder.md) uses the visual editor as its input and the reviewed ZIP as its delivery mechanism. See [the proposed builder tickets](#website-builder) for the work between those steps.
+
 ## Delivery boundary
 
-Build **M1 through the handoff to evaluation**. First prove a small website can survive editing, storage and download. Then expand composition and recovery. Each ticket includes its own implementation checks. Formal cross-feature evaluation, invitations and guided sessions are separate phases. M2 publication and rollback, AI, live data, Hugo source exchange, billing and public signup stay out of this queue.
+Build **M1 through the handoff to evaluation**. First prove a small website can survive editing, storage and download. Then expand composition and recovery. Each ticket includes its own implementation checks. Formal cross-feature evaluation, invitations and guided sessions are separate phases. M2 publication and rollback, external provider activation, live data, Hugo source exchange, billing and public signup stay out of this queue.
 
 | Checkpoint | Demonstrable result | Evidence |
 | --- | --- | --- |
@@ -483,7 +485,7 @@ Show usage, actionable limits, retained objects, backup and safe cleanup choices
 
 **Ops · Hand off a reproducible private beta build**
 
-**Prerequisites** — [T15](#t15), [T27](#t27), [T31](#t31). Authorized staging access for the integrated build.
+**Prerequisites** — [T15](#t15), [T27](#t27), [T31](#t31), [T40](#t40). Authorized staging access for the integrated build.
 
 **Focus** — [10-architecture](spec/10-architecture.md), [11-security-and-costs](spec/11-security-and-costs.md), [12-testing-and-acceptance](spec/12-testing-and-acceptance.md), [13-milestones](spec/13-milestones.md) · ARC-07, QA-01, SEC-04
 
@@ -639,3 +641,47 @@ Record an inert private note for a page or selected object using the existing ed
 A request to cancel may follow successful packaging. In that case, reload the existing job and show the verified download. Reserve invalidation for stale review and check failures. Keep the creator in the same Review.
 
 **Accept when** — Delay the polled completion, click Cancel with the real Worker already ready, and download the same validated job. Failures still provide a retry and foreign jobs remain scoped.
+
+## Studio appearance
+
+### T40
+
+**Frontend · Use dark mode while designing**. Needs T04, T11 and T14. Read [UI-06](spec/06-ui-design.md), [B13](spec/12-testing-and-acceptance.md), Editor.png, PPT.png and Work.png. Offer System, Light and Dark in the studio, persist locally and verify workspace, editor, dialogs and visitor preview isolation across reload and narrow screens.
+
+## Website builder
+
+D18 establishes this product direction. These proposed tickets are independent of the manual beta count. Use [WEB-01 through WEB-06](spec/15-website-builder.md) and [B15](spec/12-testing-and-acceptance.md#b15--website-builder) throughout. Frontend work requires the [studio design](spec/06-ui-design.md), Editor.png, PPT.png and Work.png. Record the generation method with each result.
+
+### W01
+
+**Frontend · Describe a site from an outline**. Needs T16, T22 and T40. Read chapters 01, 02 and 15. Capture a private brief and protected choices against the open design. Show a proposed map of projects and destinations. Verify a creator can correct a route assumption, revise the brief and cancel without changing the draft. Use a labeled synthetic plan for interface checks.
+
+### W02
+
+**Backend · Build an editorial portfolio candidate**. Needs W01, T12 and T28. Read chapters 07, 08, 10, 11 and 15. Resolve the authorized saved outline and bound brief, produce typed changes and per-feature outcomes, and validate a working lead project and detail routes. Exercise missing inputs, unsupported requests, stale revisions, foreign IDs and cancellation. Require evidence on unseen briefs before claiming generation. External processing requires provider, privacy and spending decisions.
+
+### W03
+
+**Frontend · Try and adopt a working site**. Needs W02, T24 and T27. Read chapters 03–06, 09 and 15. Compare with the outline, follow each detail link and return, inspect phone composition, then apply, undo and reopen. Prove the checkpoint survives and the reviewed ZIP matches the accepted interactions.
+
+### W04
+
+**Backend · Refine a selected section**. Needs W02. Read chapters 07, 08, 10 and 15. Regenerate the project list against the approved revision while keeping the header locked. Reject changes outside scope and replay against stale or foreign sources. Show the exact affected IDs.
+
+### W05
+
+**Frontend · Refine and compare two designs**. Needs W03 and W04. Read chapters 03, 06, 12 and 15. Request a denser project list, keep the approved header, inspect differences, apply or discard, and run the two-brief B15 journey through extracted ZIPs. Record independent visual feedback and every unresolved feature.
+
+## Template catalog
+
+### T41
+
+Document · Needs T23. Read chapters 04, 08, 12. Extend starter identity and provide a typed registry for independent document factories. Accept when older v2 designs parse, duplicate IDs fail, fresh copies isolate edits and the normal creation endpoint accepts catalog designs.
+
+### T42
+
+Document · Needs T23. Read chapters 03–05, 12, Editor.png, PPT.png and Work.png. Research public portfolios and create original editable portfolio starters using the T41 interface. Verify distinct structures, navigable links, fresh IDs, synthetic sample isolation and valid phone defaults.
+
+### T43
+
+Frontend · Needs T23, T40. Read chapters 04, 06, 12, Editor.png, PPT.png and Work.png. Make a searchable visual catalog with phone and desktop previews. Accept when cancelling leaves the workspace intact, choosing creates an editable copy, and Blank and Writing remain accessible. Verify with production catalog content before completion.

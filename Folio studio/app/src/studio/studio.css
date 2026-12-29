@@ -1,12 +1,18 @@
-:root { font:14px/1.5 system-ui,sans-serif; color:#242330; --line:#e3e3ec; --muted:#65657a; --accent:#6141d8; --soft:#f0edff; --desk:radial-gradient(#d9d9e4 .8px,transparent 1px) 0 0/16px 16px,#f5f5f9 }
+:root { font:14px/1.5 system-ui,sans-serif; color:light-dark(#242330,#f1effa);
+ --surface:light-dark(white,#191921);
+ --raised:light-dark(white,#262633);
+ --line:light-dark(#e3e3ec,#494959);
+ --muted:light-dark(#65657a,#bfbdcf);
+ --accent:light-dark(#6141d8,#b6a4ff);
+ --soft:light-dark(#f0edff,#393055); --desk:radial-gradient(light-dark(#d9d9e4,#343443) .8px,transparent 1px) 0 0/16px 16px,light-dark(#f5f5f9,#121219) }
 body,h1,h2,p {margin:0}
 *,*::before,*::after {box-sizing:border-box}
-.studio :is(button,input,textarea,select) {font:inherit;color:inherit;padding:7px 12px;border-radius:7px;background:white;border:1px solid var(--line);min-width:0}
+.studio :is(button,input,textarea,select) {font:inherit;color:inherit;padding:7px 12px;border-radius:7px;background:var(--raised);border:1px solid var(--line);min-width:0}
 .studio button {cursor:pointer;font-weight:500}
-.studio button:hover {background:#f6f5fb;border-color:#c7c6d7}
+.studio button:hover {background:light-dark(#f6f5fb,#363544);border-color:#c7c6d7}
 .studio button:disabled {cursor:default;opacity:.5}
 .studio :focus-visible {outline:3px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 2px white}
-.studio .primary {background:var(--accent);color:white;border-color:transparent}
+.studio .primary {background:#6141d8;color:white;border-color:transparent}
 .studio .primary:hover {background:#4f31c3}
 .studio small,.notice p,.workspace-title span {font-size:13px;color:var(--muted)}
 .top,.brand,.workspace-title,.studio footer,.rail nav,.tools {display:flex;align-items:center;gap:12px}
@@ -19,8 +25,8 @@ body,h1,h2,p {margin:0}
 .workspace-title {justify-content:space-between;margin-bottom:28px}
 .studio h1 {font-size:30px;letter-spacing:-1.1px}
 .cards {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:28px 24px}
-.cards .design {padding:0;border:0;text-align:left;display:grid;align-content:start;overflow-wrap:anywhere}
-.cards .design:hover {background:white;color:var(--accent)}
+.cards .design {background:var(--surface);padding:0;border:0;text-align:left;display:grid;align-content:start;overflow-wrap:anywhere}
+.cards .design:hover {background:var(--surface);color:var(--accent)}
 .cover {background:linear-gradient(130deg,#ece8fc,#f4edfb 58%,#ffebdd);border-radius:12px;aspect-ratio:1.75;display:grid;place-items:center;margin-bottom:12px}
 .design:nth-child(3n) .cover {background:linear-gradient(135deg,#cbe4ea,#e4e6fe)}
 .design:nth-child(4n) .cover {background:linear-gradient(135deg,#ffebdd,#f8dccf)}
@@ -29,7 +35,7 @@ body,h1,h2,p {margin:0}
 .blank .paper {color:var(--accent);font:34px system-ui}
 .design:hover .cover {outline:2px solid var(--accent);outline-offset:-2px}
 .design strong {font-size:16px;letter-spacing:-.3px}
-.studio dialog {border:0;border-radius:16px;box-shadow:0 20px 60px #27244720;color:inherit;width:min(420px,90vw);padding:28px}
+.studio dialog {background:var(--surface);border:0;border-radius:16px;box-shadow:0 20px 60px #27244720;color:inherit;width:min(420px,90vw);padding:28px}
 .studio dialog::backdrop {background:#15152d66}
 .studio form,.studio label {display:grid;gap:8px}
 .studio form {gap:20px}
@@ -40,7 +46,7 @@ body,h1,h2,p {margin:0}
 .stage>* {min-height:0;overflow:auto}
 .rail {border-right:1px solid var(--line)}
 .inspector {border-left:1px solid var(--line)}
-.rail nav,.inspector h2,.tools {background:white;border-bottom:1px solid var(--line);height:52px}
+.rail nav,.inspector h2,.tools {background:var(--surface);border-bottom:1px solid var(--line);height:52px}
 .rail nav {gap:0}
 .rail nav button {border:none;height:100%;border-radius:0;flex:1}
 .rail nav [aria-pressed=true] {color:var(--accent);box-shadow:inset 0 -2px}
@@ -83,7 +89,7 @@ body,h1,h2,p {margin:0}
 @media(max-width:850px) {
   .compact {display:block}
   .stage {position:relative}
-  .stage[data-panel=rail] .rail,.stage[data-panel=inspector] .inspector {display:block;position:absolute;top:52px;bottom:0;background:white;width:min(256px,95%);z-index:1}
+  .stage[data-panel=rail] .rail,.stage[data-panel=inspector] .inspector {display:block;position:absolute;top:52px;bottom:0;background:var(--surface);width:min(256px,95%);z-index:1}
   .stage .inspector {right:0}
   .tools {justify-content:safe center;gap:2px}
   .tools button {padding:6px}
@@ -95,3 +101,19 @@ body,h1,h2,p {margin:0}
 @media(max-width:650px){.editor .name{display:none}.editor .top{overflow:auto}.editor .top button:not(.brand){font-size:13px;padding:7px 6px}.editor .brand{gap:0}.save-status small{font-size:12px}}
 .studio .skip-canvas{position:fixed;top:8px;left:12px;transform:translateY(-200%);z-index:30}
 .studio .skip-canvas:focus{transform:none}
+
+/* The portfolio keeps the same defaults on the canvas and in visitor views. */
+.studio :is(.page,.folio-site,.mini,.paper,.preview-sheet) {color-scheme:light}
+.page {color:#242330}
+.studio .top [data-studio-appearance] {padding:6px 8px;font-size:13px}
+.studio :is(.brand,.rail nav button,.tools button):not(:hover) {background:transparent}
+.studio .brand svg {color:#7353ee}
+.studio .review-download {background:#6141d8}
+.studio .draft-visit [role=group] button[aria-pressed=true] {color:var(--accent)}
+.studio dialog:is(.conflict,.recovery-dialog) {color:inherit;background:var(--surface);border-color:var(--line)}
+.studio :is(.conflict .versions section,.work-compare>div,.inline-destination,.recovery-dialog .recovery-preview) {background:light-dark(#f7f6fb,#282834)}
+.studio .rail .page-section-list [aria-pressed=true] {background:var(--soft)}
+.studio dialog [role=alert] {color:light-dark(#962b39,#ffafad)}
+.studio .conflict-alert,.studio dialog.conflict [role=alert] {background:light-dark(#fff7e3,#472e1f);color:light-dark(#734807,#ffdaa6)}
+.studio dialog a:not(.review-download,.folio-site *) {color:var(--accent)}
+.studio .blank .paper {color:#6141d8}

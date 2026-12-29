@@ -1,6 +1,6 @@
 # 14 · Decision register
 
-Updated 26 December 2026 after four interview rounds. D01–D16 are the owner's decisions. More recent answers refine earlier answers. Keep this record and the affected working requirements aligned. The [overview](00-overview.md) is the short scope summary.
+Updated 29 December 2026 after the website builder and appearance request. D01–D19 are the owner's decisions. More recent answers refine earlier answers. Keep this record and the affected working requirements aligned. The [overview](00-overview.md) is the short scope summary.
 
 ## Confirmed answers and consequences
 
@@ -17,11 +17,14 @@ Updated 26 December 2026 after four interview rounds. D01–D16 are the owner's 
 | D09 | Hosted editor plus ready-to-host ZIP first, Folio publishing and rollback next | M1 has no public-site creation, handle reservation or live rollback. A third-party host controls its own copies. | B10, QA-04 |
 | D10 | Hugo Markdown and images are additional features | Defer the exchange format. The working ZIP still includes all necessary display media. | B10, CMP-04 |
 | D11 | Treat Bear Blog as loose inspiration | Use an original writing design. No visual clone, bundled third-party theme or Hugo build required. | B06 |
-| D12 | Prioritize Blank, Writing, visual editing, phone layout, save and recovery and website downloads | Defer AI and live integrations. Owner-only components do not dictate every new user's design. | B01–B13 |
+| D12 | Prioritize Blank, Writing, visual editing, phone layout, save and recovery and website downloads | The initial editing trial defers external model calls and live integrations. D18 establishes the core builder direction. Owner-only components do not dictate every new user's design. | B01–B13 |
 | D13 | Show a live guide. Drop beside for columns or above and below for stacking. Select Freeform for overlaps. | A creator need not configure a grid before placing the first photo. | B03 |
 | D14 | Desktop or laptop editing, including phone layout. Finished websites usable on phones. | Mobile authoring is outside M1. | B04, B13 |
 | D15 | Block only confirmed breakage and explain the repair at its source | A design warning never blocks website export. Private recovery remains available. | B09, B12 |
 | D16 | Guide 2–3 people and discover obstacles before setting a time goal | Replaces the suggested larger timed usability test. | QA-03 |
+| D17 | Add dark mode to the studio. | Studio appearance is independent of portfolio styling. | B13 |
+| D18 | Make visual structure plus a natural-language feature brief the inputs to a website builder. | Folio designs and implements a polished responsive site. Provider choice and delivery date remain open. | B15 |
+| D19 | Expand the library with original portfolio starters informed by public website research. | Preserve Blank and Writing and add independent editable designs for different professions. | B16 |
 
 ## Working recommendations for implementation
 
@@ -61,3 +64,17 @@ For future changes append the date, decision ID, source of the choice, old behav
 2026-12-28 · T23 · D03, D11, D12 and B06. [Writing v1](04-components-and-templates.md#t23--writing-v1) uses nested article pages and an index derived from parentage. Samples require explicit inclusion even after editing. The initial reading width and palette are provisional.
 
 2026-12-28 · T24 · D15, B09/B13. Provisional measured review defaults: scan seven QA widths, report the first failing width and use a conservative confirmed/uncertain distinction. A solid CSS face fully covering meaningful headings or actions proves obstruction; unknown image transparency and decorative outlines do not. Fix returns to the selected object and Return to Review saves a fresh candidate. See chapters 03, 06, 09 and 12. This supplements the structural server gate without changing confirmed scope.
+
+2026-12-29 · T27 · D12, B08. History defaults to restoring the current page when present in the selected save. A preview shows dependency changes before confirmation; pending local work must sync first. Retry an ambiguous confirmation unchanged. Considered automatic replacement and raw JSON differences; retained the visual page preview and readable change list. Integration audit also applies saved site alignment through the shared theme renderer, alongside inherited spacing.
+
+**T28 · Local v2 recovery · 2026-12-29**
+
+Implementation choice pending hosted validation. Use one file for small backups and a manifest with individually verified originals for larger sets. A single large JSON payload would increase memory pressure. Replacing the open design would put existing work at risk, so confirmation creates a new design. Retain a compact receipt after staging cleanup so retries cannot create duplicates. See the [recovery API](../app/BACKUP-API.md).
+
+**T30 · Local workspace operations · 2026-12-29**
+
+Reserve the maximum archive size during preparation to avoid simultaneous exports consuming the same allowance. Estimating compressed size could admit more jobs but risks failure during completion. Require signed authentication time for hosted closure. Token issuance alone could accept an automatic refresh without the creator signing in again.
+
+2026-12-29 · T29 · D12/D15, B07/B09/B11. Provisional private recovery UI uses a centered dialog, explicit private consent and a separate-design confirmation. Device recovery remains usable without cloud Review. Segmented files are individually verified; Download requested is distinct from creator-confirmed saved files. A leave-without-cancelling path preserves escape from an unreachable import service and explains staging expiry. See chapters 06/08/09/12/13.
+
+W01 · Provisional privacy default. Keep plans only during the current editor session. Durable planning requires an explicit data model, recovery behavior and clear disclosure. D18 generation and B15 remain open.

@@ -2,7 +2,11 @@
 
 The first release is a hosted authoring tool that produces a website the tester can host. Direct Folio website hosting and rollback form the next milestone. Technical sequencing inside each milestone is proposed. These are delivery gates, with no estimated dates or claims of implementation.
 
-Start implementation sessions in [state.md](../state.md). Use the [ticket plan](../implementation-plan.md) for prerequisites, scope and completion evidence. T01–T32 cover implementation through the handoff before formal evaluation. The scenario passes below are later release gates. L01–L04 protect the separate founder migration. Guided sessions follow evaluation.
+Start implementation sessions in [state.md](../state.md). Use the [ticket plan](../implementation-plan.md) for prerequisites, scope and completion evidence. T01–T40 cover implementation through the handoff before formal evaluation. The scenario passes below are later release gates. L01–L04 protect the separate founder migration. Guided sessions follow evaluation.
+
+## Core product track · Website builder
+
+D18 makes [visual outline plus feature brief](15-website-builder.md) the central product journey. The manual beta below proves the editor, review and delivery foundation. Demonstrate generation, targeted refinement and independently judged website quality under B15 before claiming the full product promise. The proposed first slice is an editorial portfolio with functional project details. Release placement and provider remain open. D17 adds studio appearance to the manual beta.
 
 ## M1 · Hosted editor and independent website download
 
@@ -10,7 +14,7 @@ Start implementation sessions in [state.md](../state.md). Use the [ticket plan](
 | --- | --- | --- |
 | 1 · Preserve the baseline | Keep the local app usable. Document v1 examples, make synthetic fixtures and establish typed document and command invariants. | No prototype overwrite. Baseline source and expected migration results recorded. |
 | 2 · Prove a complete path early | Build a minimal hosted staging path with two isolated accounts, one heading, one picture, save and reopen, a responsive review and a two-page static ZIP. | Both users can download their own working files. Neither can read the other's. No Folio runtime needed by the result. |
-| 3 · Expand visual editing | Add Blank and Writing, pages and links, placement guides, freeform groups, formatting, layers, history, independent copies, deliberate linking and phone overrides. | B02–B06 and B13 pass. Demonstrate two distinctly different sites with the same tools. |
+| 3 · Expand visual editing | Add Blank, Writing, the portfolio library, pages and links, placement guides, freeform groups, formatting, layers, history, independent copies, deliberate linking and phone overrides. | B02–B06, B13 and B16 pass. Demonstrate two distinctly different sites with the same tools. |
 | 4 · Prove recovery and review | Complete local durability, media retry, cross-browser sync, version recovery, validation, privacy and download checks. Preserve migration bridge independently. | B01 and B07–B13 pass. B14 required before founder migration. Private backup works even with layout errors. |
 | 5 · Observe the first cohort | Deploy verified staging configuration for 2–3 invited participants, with a feedback path and support owner. Conduct QA-03. | Record obstacles and hints, fix critical issues, repeat affected tasks and decide whether to expand. No speed target. |
 
@@ -35,7 +39,7 @@ Scores are engineering estimates for this product stage. Each scale runs from 1 
 | 3 · Versions and templates | 4 | 4 | 4 | 2 | Restores prevent destructive changes. Cross-page references complicate snapshots and retain storage. M1 recovery and starter, richer upgrades later. |
 | 4 · Private references | 3 | 2 | 4 | 2 | Useful for the founder. Small interface, meaningful privacy boundary and image storage. Preserve on import. Extend after M1. |
 | 5 · Responsive preview | 5 | 5 | 5 | 1 | Phone quality determines whether output works. Font measurement and layered layouts are fragile, mostly client-side. M1 with shared renderer. |
-| 6 · AI proposals | 2 | 4 | 4 | 4 | Optional convenience introduces validation, external data handling and metered inference. Later, after commands and quotas. |
+| 6 · Optional selected-item suggestions | 2 | 4 | 4 | 4 | Optional convenience introduces validation, external data handling and metered inference. Later, after commands and quotas. |
 | 7 · GitHub panel | 2 | 3 | 3 | 2 | Valuable for a subset. Calendar correctness and provider failures need testing. Preserve imported counts, defer scheduled calls. |
 | 8 · Mascot | 2 | 3 | 3 | 1 | Distinctive for one design. Motion and hit areas need care, with little server cost. Preserve founder behavior separately. |
 | 9 · Structured content | 4 | 4 | 3 | 2 | Writing and work samples help first-time creators. Record links, dialogs and media handling depend on the document and renderer. M1 basics, specialist blocks later. |
@@ -51,3 +55,17 @@ M1 recovery step 4 uses the [T25 protocol](08-data-and-sync.md#t25--checkpoint-a
 M1 step 4 exercises [branch resolution](08-data-and-sync.md#t26--branch-resolution) before the broader backup and import checks.
 
 M1 step 3 uses T24’s merged structural and seven-width browser findings and an explicit repair return. Step 4 still requires independent private recovery, even when website design checks fail. Focused ticket evidence does not score B09/B13 or authorize a guided trial.
+
+T27 local recovery evidence covers checkpoint naming, preview/cancel, page-only restore with conflicting linked content, retry, undo and reload. Staging and the formal B08 evaluation remain separate gates.
+
+**T28 · Local v2 recovery · 2026-12-29**
+
+The local v2 backup service passed isolated Worker checks and a cross-account HTTP round trip. T29 covers browser export and restore, T30 covers storage and cleanup, and T31 covers quota recovery and workspace closure controls. Staging and formal B11 evaluation remain separate gates.
+
+**T30 · Local workspace operations · 2026-12-29**
+
+Local quota, cleanup and closure services passed isolated Worker checks. T31 adds the creator-facing controls. Before hosted use, verify fresh sign-in evidence and arrange a scheduled removal job. The local controlled-clock test does not establish a production schedule.
+
+M1 recovery step 4 includes T29’s device/cloud backup, consent and staged new-design restore, with incomplete and segmented recovery visible independently of website eligibility.
+
+D19 · T41 supplies the registry, T42 adds researched original templates and T43 provides discovery and preview. Exercise B16 against the integrated collection. W01 can use any resulting design as the outline for a private brief.

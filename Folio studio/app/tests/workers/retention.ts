@@ -1,5 +1,5 @@
 import {getPlatformProxy} from 'wrangler'
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {collectRetained,sweepStaged} from '../../src/server/storage/retention'
 import type {Bindings} from '../../src/server'
@@ -11,8 +11,8 @@ const now=Date.now(),day=86400000
 const run=(sql:string,...args:(string|number)[])=>DB.prepare(sql).bind(...args).run()
 const get=(sql:string)=>DB.prepare(sql).first()
 try{
- for(const file of ['0001_accounts','0002_projects','0003_revisions','0004_assets','0005_retention']){
-  const sql=readFileSync('migrations/'+file+'.sql','utf8')
+ for(const file of readdirSync('migrations').filter(f=>f.endsWith('.sql')).sort()){
+  const sql=readFileSync('migrations/'+file,'utf8')
   for(const q of sql.split(/;\s*(?=CREATE |ALTER )/))if(q.trim())await run(q)
  }
  await run("INSERT INTO memberships VALUES ('scope','local','a@example.invalid','A',1)")

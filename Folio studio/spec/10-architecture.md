@@ -1,6 +1,6 @@
 # 10 · Application architecture
 
-**Confirmed D09–D12.** The hosted beta supports isolated creator workspaces, blank and original minimal writing designs, visual editing, phone layouts, save and recovery and ready-to-host ZIP downloads. Folio hosting and reviewed publication with rollback follow in the next milestone. Hugo Markdown and image exchange, AI and live integrations are deferred. **Inherited direction.** Use Cloudflare for application hosting and storage. Keep DeepSeek as the intended provider for a later assistant. **Proposed beta implementation.** Use one TypeScript codebase with separate studio and public route boundaries. The following is a design to validate in Workers. No deployment or tested dependency version is implied.
+**Confirmed D09–D12.** The hosted beta supports isolated creator workspaces, Blank, Writing and catalog designs, visual editing, phone layouts, save and recovery and ready-to-host ZIP downloads. Folio hosting and reviewed publication with rollback follow in the next milestone. The initial manual trial defers Hugo exchange, external model calls and live integrations. [D18](15-website-builder.md) defines the core website builder. **Inherited direction.** Use Cloudflare for application hosting and storage. Keep DeepSeek as the intended provider for a later assistant. **Proposed beta implementation.** Use one TypeScript codebase with separate studio and public route boundaries. The following is a design to validate in Workers. No deployment or tested dependency version is implied.
 
 ## ARC-01 · Runtime responsibilities
 
@@ -95,3 +95,15 @@ T35 checks membership by issuer and subject first. Only pending invitations can 
 T13 implements private export jobs and verified streaming ZIP assembly in [app/src/server/services/exports.ts](../app/src/server/services/exports.ts). The Worker uses Astro's request execution context for post-response packaging, D1 records progress, review/revision links and expiry, and R2 holds staged archives under workspace-scoped export keys. Lazy cleanup removes expired or cancelled bytes and revision pins; scheduled cleanup remains T30. The shared visitor projection now carries the display descriptors of used images and uses renderer version `folio-static-3`, so packaging rechecks frozen digests without contacting mutable source data. The [lightweight task record](../state.md) lists points for higher-end review. Local checks do not validate real Cloudflare binding behavior or latency.
 
 T15 staging preparation lives in [the private staging procedure](../app/STAGING.md). Record the deployed version, Access policy, migration rehearsal, spending alerts and two-account evidence after an authorized staging run.
+
+**T28 · Local v2 recovery · 2026-12-29**
+
+The Worker delegates backup and import validation to `app/src/server/services/backups.ts`. Storage in `storage/imports.ts` binds an immutable R2 manifest to a D1 import session and pins verified media. The conditional creation batch in `storage/projects.ts` makes the import ID the creation key. Terminal cleanup removes staging bytes before marking cleanup complete, so a failed deletion can be retried without losing the receipt. See the [endpoint contract](../app/BACKUP-API.md).
+
+**T30 · Local workspace operations · 2026-12-29**
+
+The [workspace API](../app/BACKUP-API.md) derives scope from the verified session. Cleanup accepts continuation cursors for bounded passes. Only internal jobs supply maintenance clocks and process delayed removal. No production scheduler is installed. The service must retry interrupted object deletion before marking removal complete.
+
+## ARC-08 · Website builder boundary
+
+Resolve a private brief against a saved outline, propose a site plan and create a separate candidate. Bind the candidate to its source and validate it before preview and adoption. Keep generation behind a narrow interface so synthetic workflow tests and live generation evidence remain distinguishable. The same semantic renderer serves accepted designs, review and ZIP. See [WEB-05](15-website-builder.md).

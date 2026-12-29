@@ -83,3 +83,11 @@ Use the [Images binding](https://developers.cloudflare.com/images/transform-imag
 ## T13 local validation
 
 Website export archives are capped at 1,000 entries and 300 MiB, use private workspace/project/export keys, and reject traversal, case-colliding paths and reserved device names before R2 write. Packaging streams bounded entries through the Worker without buffering the whole archive, verifies each source digest and the staged object's size and SHA-256, and serves bytes only to an active owner after reopening; membership is rechecked before streaming. Two recent preparing jobs per workspace return `429 busy`, and DELETE only removes staged bytes when it actually wins the preparing→cancelled transition. Expired bodies and revision pins are removed lazily on export route use, with a 24-hour job window. Local Worker checks cover rate limiting and membership revocation, but do not prove real Cloudflare `waitUntil` timing, R2 limits or production storage costs; T15 and T30 own those checks.
+
+**T28 · Local v2 recovery · 2026-12-29**
+
+Authorize the source revision and each destination import separately. Require consent for private notes and references, strip excluded references from the file set and verify original size, type, dimensions and digest before attaching. Allow three active staging sessions per workspace. The inline transfer switches to segmentation above 96 MiB encoded including the manifest or over 100 originals. Enforce the aggregate media allowance across parts. Treat interrupted streams as incomplete and keep the creator’s recovery source.
+
+**T30 · Local workspace operations · 2026-12-29**
+
+Request a five-minute challenge and require explicit confirmation. Hosted confirmation requires a different signed assertion with auth_time after challenge creation. Reject missing auth_time and issuance time alone. Only disposable C/R fixtures may use synthetic HTTP closure. Atomically revoke membership, cancel staged jobs and record opaque audit metadata. After 30 days, remove scoped private objects in bounded pages, remove dependent rows and anonymize membership and closure identity. Retain opaque audit records. Provider backups, disconnected devices and downloaded copies remain outside this operation.

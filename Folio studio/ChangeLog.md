@@ -64,3 +64,21 @@ T39 handles an export that completes just before cancellation. Review reloads th
 - T22 · Added basic project cards and a reusable project library. Linked title, summary and source image coexist with independent placement fields. Confirmed linked edits, local crop, unlink and undo, delete impact, reopen and filtered website ZIP with local Workers and Chromium.
 
 - T24 · Completed private seven-width Review scanning, merged structural/layout findings, focused repair and Return to Review. Hidden siblings retain correct attribution. Confirmed clipping and solid coverage block; decoration and external destinations warn. Chromium/local Worker repair and offline ZIP evidence recorded in state.md.
+
+- 2026-12-29 · T27. Completed interrupted History UI, checkpoint naming, retention/storage display, visual page/design restore and exact confirmation retry, outbox adoption and Undo. Fixed narrow dialog explanation wrapping. Local Chromium verifies Home restore preserves Work and prior ZIP bytes. Integration audit fixed ignored site-wide text alignment in the shared renderer and checked inherited spacing, phone fit, locks and privacy.
+
+2026-12-29 · T28: private v2 backups stream originals after consent; segmented manifests use separate bounded originals. Import stages and validates before creating a new private design. Conditional confirmation preserves a single receipt; cleanup retries terminal staging deletion and keeps mutation tombstones. See app/BACKUP-API.md. Review renderer text-2 invalidates pre-alignment candidates. Local checks only.
+
+2026-12-29 · T30 local usage and pin API, bounded cleanup and challenge/closure API added. Capacity guards include manifests, artifacts and preparing export reservations. Hosted closure requires explicit signed auth_time and remains staging-unverified; local closure protects A/B fixtures. Internal delayed removal anonymizes retained identity metadata and preserves opaque audit events. Isolated quota, backup, cleanup and closure evidence lives in app/tests/workers/backups.ts; no production schedule or deployment.
+
+- 2026-12-29 · T29. Added private device/cloud backup dialog, explicit private consent, bounded segmented originals, incomplete-source reporting, and v2 restore preview/staging/new-design confirmation with exact retries and cancellation escape. Browser backup.mjs verifies offline failed uploads and cross-workspace recovery.
+
+2026-12-29 · T31 completed storage usage, cleanup, backup access, copyable diagnostics and workspace closure. Verified local Chromium quota.mjs with a simulated 429 and disposable R.
+
+2026-12-29 · Added System, Light and Dark studio controls with independent portfolio colors. Documented the website builder, B15 evaluation and proposed W01–W05 work. Generation remains a specification.
+
+2026-12-29 · T41 added the shared starter catalog, extensible v2 source IDs, contract checks and an isolated D1/R2 project creation test. D19 specifies the portfolio collection and gallery.
+
+2026-12-29 · Catalog integration now includes nine original portfolio starters alongside Writing. The gallery previews editable layouts with desktop and phone navigation. Ten starters passed isolated creation, replay and reopen checks. Static renderer output passed 210 offline page-width checks.
+
+2026-12-29 · W01 added Plan website in the editor. The planning dialog supports private requests, locks, editable routes and a synthetic map. Generation follows in W02.

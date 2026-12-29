@@ -151,3 +151,19 @@ Compare changes using the pending branch’s base revision. When the base expire
 The interim private emergency file contains `version: 2`, `kind: "folio-backup"`, a portable `document` with remapped media IDs, base64 originals in `files`, an explicit `complete` flag, and `missing` and `omitted` lists. Fetch available originals only from the authenticated origin or local blobs. Check size and SHA-256. Exclude sync receipts, account IDs, credentials and private content without consent. Cap inline media at 96 MiB encoded, reserving room for metadata and the document. A partial file cannot authorize discarding local work. T28 and T29 add private import and segmented recovery.
 
 T23 · A page may carry an ISO calendar date in `entryDate`. Its name supplies the dated list title, its parent supplies the list and return target and its ordinary child nodes hold the body. Neither list rows nor return URLs are stored separately. Writing v1 stores the optional theme width `readingWidth` in CSS pixels, from 320 through 1440. Documents without these fields retain their existing behavior.
+
+**T28 · Local v2 recovery · 2026-12-29**
+
+Stage a validated manifest under the receiving workspace and actor for 24 hours. Retry the same input with the same mutation ID. Changed content needs a new ID. Verify every missing original before confirmation. Remap media references in nodes, records and private attachments together, preserving linked and independent records and phone overrides. Commit the new design, initial revision and receipt together. A lost confirmation response can be recovered from the same import ID even after expiry. Cancelled and expired staging IDs cannot restart an import.
+
+**T30 · Local workspace operations · 2026-12-29**
+
+Count retained documents, original and display media, uncleaned import manifests, stored ZIPs and active export reservations. Migration 0012 conservatively accounts for older staged manifests with missing lengths until cleanup. Fence expired reservations before removing parts. Retain current heads and active pins, and apply the 24-hour orphan grace. A failed removal must remain eligible for retry.
+
+## T29 · Device recovery consumer
+
+Browser backup remaps asset identifiers without queue receipts or account bindings, includes private fields only by explicit checkbox and checks original byte count/SHA-256. Inline media stays within the 96 MiB encoded budget; larger or missing material recommends segmented files. A segmented file is at most 10 MiB and the set at most 250 MiB/1,000 originals. The manifest and source files remain with the creator until confirmation. The restore session is held only in the current dialog and bound to the verified account/workspace before every mutation. No source file is persisted to another identity’s device cache. A changed account pauses the operation. Original device outboxes stay intact. Incomplete sources retain their warning even when supplied missing files make the staged graph valid. Omitted private material is not reconstructed.
+
+T31 · IndexedDB v2 adds a closed-workspace store while retaining v1 outboxes. After confirmed closure, stop the outgoing queue and atomically fence writes and delete branches for the exact origin, account and workspace. Matching tabs leave the editor. A lost response or denied request preserves device copies.
+
+T41 · Starter provenance is optional v2 metadata. Accept historical blank and writing values plus lowercase hyphenated IDs up to 64 characters. A saved design can reopen even if the source is retired. Validate the document independently from provenance, which grants no access, executes no code and stays outside the visitor projection.

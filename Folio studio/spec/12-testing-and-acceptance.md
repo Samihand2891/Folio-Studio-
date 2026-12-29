@@ -79,3 +79,33 @@ T23 · For B06, app/tests/browser/writing.mjs uses local C exclusively. Verify b
 The Writing journey also changes type, decodes a bundled article image offline and checks toolbar reachability at 930 and 390 CSS pixels. The workspace journey reaches the canvas by pressing Tab then Enter on the skip control.
 
 T24 focused B09/B13 evidence uses app/tests/browser/repair.mjs with exclusive disposable identity R. A test-only shadow style reproduces a clipped phone heading; an unresolved button also blocks approval. Verify Fix focus, Phone scope, Return to Review, hidden sibling and hidden section mapping, and fresh measurements after repair. A known opaque CSS cover blocks a heading; an outlined decorative circle and unverified external destination warn only. Download the repaired real Worker ZIP, extract and open it offline in Chromium at all seven widths, verify phone type size, relative destination and no horizontal overflow. Screenshots: app/evidence/t24-issues.png, t24-repaired.png and t24-phone.png. Injected clipping is fault simulation, not a claim that ordinary flow headings clip. Hosting and other browser engines remain untested.
+
+T27 · `app/tests/browser/history.mjs` uses exclusive synthetic C with the actual local Worker and Chromium. Check named checkpoint, pending-edit guard, Escape focus, proposed Home and Work views, narrow dialog bounds, cancel without writes, dropped confirmation reply and exact retry, cloned conflicting linked record, unchanged Work, protected parent, Undo, reload and unchanged prior ZIP bytes. Screenshots: `app/evidence/t27-desktop.png` and `t27-narrow.png`. `app/tests/browser/integration.mjs` checks inherited spacing/alignment, parent locks, phone fit modes and reset, private-note exclusion and offline ZIP rendering at seven widths; CSS zoom approximates 200% browser zoom. These focused local checks do not score formal evaluation or staging.
+
+**T28 · Local v2 recovery · 2026-12-29**
+
+Run `PATH="$PWD/node_modules/.bin:$PATH" tsx tests/workers/backups.ts` from app/ with nonpersistent D1, R2 and Images. Verify consent, file retry, a single confirmation receipt, cancellation, expiry and cleanup after injected deletion failure. Separately restore linked and independent records with a custom phone order. Compare the re-exported graph. Altered or oversized parts must leave the expected file missing and zero visible projects. Local evidence is in [the ledger](../state.md). Formal B11 evaluation remains pending.
+
+**T30 · Local workspace operations · 2026-12-29**
+
+Extend the local T28 Worker run with a race for the last upload allowance, backup at capacity, pin and usage checks, ZIP reservation and cancellation, stale verification and shared A/B protection. Close only a disposable fixture. Verify immediate denial, controlled 30-day removal, retry after deletion failure, anonymization and survival of a foreign object. Run `tsx tests/workers/retention.ts` for retention coverage. These checks leave formal B11/B12 and hosted behavior unverified.
+
+T29 focused B07/B09/B11 checks use app/tests/browser/backup.mjs with disposable R source and C destination. Fail image reservation, preserve local original and unresolved destination, back up offline with and without private notes, verify digests and phone overrides, download segmented originals and manifest, restore under C with consent, replay a dropped confirmation, verify one new design and unchanged source, refuse missing media, cancel a staged import, and leave when cancellation is offline. Check cloud backup and an offline remote-original omission separately. Artifacts app/evidence/t29-offline.png and t29-restored.png. No A/B mutation, legacy migration or hosted test.
+
+T31 · Run app/tests/browser/quota.mjs on disposable R. Inject a 429 with private error text. Compare the copied report to the allowed fields, prepare backup, run cleanup, cancel closure and verify the original head. Confirm closure and verify 403 plus survival of a foreign device branch. Real quota races and delayed deletion use T30 Worker checks.
+
+### B15 · Website builder
+
+Give the builder the same rough intro, portrait and three project records twice. Request an editorial case-study portfolio and a compact engineering index. Compare the resulting hierarchy, type, spacing, navigation, imagery and mobile reading order. Require visibly distinct compositions with preserved facts and protected choices. Ask an independent reviewer to identify the lead project and primary visitor action and explain any ambiguity.
+
+Exercise a real detail link and return path, a missing email and a service-dependent form. Check each feature status against actual behavior. Revise one section, reject a stale proposal, undo an accepted change and reopen. Inspect all seven widths, keyboard focus, long titles, broken images and extracted offline links. Verify private brief markers are absent. Record generation source and failures. A static fixture tests plumbing only. B15 gates claims of builder readiness independently of B01–B13.
+
+### B13 · Studio appearance extension
+
+Run app/tests/browser/appearance.mjs and inspect both themes. Check System changes, reload, a narrow dialog, portfolio color isolation and identical saved revision. Run the backup and quota journeys alongside this check.
+
+### B16 · Template discovery and independence
+
+Run tests/contracts/catalog.test.ts and tests/workers/catalog.ts against the registered collection. Check duplicate and reserved identity rejection, absence of private data, fresh IDs, old v2 parsing, creation replay, reopening and visitor sample exclusion. In Chromium compare an empty search and a matching filter. Preview desktop and phone, cancel, then create an editable copy and reopen it. Compare two copies after editing one. Inspect the exported result for private markers and unadopted sample content. Distinguish test coverage on Writing alone from a completed portfolio collection run.
+
+W01 · Use tests/browser/brief.mjs with disposable R to verify route correction, invalid address rejection, lock visibility, cancellation and return focus, plan clearing, design isolation and absence of private instructions from backup. Compare saved revisions and observe API writes. This exercises planning only.

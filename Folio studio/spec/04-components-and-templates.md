@@ -1,10 +1,10 @@
 # 04 · Components and templates
 
-**Confirmed.** Launch with a blank design and one original minimal writing starter. Each placement is independent by default. Connecting content requires an explicit choice. First testers edit visually, check the phone layout, save and recover their work, then download a ready-to-host website ZIP.
+**Confirmed.** Keep Blank and the original Writing starter directly available. D19 expands the catalog with original portfolio designs. Each placement is independent by default. Connecting content requires an explicit choice. First testers edit visually, check the phone layout, save and recover their work, then download a ready-to-host website ZIP.
 
 **Inherited from the [handoff](../context.md).** Preserve the founder's existing portfolio and private material during migration. Keep that design separate from starter content. Existing designs survive template releases.
 
-**Proposed defaults.** The controls below describe a practical beta implementation. The optional examples test the editor's range. They do not require more launch templates.
+**Proposed defaults.** The controls below describe a practical beta implementation. The optional examples test the editor's range. The exact catalog size is a working choice.
 
 ## CMP-01 · What a creator can add
 
@@ -105,3 +105,13 @@ An admitted creator chooses **Project** to place a new draft or recover an unuse
 **Duplicate independently** creates both a placement and its own record on the chosen page. **Link content** compares the source and current content before confirmation, preserving local fields. Cancelling has no effect. Each linked placement can navigate to the others. Unlink clones the record. Removing a placement leaves unused content available in the Project dialog. Deleting the project lists all placements and removes them and their notes after confirmation. A locked placement prevents deleting all uses or editing shared fields. Undo restores the prior bindings. The website includes only used records and media. A summary hidden everywhere stays out of the reviewed projection.
 
 Verify independent copies, editing, linking, unlinking, deletion impact and the resulting ZIP via `node tests/browser/work.mjs`. The detailed legacy fields in CMP-03 remain separate from this basic card.
+
+## CMP-06 · Portfolio template library
+
+An admitted creator can browse the collection from My designs, search by name or purpose, filter by category and preview the actual editable composition at desktop and phone sizes. Show a clear way to reset an empty search. Opening or leaving a preview consumes zero design slots. Name the new copy and explicitly choose the starter. Respect capacity and explain how to recover from creation failures. Reuse the same mutation and document for an uncertain retry. Each subsequent deliberate use creates independent nodes, pages and records.
+
+Each entry has a stable lowercase hyphenated ID, display name, category, description, positive version and factory. The [catalog](../app/src/document/catalog.ts) accepts the same editable v2 documents as the manual editor. Retired starters remain readable through the saved document. Future template releases affect fresh copies only. Keep original example details marked as samples and keep user-specific references and uploaded asset identifiers out of bundles.
+
+Study public examples for navigation, density, hierarchy, reading order and mobile behavior. Record source URLs and abstract lessons. Design original compositions with synthetic copy. Never bundle a portfolio owner’s code, names, contacts, images or work claims. Prioritize meaningful variations in content structure over palette variants.
+
+The first collection has nine original portfolios plus Writing. See [research and sources](../app/TEMPLATE-RESEARCH.md). Photography and art studies use editable color fields as placeholders. Use the image tool to add real media. Blank remains a separate entry.

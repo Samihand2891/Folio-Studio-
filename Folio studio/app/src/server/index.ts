@@ -8,3 +8,5 @@ export * from './services/restore'
 export * from './services/reviews'
 export * from './services/exports'
 export * from './services/backups'
+
+export * from './services/workspace'

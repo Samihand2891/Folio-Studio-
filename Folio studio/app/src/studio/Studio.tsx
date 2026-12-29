@@ -1,4 +1,8 @@
+import {Appearance} from "./Appearance"
+import {WorkspaceStatus} from './WorkspaceStatus'
+import {ImportBackup} from './ImportBackup'
 import {WritingCard} from './Writing'
+import {TemplateCatalog} from './TemplateCatalog'
 import type {Design} from '../document'
 import { Thumbnail } from "./Thumbnail"
 import { useEffect, useRef, useState } from 'react'
@@ -21,26 +25,40 @@ type View =
   | { kind: 'editor', project: Project, session: Session }
   | { kind: 'workspace', projects: Summary[], session: Session }
 
-function Workspace({ projects, session, open }: Extract<View,{kind:'workspace'}> & { open: (action:Action) => void }) {
+function Workspace({ projects, session, open, onClosed }: Extract<View,{kind:'workspace'}> & { open: (action:Action) => void,onClosed:()=>void }) {
   const modal = useRef<HTMLDialogElement>(null)
   const [title, setTitle] = useState('')
+  const [importing,setImporting]=useState(false)
+  const [storage,setStorage]=useState(false)
   return <main className="workspace">
     <div className="workspace-title">
       <h1>My designs</h1>
       <span>{projects.length} of {session.limits.projects} designs</span>
     </div>
-    <div className="cards">
+    <div className="workspace-actions"><button onClick={()=>setImporting(true)}>Restore backup</button>
+    <button onClick={()=>setStorage(true)}>Storage and recovery</button></div>
+    {storage&&<WorkspaceStatus session={session} close={()=>setStorage(false)} closed={onClosed}/>}
+    {importing&&<ImportBackup session={session} close={()=>setImporting(false)} opened={projectId=>open({opening:projectId})}/>}
+    <h2 className="workspace-section-heading">Start a design</h2>
+    <div className="quick-starts">
       <button className="design blank" aria-label="Start blank" onClick={()=>modal.current?.showModal()} disabled={projects.length>=session.limits.projects}>
         <div className="cover"><span className="paper"><span>+</span></span></div>
         <strong>Start blank</strong><small>One empty Home page</small>
       </button>
       <WritingCard disabled={projects.length>=session.limits.projects} create={document=>open({creating:{title:document.site.title,mutationId:crypto.randomUUID(),document}})}/>
+    </div>
+    <section className="saved-designs" aria-labelledby="saved-designs-label">
+    <h2 id="saved-designs-label" className="workspace-section-heading">Your saved designs</h2>
+    {!projects.length&&<p className="saved-designs-empty">Your work will be here. Start fresh or explore a template below.</p>}
+    <div className="cards">
       {projects.map(project => <button className="design" key={project.projectId} onClick={()=>open({opening:project.projectId})}>
         <Thumbnail project={project}/>
         <strong>{project.title}</strong>
         <small>Saved {new Date(project.updatedAt).toLocaleString(undefined, {dateStyle:'medium',timeStyle:'short'})}</small>
       </button>)}
     </div>
+    </section>
+    <TemplateCatalog disabled={projects.length>=session.limits.projects} create={document=>open({creating:{title:document.site.title,mutationId:crypto.randomUUID(),document}})}/>
     {projects.length >= session.limits.projects && <p>Design limit reached. Open a saved design to continue.</p>}
     <dialog ref={modal} aria-labelledby="create-label">
       <form onSubmit={event=>{
@@ -102,7 +120,11 @@ export default function Studio() {
   useEffect(()=>{
     void open()
     const channel = new BroadcastChannel('folio.session')
-    channel.onmessage=()=>{clear(); location.replace('/')}
+    channel.onmessage=event=>{
+      const message=event.data
+      if(message?.type==='workspace-closed'&&(message.accountId!==owner.current?.accountId||message.workspaceId!==owner.current?.workspaceId))return
+      clear();location.replace('/')
+    }
     const recheck=async()=>{
       const original=owner.current
       if(!original||document.hidden)return
@@ -141,12 +163,20 @@ export default function Studio() {
     location.replace(local?'/':'/cdn-cgi/access/logout')
   }
 
-  if(view.kind==='editor') return <Editor session={view.session} project={view.project} home={()=>open()} signOut={signOut} />
+  function completedClosure(){
+    const local=owner.current?.local
+    clear()
+    if(local)document.cookie='folio-local=; Max-Age=0; Path=/; SameSite=Strict'
+    location.replace(local?'/local':'/cdn-cgi/access/logout')
+  }
+
+  if(view.kind==='editor') return <Editor onClosed={completedClosure} session={view.session} project={view.project} home={()=>open()} signOut={signOut} />
   return <div className="studio">
     <header className="top"><Brand/><span className="grow"/>
+      <Appearance/>
       {owner.current && <button onClick={signOut}>Sign out</button>}
     </header>
-    {view.kind==='workspace' && <Workspace {...view} open={open}/>}
+    {view.kind==='workspace' && <Workspace {...view} open={open} onClosed={completedClosure}/>}
     {view.kind==='pending' && <p className="notice" role="status">{view.label}</p>}
     {view.kind==='error' && <main role="alert" className="notice">
       <h1>{view.error.status===403?'Access denied':view.error.status===401?'Sign in required':'Could not open your work'}</h1>

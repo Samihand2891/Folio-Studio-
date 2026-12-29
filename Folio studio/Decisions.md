@@ -65,3 +65,19 @@ T39 uses the API error code to distinguish a completed cancellation race from a 
 - T22 · Place projects as explicit drafts. Preserve displaced content in Unused projects when linking and make an independent record for each duplicate or unlink. Give each placement a separate crop, destination and summary visibility.
 
 - T24 · Use the same visitor renderer in an isolated shadow tree for private measurements. Preserve uncertain overlap as a warning. Fix selects the object and keeps a return to a fresh Review; a failed scan cannot approve website output.
+
+- 2026-12-29 · T27. Require pending work to sync before restore preview; adopt a verified server restore without duplicating its save. Retain a visual preview and dependency explanation, a protected prior head and one Undo. Retry ambiguous confirmations unchanged. Theme alignment inherits through the same renderer as spacing and typography.
+
+2026-12-29 · T28: private v2 backups stream originals after consent; segmented manifests use separate bounded originals. Import stages and validates before creating a new private design. Conditional confirmation preserves a single receipt; cleanup retries terminal staging deletion and keeps mutation tombstones. See app/BACKUP-API.md. Review renderer text-2 invalidates pre-alignment candidates. Local checks only.
+
+2026-12-29 · T30 local usage and pin API, bounded cleanup and challenge/closure API added. Capacity guards include manifests, artifacts and preparing export reservations. Hosted closure requires explicit signed auth_time and remains staging-unverified; local closure protects A/B fixtures. Internal delayed removal anonymizes retained identity metadata and preserves opaque audit events. Isolated quota, backup, cleanup and closure evidence lives in app/tests/workers/backups.ts; no production schedule or deployment.
+
+- T29 · Keep editable recovery separate from website eligibility. Originals are verified before inclusion/upload, private fields require explicit consent and restore creates a separate design. Segmented download requests require creator file verification. No automatic draft replacement or publication.
+
+T31 · Support details allow only operation, build, status, known code, UUID request ID, connectivity and pending flag. Closure requires a verified receipt before removing scoped local copies.
+
+2026-12-29 · D17 adds browser-local studio appearance. D18 makes the canvas and a feature brief inputs to an integrated website builder. The optional selected-text assistant has a narrower role. See spec/15-website-builder.md.
+
+2026-12-29 · D19. Public portfolio research informs original starter structures. Store a complete editable copy at creation, retaining a descriptive source ID and version for history.
+
+W01 uses session memory for private planning. D19 adds nine editable portfolios grounded in eight public references. See app/TEMPLATE-RESEARCH.md for attribution and design lessons.

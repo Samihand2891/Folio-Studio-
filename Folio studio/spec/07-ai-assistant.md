@@ -1,8 +1,10 @@
-# 07 · Private design assistance
+# 07 · Generation safeguards and private design assistance
+
+[The website builder](15-website-builder.md) is the central product capability. Its scope includes structure, design and working interactions. The limited selected-item assistant below is a separate optional tool. Its three patch types cannot deliver the full builder. Apply the same disclosure, permission, validation and budget principles to both.
 
 **Inherited** — The [handoff](../context.md) asks for a low-cost DeepSeek assistant that proposes changes to selected content, layout or styles. The creator must be able to preview the result, apply it explicitly and undo it in one step. A failed request cannot modify the draft.
 
-**Confirmed deferral** — The hosted editor and ready-to-host ZIP come first. Direct hosting and rollback follow in the next milestone. Neither depends on AI. The beta omits AI commands, provider setup, model calls and active assistant endpoints. Neither the blank design nor the original writing starter sends content to a provider.
+**Initial manual trial · D12** — The hosted editor and ready-to-host ZIP come first. Direct hosting and rollback follow in the next milestone. Neither depends on AI. The beta omits AI commands, provider setup, model calls and active assistant endpoints. Neither the blank design nor the original writing starter sends content to a provider.
 
 **Proposed future behavior** — The contract below applies only if private assistance is enabled in a separate trial. The owner has not approved a model, allowance or launch date. Manual editing, saving, recovery and website downloads must remain available independently.
 

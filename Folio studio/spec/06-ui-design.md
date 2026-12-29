@@ -1,6 +1,6 @@
 # 06 · Studio interface
 
-**Confirmed** — The hosted editor should feel familiar to someone who makes presentations. Creators can start blank or from a suggested design, freely change pages and sections, deliberately layer objects, adjust phone layouts and download a reviewed, self-hostable website. The beta starts with **Blank** and one original minimal writing starter. Direct Folio publishing and rollback follow in the next milestone.
+**Confirmed** — The hosted editor should feel familiar to someone who makes presentations. Creators can start blank or from a suggested design, freely change pages and sections, deliberately layer objects, adjust phone layouts and download a reviewed, self-hostable website. Keep **Blank** and **Writing** directly accessible alongside the searchable portfolio library. Direct Folio publishing and rollback follow in the next milestone.
 
 **Inherited** — Preserve page thumbnails, on-canvas editing, a property inspector, private references, save feedback and undo. [Editor.png](../Editor.png) and [PPT.png](../PPT.png) show the existing arrangement. Their labels, four fixed pages and personal content reflect earlier builds.
 
@@ -11,8 +11,8 @@
 ## UI-01 · Getting to a draft
 
 - After sign-in, show only this creator's workspace. A returning creator can open a draft from a thumbnail, project name, last saved time and most recent website export. The beta shows download status only. Never infer an external deployment from a download.
-- When the workspace is empty, offer **Blank** and **Writing** side by side. Offer **Import existing Folio** separately once migration passes its checks. Skip forced tutorials and provider setup. A blank project opens an empty homepage with **Add section** and **Add text** actions. The hints disappear from Preview and exported sites.
-- Preview the writing starter at desktop and phone sizes before **Use this starter**. Show the pages, editable features and sample content included. Applying a design to an existing project uses the [template preview and recovery flow](04-components-and-templates.md). Never replace a recovered draft during onboarding.
+- Show **Blank** and **Writing** alongside saved designs, then the searchable template library even in an empty workspace. Offer **Import existing Folio** separately once migration passes its checks. Skip forced tutorials and provider setup. A blank project opens an empty homepage with **Add section** and **Add text** actions. The hints disappear from Preview and exported sites.
+- Preview Writing before **Use this starter**. For catalog designs, inspect any page at desktop or phone size, enter a name and choose **Use this template**. Show the pages, editable features and sample content included. Applying a design to an existing project uses the [template preview and recovery flow](04-components-and-templates.md). Never replace a recovered draft during onboarding.
 - Give **Writing** a compact introduction, clear text hierarchy, simple navigation and editable dated entries. Bear Blog is loose inspiration for readability. Use original typography, spacing, copy and styles. [Hugo Markdown and image portability](04-components-and-templates.md) is deferred. The beta has no Hugo controls or dependencies.
 - Import reports the source, page and asset counts, unsupported items and any conversion warnings before committing. Provide **Back** and preserve the original file. Follow [Data and sync](08-data-and-sync.md) for old browser saves.
 - Distinguish loading, no projects, offline cache, expired sign-in and access denied. A failed request must never look like a new empty workspace.
@@ -128,3 +128,31 @@ T23 · [Writing](04-components-and-templates.md#t23--writing-v1) sits beside Bla
 An authenticated creator opens Review on a synced draft. Show Checking layout, then the seven-width completion status. Merge structural issues from the candidate with browser findings, naming severity, page, first failing width and object. Fix in editor closes Review, selects and focuses the object and chooses Phone below 768 px or Desktop otherwise. Keep Return to Review visible while repairing; it saves and rechecks the latest candidate. A changed candidate requires fresh device approvals. No repair writes content automatically.
 
 Disable confirmations and website preparation for blocking findings or an unfinished/failed scan. A failed scan exposes Retry layout checks. Warnings remain readable without disabling approval or download. The warning for an external destination does not fetch it. Private backup is independent. The split checklist follows Editor/PPT panel separation and retains the uncluttered portrait composition illustrated by Demo1 p4 and Roles. Test keyboard focus and the repair return in app/tests/browser/repair.mjs.
+
+## T27 · Version history
+
+An admitted creator opens History from a saved design. Show retained saves, checkpoint names, unavailable snapshot metadata, workspace bytes and retention rules. Naming the current checkpoint pins it without changing the draft. Pending local edits disable restore choices until Save progress completes. Expired identity or failed reads leave the draft intact and offer retry. Escape closes the dialog and returns focus.
+
+Choose a retained version and one page or Entire design, then Preview restore. Show the proposed pages, changed dependencies, addresses and links. Inspect pages without writing. Cancel preserves the head and history. Confirm uses the exact preview digest and expected head; an ambiguous reply offers Retry confirmation with the same mutation. A conflict requires another comparison. On success adopt the acknowledged revision through the outbox and create one editor undo step. Conflicting linked content becomes independent on the restored page, preserving other pages. The previous head stays protected as Before restore. Undo saves against the restored head. Prior website downloads remain unchanged.
+
+## T29 · Private backup and restore
+
+From an open design, Export backup opens a centered private dialog with current device draft, unsynced status, optional private notes/references and separate-file choice. Prepare device backup works with local originals after failed uploads or offline. Prepare cloud backup uses the acknowledged saved revision only. Missing or omitted material produces an incomplete file with a list and retry guidance; no action discards local edits. A preparation retry clears prior results. A file is never presented as safely saved merely because its download was requested.
+
+Separate files download one verified original at a time with portable asset-N names. Show Download requested, require the creator to verify saved media before marking a complete set, then download the small manifest. Keep all files private and together. No image is fetched from an external source. Local original bytes remain available when the network appears online but the API is unreachable.
+
+My designs offers Restore backup separately from Blank/Writing and from legacy import. Choose a v2 file up to 100 MiB or a segmented manifest, inspect its safe visitor preview and counts, explicitly consent to private material, and acknowledge any partial source. Media placeholders never fetch remote URLs. Inspect stages a validated graph, then sends one bounded verified original at a time. Missing files disable confirmation and can be supplied separately. Confirm restore requires a separate-design checkbox, preserves all existing designs and offers Open restored design. Retry uncertain staging/confirmation with the same keys. Cancel releases known staging; Leave restore without cancelling remains available if offline, expired or cancellation fails, explaining the 24-hour expiry and confirmation receipt recovery. No import or backup publishes.
+
+## T31 · Storage and recovery
+
+From My designs or the editor, open Storage and recovery to inspect usage, limits and protected items. At capacity keep the failed edit available and offer a private device backup in the editor. Clean expired temporary files runs one bounded pass and refreshes usage. Review support details shows the exact copyable report. Offer manual selection if clipboard access fails. Closing requires a challenge, fresh account verification, backup acknowledgement and typing CLOSE WORKSPACE. Cancel leaves access intact. Only a confirmed server receipt permits clearing local recovery. Offer retry if device cleanup fails.
+
+## UI-08 · Studio appearance and website direction
+
+Choose System, Light or Dark in the workspace or editor header. System follows device changes. Save the choice for this browser and reflect it across tabs. When storage is blocked, allow an in-page change. Theme the desk, panels, controls, focus indicators and dialogs independently of the portfolio. Switching appearance leaves document history, thumbnails, canvas colors and visitor output intact.
+
+The planned Build website action pairs a private feature brief with the current outline. Show the proposed site structure and feature outcomes before acceptance. Keep the original available while trying the candidate. Separate follow-up requests, direct edits and final Review. See [chapter 15](15-website-builder.md).
+
+## UI-09 · Template discovery and brief
+
+Keep the direct Blank and Writing paths. In the catalog, preserve search, category and return focus when closing a preview. Let the creator inspect navigation before creating a copy. Portfolio preview colors come from each starter in either studio appearance. In the editor, W01 lets the creator describe features, protect chosen elements and inspect a proposed page map. Label the plan as a proposal and keep the original draft available when dismissed.

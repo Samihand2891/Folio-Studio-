@@ -62,3 +62,19 @@ T39 refreshes the existing archive job when cancellation arrives after completio
 - T22 · Project → New project → Edit content → include on this page → duplicate to another page. Select the copy → Link content → compare → confirm. Unlink or remove a placement without deleting the source.
 
 - T24 · Review → scan seven widths → Fix in editor → repair selected object → Return to Review → save and rescan → confirm desktop/phone → prepare website ZIP. Warnings permit continuation. Failed scans expose retry.
+
+- 2026-12-29 · T27. Save progress → History → name checkpoint or choose retained save → select page/design → Preview restore → inspect pages/dependencies → Cancel or Confirm. Retry an interrupted confirmation using its existing request. Adopt the acknowledged head; Undo creates an ordinary new save. Work and previous downloads remain intact.
+
+2026-12-29 · T28: private v2 backups stream originals after consent; segmented manifests use separate bounded originals. Import stages and validates before creating a new private design. Conditional confirmation preserves a single receipt; cleanup retries terminal staging deletion and keeps mutation tombstones. See app/BACKUP-API.md. Review renderer text-2 invalidates pre-alignment candidates. Local checks only.
+
+2026-12-29 · T30 local usage and pin API, bounded cleanup and challenge/closure API added. Capacity guards include manifests, artifacts and preparing export reservations. Hosted closure requires explicit signed auth_time and remains staging-unverified; local closure protects A/B fixtures. Internal delayed removal anonymizes retained identity metadata and preserves opaque audit events. Isolated quota, backup, cleanup and closure evidence lives in app/tests/workers/backups.ts; no production schedule or deployment.
+
+- T29 · Export backup → choose private inclusion/device or cloud/separate files → verify requested files → keep private recovery. My designs → Restore backup → inspect source/consent → stage missing originals → confirm separate design → open. A lost confirmation retries the same receipt; offline cancellation allows leaving with expiry guidance.
+
+T31 · Failed save → Storage and recovery → Export backup → clean expired files → retry save. Review support details before copying. Confirmed closure fences scoped device recovery.
+
+2026-12-29 · Studio appearance follows the browser or a manual choice. Planned creator flow under D18 — outline → brief → mapped features → working candidate → targeted refinement → approval → saved review → ZIP.
+
+Template flow · My designs → browse → filter → inspect desktop and phone → name and create a copy → edit → review. Cancel before creation leaves all slots available. T41 supplies the shared registry.
+
+W01 · Plan website → set scope and protected choices → describe desired actions → correct the page map → preview the plan → keep for this session or cancel. Leaving the editor clears it.

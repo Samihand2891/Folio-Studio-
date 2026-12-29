@@ -1,8 +1,8 @@
 # 00 · Folio Studio product specification
 
-**Working draft · 26 December 2026 · hosted beta.** This set describes intended behavior. No production service, deployment, user test or migration is certified by these documents.
+**Working draft · 29 December 2026 · hosted beta.** This set describes intended behavior. No production service, deployment, user test or migration is certified by these documents.
 
-A creator who can arrange a presentation should be able to build, revise and publish a responsive personal site without learning code. A useful first test is whether two people can build visibly different sites from the same editing tools and then change their minds without losing work.
+Folio turns a rough visual outline and a plain-language feature brief into a polished, working website. Creators arrange content like a presentation, explain what visitors should be able to do, then try and refine an editable responsive site. Folio handles visual hierarchy, typography, navigation, interactions and mobile composition. The creator can protect intentional choices, revise a section and download a reviewed site for independent hosting. See [the website builder](15-website-builder.md).
 
 ## What the owner has decided
 
@@ -19,11 +19,14 @@ A creator who can arrange a presentation should be able to build, revise and pub
 | D09 | Hosted editor and ZIP first. Direct Folio hosting and rollback follow in the next milestone. | Download is the beta finish line. An export never changes a live site. |
 | D10 | Treat Hugo file handling as an extra. | Defer imports and exports of Hugo source. |
 | D11 | Use Bear Blog loosely. Design independently. | Build an original writing template with editable parts. No pixel-match requirement. |
-| D12 | Prioritize blank and template starts, visual editing, phone layout, save and recovery, and self-hosting. | Defer AI and live integrations. |
+| D12 | Prioritize blank and template starts, visual editing, phone layout, save and recovery, and self-hosting. | The initial editing trial defers external model calls and live integrations. D18 establishes the core builder direction. |
 | D13 | Guide every drop. Beside creates columns, above or below stacks, Freeform permits overlap. | Preview the placement before committing it. |
 | D14 | Author on a laptop or desktop, including phone layout adjustments. | The finished website works on phones. Mobile authoring is outside beta. |
 | D15 | Block confirmed breakage, explain and jump to the problem. | Design warnings allow export. Private backup remains available. |
 | D16 | Begin with 2–3 guided testers. | Record obstacles and hints before considering time targets. |
+| D17 | Add dark mode to the studio. | Studio appearance is independent of portfolio styling. |
+| D18 | Make visual structure plus a natural-language feature brief the inputs to a website builder. | Folio designs and implements a polished responsive site. Provider choice and delivery date remain open. |
+| D19 | Expand the library with original portfolio starters informed by public website research. | Preserve Blank and Writing and add independent editable designs for different professions. |
 
 **First trial.** One tester starts blank, adds a gallery, moves it to Home, draws a layered portrait, reviews the phone result and downloads the site. A second creator chooses the writing starter and edits a dated post list. Each reopens their own work and can upload the extracted files to an ordinary static host. Neither sees the other's drafts.
 
@@ -31,7 +34,7 @@ A creator who can arrange a presentation should be able to build, revise and pub
 
 ## How to read this set
 
-- **Confirmed** means D01–D16 or an explicitly approved later decision in the [decision register](14-decisions.md).
+- **Confirmed** means D01–D19 or an explicitly approved later decision in the [decision register](14-decisions.md).
 - **Inherited** means a compatible direction from the [handoff](../context.md), such as preserving local drafts, keeping reference notes private and using Cloudflare. The new audience supersedes its single-owner boundary. Owner preferences stay with the owner's design.
 - **Proposed** covers remaining design details, schedules, numerical limits, estimates and implementation choices, even when written as requirements or acceptance tests. They make the draft testable. They are open to revision. A preselected answer or silence never counts as approval.
 - **Deferred** preserves a capability outside the proposed first release. **Observed** describes evidence from the local prototype or a reference, never a promise about the hosted app.
@@ -46,6 +49,7 @@ Read the files in order for a full change review. Resolve conflicts in the decis
 | [04 Components and templates](04-components-and-templates.md) | Editable building blocks, content identity and starters |
 | [05 Interactions and motion](05-interactions-and-motion.md) | Visitor behavior, presets and reduced motion |
 | [06 UI design](06-ui-design.md) | Workspace structure, controls and feedback |
+| [15 Website builder](15-website-builder.md) | Core product journey from visual outline and feature brief to a finished, editable site |
 | [07 AI assistant](07-ai-assistant.md) | Optional author requests and validated proposals |
 | [08 Data and sync](08-data-and-sync.md) | Document, local durability, revisions and migration |
 | [09 Publishing and export](09-publishing-and-export.md) | Release review, delivery, rollback and portability |
@@ -68,3 +72,15 @@ T25 makes [checkpoint and restore](08-data-and-sync.md#t25--checkpoint-and-resto
 The [comparison dialog](06-ui-design.md#t26--resolve-competing-edits) preserves both versions after a stale save. D12 recovery remains separate from website delivery.
 
 T24 adds a [repair loop](06-ui-design.md#t24--measured-review-and-repair) to M1 Review. Confirmed clipping and inaccessible labeled actions block website preparation; uncertain overlap and external destinations warn. Private recovery remains independent of these checks.
+
+T27 exposes retained history and named checkpoints with a visual restore preview, cancellation and one-step undo. Restoring Home preserves unrelated pages and downloaded websites; see UI design and B08.
+
+**T28 · Local v2 recovery · 2026-12-29**
+
+A creator can recover a private design without a website review. The local Worker exports an editable v2 backup and restores it into a new design. The [recovery contract](../app/BACKUP-API.md) is separate from visitor ZIP delivery. Legacy imports and publishing remain outside this flow.
+
+**T30 · Local workspace operations · 2026-12-29**
+
+Creators can check workspace usage, see which retained items occupy space and request cleanup. Private backups remain available at capacity. See [safeguards and closure](11-security-and-costs.md) before testing account removal.
+
+T29 provides explicit private device/cloud backups and new-design v2 restore, independent of Review. Segmented sets retain verified originals separately. Incomplete sources remain labeled and cannot justify discarding device recovery.

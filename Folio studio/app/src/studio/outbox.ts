@@ -14,13 +14,18 @@ export const scopeKey=(session:Session,project:Project)=>JSON.stringify([
 
 function openStore():Promise<IDBDatabase> {
   return new Promise((resolve,reject)=>{
-    const request=indexedDB.open('FolioStudio.beta',1)
+    const request=indexedDB.open('FolioStudio.beta',2)
     request.onupgradeneeded=()=>{
-      const store=request.result.createObjectStore('outbox',{keyPath:['scope','branch']})
-      store.createIndex('scope','scope')
+      const db=request.result
+      if(!db.objectStoreNames.contains('outbox')){
+        const store=db.createObjectStore('outbox',{keyPath:['scope','branch']})
+        store.createIndex('scope','scope')
+      }
+      // Additive v2 migration: preserve every existing outbox record.
+      if(!db.objectStoreNames.contains('closed'))db.createObjectStore('closed')
     }
     request.onerror=()=>reject(request.error)
-    request.onsuccess=()=>resolve(request.result)
+    request.onsuccess=()=>{request.result.onversionchange=()=>request.result.close();resolve(request.result)}
     request.onblocked=()=>reject(Error('Close other studio tabs and retry.'))
   })
 }
@@ -35,18 +40,48 @@ export async function recover(scope:string):Promise<Draft[]> {
   } finally {db.close()}
 }
 
+function ownerScope(scope:string){
+ try{return JSON.stringify(JSON.parse(scope).slice(0,3))}catch{return ''}
+}
+export async function clearClosedWorkspace(session:Session){
+ const key=JSON.stringify([location.origin,session.accountId,session.workspaceId])
+ const db=await openStore()
+ try{
+  await new Promise<void>((resolve,reject)=>{
+   const tx=db.transaction(['outbox','closed'],'readwrite',{durability:'strict'})
+   tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error)
+   // This fence and deletion are atomic. Another tab cannot repopulate the scope.
+   tx.objectStore('closed').put(true,key)
+   const cursor=tx.objectStore('outbox').openCursor()
+   cursor.onsuccess=()=>{
+    const item=cursor.result
+    if(!item)return
+    if(ownerScope(item.value.scope)===key)item.delete()
+    item.continue()
+   }
+  })
+ }finally{db.close()}
+ const channel=new BroadcastChannel('folio.session')
+ channel.postMessage({type:'workspace-closed',accountId:session.accountId,workspaceId:session.workspaceId})
+ channel.close()
+}
+
 // An editing session owns a fresh branch. Only replace the recovered copy
 // in the same transaction and only if another tab has not advanced it.
 async function persist(draft:Draft,previous?:Draft,done=false) {
   const db=await openStore()
   try {
     await new Promise<void>((resolve,reject)=>{
-      const tx=db.transaction('outbox','readwrite',{durability:'strict'})
+      const tx=db.transaction(['outbox','closed'],'readwrite',{durability:'strict'})
       tx.oncomplete=()=>resolve()
       tx.onabort=()=>reject(tx.error)
       const store=tx.objectStore('outbox')
-      if(done)store.delete([draft.scope,draft.branch])
-      else store.put(draft)
+      const fence=tx.objectStore('closed').get(ownerScope(draft.scope))
+      fence.onsuccess=()=>{
+        if(fence.result){tx.abort();return}
+        if(done)store.delete([draft.scope,draft.branch])
+        else store.put(draft)
+      }
       if(previous) {
         const key=[previous.scope,previous.branch]
         const old=store.get(key)
@@ -71,6 +106,7 @@ export class Outbox {
   draft:Draft
   readonly media:Media
   mediaError=''
+  lastFailure?:Failure
 
   constructor(private session:Session,private project:Project,private notify:(status:LocalState)=>void,
     private previous?:Draft,private cloud:(value:CloudState)=>void=()=>{}) {
@@ -211,6 +247,13 @@ export class Outbox {
     this.active=false
   }
 
+  async haltClosed(){
+    this.active=false;clearTimeout(this.timer)
+    await this.busy
+    await this.queue
+    this.media.dispose()
+  }
+
   private async commit():Promise<boolean>{
     try {
       while(this.pending&&this.active) {
@@ -254,11 +297,13 @@ export class Outbox {
         this.draft={...this.draft,flight:undefined,baseRevisionId:result.revisionId}
         await this.store(!this.pending)
         this.retries=0
+        this.lastFailure=undefined
       }
       this.cloud(navigator.onLine?'':'Offline')
       return !this.pending
     } catch(error){
       if(!this.active)return false
+      this.lastFailure=error instanceof Failure?error:new Failure(0,'Save interrupted.')
       const status=error instanceof Failure?error.status:0
       if(status===422||status===413){
         this.draft={...this.draft,flight:undefined}

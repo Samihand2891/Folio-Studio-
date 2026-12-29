@@ -1,4 +1,5 @@
 import {activeOwner,scopeArgs,type Scope} from './accounts'
+import {storageBytes} from './assets'
 import type {Bindings} from '../services/session'
 const filter='workspace_id=?1 AND project_id=?4 AND actor=?2 AND EXISTS('+activeOwner+')'
 export type ExportStatus='preparing'|'ready'|'failed'|'cancelled'|'expired'
@@ -20,6 +21,7 @@ export async function reserveExport(db:D1Database,s:Scope,projectId:string,revie
    SELECT workspace_id,project_id,id,revision_id,?6,actor,?7,?10,?11,'preparing',?12,?8,?9 FROM reviews
    WHERE ${filter} AND id=?5 AND desktop='pass' AND phone='pass' AND expires_at>?8
     AND revision_id=(SELECT head FROM projects WHERE workspace_id=?1 AND id=?4)
+    AND ${storageBytes}+314572800<=1073741824
     AND (SELECT COUNT(*) FROM website_exports WHERE workspace_id=?1 AND status='preparing' AND created_at>?8-120000)<2`)
    .bind(...scopeArgs(s),projectId,reviewId,id,mutationId,now,expiry,kind,filename,filesTotal),
   db.prepare(`INSERT OR IGNORE INTO resource_pins SELECT workspace_id,project_id,revision_id,'export',id,expires_at
@@ -58,6 +60,7 @@ export function finishExport(db:D1Database,s:Scope,projectId:string,id:string,ke
  return db.prepare(`UPDATE website_exports SET status='ready',body_key=?6,digest=?7,bytes=?8,prepared_at=?9,
    files_done=files_total
   WHERE ${filter} AND id=?5 AND status='preparing' AND expires_at>?9 AND created_at>?9-120000
+   AND ${storageBytes}-314572800+?8<=1073741824
    AND revision_id=(SELECT head FROM projects WHERE workspace_id=?1 AND id=?4)
    AND EXISTS(SELECT 1 FROM reviews r WHERE r.workspace_id=?1 AND r.project_id=?4 AND r.id=website_exports.review_id
       AND r.desktop='pass' AND r.phone='pass' AND r.expires_at>?9)`)

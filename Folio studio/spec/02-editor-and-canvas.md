@@ -6,7 +6,7 @@
 
 **Confirmed D14.** Create on laptop or desktop and adjust the phone layout there. The finished website supports phone viewing. Full phone authoring is outside the beta.
 
-**Proposed defaults.** Advanced selection tools and a richer reference library remain optional. AI and live integrations are deferred.
+**Proposed defaults.** Advanced selection tools and a richer reference library remain optional. The initial manual trial defers external AI and live integrations. [WEB-01](15-website-builder.md) uses the canvas as input to the core builder. Preserve explicit locks and let the creator distinguish a rough arrangement from an exact composition.
 
 ## ED-01 · Create and organize a site
 
