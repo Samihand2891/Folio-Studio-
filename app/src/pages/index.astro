@@ -1,0 +1,16 @@
+---
+import Appearance from "./_Appearance.astro"
+import Studio from '../studio'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Appearance/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Folio Studio</title>
+  </head>
+  <body>
+    <Studio client:only="react"><p slot="fallback">Opening Folio Studio…</p></Studio>
+  </body>
+</html>

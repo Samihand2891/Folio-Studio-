@@ -1,0 +1,1 @@
+ALTER TABLE import_sessions ADD COLUMN cleaned INTEGER NOT NULL DEFAULT 0 CHECK(cleaned IN (0,1));

@@ -1,0 +1,15 @@
+.studio .recovery-dialog{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid #dedbe8;border-radius:16px;padding:24px;color:#292538;background:white;white-space:normal;overflow-wrap:anywhere}
+.studio .recovery-dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:normal}
+.studio .recovery-dialog h2{margin:0;font-size:22px}
+.studio .recovery-dialog label{display:flex;align-items:center;gap:10px;margin:16px 0;flex-wrap:wrap}
+.studio .recovery-dialog input[type=checkbox]{width:18px;height:18px;flex:none}
+.studio .recovery-dialog input[type=file]{max-width:100%}
+.studio .recovery-dialog li{margin:12px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.studio .recovery-dialog [role=alert]{color:#9d253c}
+.studio .recovery-dialog .recovery-preview{border:1px solid #dedbe8;max-height:280px;overflow:auto;background:#f6f5fa;padding:16px}
+.studio .recovery-dialog .recovery-preview *{pointer-events:none}
+.studio .recovery-dialog footer{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:600px){.studio .recovery-dialog{padding:16px}.studio .recovery-dialog header,.studio .recovery-dialog li{align-items:start;flex-direction:column}}
+.studio .recovery-dialog p {margin:12px 0}
+.studio .recovery-dialog textarea {width:100%;font:13px/1.5 monospace}
+.studio .recovery-dialog button {white-space:normal}

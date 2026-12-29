@@ -1,0 +1,13 @@
+.paper.saved-paper {
+  display:block;
+  overflow:hidden;
+  container-type:inline-size;
+  padding:6%;
+  width:72%;
+  font:normal 8px/1.35 system-ui,sans-serif;
+}
+.saved-paper span {display:block; font-size:4cqw; margin-bottom:3cqw}
+.saved-paper img {width:100%;height:48cqw;object-fit:cover;margin-bottom:3cqw}
+.saved-paper :is(.sketch-heading,.sketch-project,.sketch-article) {font:bold 9cqw/1.1 Georgia,serif;letter-spacing:-.3cqw}
+.saved-paper .sketch-link {display:inline-block;padding:2cqw 4cqw;background:#252338;color:white;border-radius:1cqw}
+.saved-paper .sketch-shape {background:#e8dcff;width:40cqw;aspect-ratio:1;border-radius:50%}

@@ -1,0 +1,14 @@
+.work-settings,.work-dialog[open]{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.work-settings :is(select,input,textarea),.work-dialog :is(select,input,textarea){width:100%;min-width:0}
+.work-settings label,.work-dialog label,.work-settings .link-picker{min-width:0}
+.studio .work-dialog{width:min(570px,92vw);max-height:90dvh;overflow:auto;gap:18px}
+.work-dialog header,.work-unused,.studio .work-dialog label.check{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.studio .work-dialog label.check{justify-content:start}
+.work-dialog .check input{width:16px;height:16px;accent-color:var(--accent)}
+.work-dialog h2{margin:0;padding:0;height:auto;border:0;font-size:20px}
+.studio .work-dialog form{gap:12px}
+.work-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:12px}
+.work-compare>div{display:grid;gap:8px;align-content:start;padding:12px;background:#f7f6fb;border-radius:10px}
+.work-compare img{display:block;width:100%;max-height:150px;object-fit:contain}
+.work-dialog ul{margin:0;padding-inline-start:22px}
+.studio .work-dialog button{font-size:14px;white-space:normal}

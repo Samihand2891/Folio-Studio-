@@ -1,0 +1,14 @@
+.studio .history-dialog{width:min(820px,94vw);max-height:90dvh;overflow:auto;overflow-wrap:anywhere}
+.history-dialog[open]{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.history-dialog header,.studio .history-dialog form{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.studio .history-dialog form{align-items:end}
+.history-dialog form label{flex:1;min-width:170px}
+.history-dialog :is(input,select,aside,label){min-width:0;max-width:100%}
+.history-dialog [role=alert]{color:#883a21}
+.history-comparison{display:grid;grid-template-columns:2fr 1fr;gap:16px;min-width:0}
+.history-comparison .preview-region{height:340px;border-radius:8px;min-width:0}
+.history-comparison aside{display:grid;align-content:start;gap:12px}
+.history-dialog footer{flex-wrap:wrap}
+@media(max-width:720px){.history-comparison{grid-template-columns:minmax(0,1fr)}.history-comparison .preview-region{height:220px}}
+
+.studio .history-dialog small{white-space:normal}

@@ -1,0 +1,17 @@
+.rail .add-page{margin:6px 16px;width:calc(100% - 32px)}
+.rail .thumb{overflow-wrap:anywhere}
+.properties label{margin-top:12px;font-size:13px}
+.properties :is(input,select){width:100%}
+.properties .check{display:flex;align-items:center}
+.properties input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+@media(max-width:850px){.editor .top{overflow:auto}.editor .top button{white-space:nowrap}}
+.rail .page-section-list{list-style:none;margin:0 12px 10px;padding:0 0 0 8px;border-left:1px solid var(--line)}
+.rail .page-section-list button{width:100%;text-align:left;padding:5px 8px;border:0;overflow-wrap:anywhere}
+.rail .page-section-list [aria-pressed=true]{color:var(--accent);background:#f2edff}
+.page-actions,.link-picker{display:grid;gap:8px;min-width:0}
+.order-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.studio .page-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+.page-dialog>*+*{margin-top:12px}
+.page-dialog footer,.link-actions{display:flex;flex-wrap:wrap;gap:8px}
+.page-dialog code,.route-changes code{overflow-wrap:anywhere}
+.route-changes code{display:block}

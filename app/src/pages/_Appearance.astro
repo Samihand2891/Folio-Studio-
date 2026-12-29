@@ -1,0 +1,28 @@
+<script is:inline>
+  (() => {
+    const root = document.documentElement
+    const key = 'folio.studio.appearance'
+    function apply(value) {
+      root.dataset.appearance = ['light', 'dark'].includes(value) ? value : 'system'
+      for (const field of document.querySelectorAll('[data-studio-appearance]')) {
+        field.value = root.dataset.appearance
+      }
+    }
+    try { apply(localStorage.getItem(key)) } catch { apply('system') }
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) apply(event.newValue)
+    })
+    document.addEventListener('change', event => {
+      if (!event.target.matches('[data-studio-appearance]')) return
+      apply(event.target.value)
+      try { localStorage.setItem(key, root.dataset.appearance) } catch {}
+    })
+    document.addEventListener('DOMContentLoaded', () => apply(root.dataset.appearance))
+  })()
+</script>
+<style is:global>
+  :root { color-scheme:light dark; background:light-dark(white,#191921) }
+  :root[data-appearance=dark] { color-scheme:dark }
+  :root[data-appearance=light] { color-scheme:light }
+  [data-studio-appearance] { flex:none; cursor:pointer }
+</style>
