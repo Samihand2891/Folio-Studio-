@@ -82,3 +82,19 @@ T39 handles an export that completes just before cancellation. Review reloads th
 2026-12-29 · Catalog integration now includes nine original portfolio starters alongside Writing. The gallery previews editable layouts with desktop and phone navigation. Ten starters passed isolated creation, replay and reopen checks. Static renderer output passed 210 offline page-width checks.
 
 2026-12-29 · W01 added Plan website in the editor. The planning dialog supports private requests, locks, editable routes and a synthetic map. Generation follows in W02.
+
+2026-12-29 · T22a corrected a shared WorkCard grid sizing defect found in W02. The standalone Chromium test covers wide project images, long titles, cropping and responsive columns at seven widths.
+
+2026-12-29 · T22b added a project layout selector and responsive index rows to the shared renderer. Verified switching, undo, isolation of linked placements, reload and offline rendering.
+
+2026-12-29 · W02 added an authenticated, read-only candidate endpoint for editorial, paired and compact portfolios. It supports scoped plans, protected choices, linked detail and parent pages, return links, incomplete outcomes and stale or cancelled requests. Review version projects-3 accounts for the two shared renderer fixes. Added contract, Worker and offline ZIP tests plus [the API guide](app/WEBSITE-API.md). No provider, deployment or editor Apply action.
+
+2026-12-29 · Documentation consolidation for D20–D22. Recorded the shared two-front-door sketch-to-website pipeline and creator-only Discard/checkpointed Apply approval boundaries; rejection of consumer-plan login/token forwarding inside Folio and paid/prepaid DeepSeek (no "free" promise, MCP-D1 open); M1 portable ZIP → M2 Folio hosting/rollback → optional post-M2 creator-owned cloud deployment adapters with consent, least-privilege credentials, immutable reviewed static artifact, rollback/history, creator provider billing and no agent auto-publish. Reconciled specs 00–15, [MCP.md](MCP.md), [MCP-review.md](MCP-review.md), root histories and the plan; added proposed `PUB-07`, `WEB-07`, `AI-06`, `SEC-05`, `UI-10`, B17/B18 and MCP-A15–A17. No code, provider call, deployment, remote migration, paid action, MCP ticket claim or commit was made; W02 remains Done, W03/W04 Ready and index.html unchanged.
+
+## 30 December 2026 · W03 and MCP-01
+
+Added W03 proposal comparison, protected adoption, browser Back and recovery. Added [MCP-01](app/MCP-LOCAL.md), typed SDK tools and a runnable read-only client with isolated local grants and projection tests. No production migration or provider connection.
+
+### 30 December 2026 · Scoped refinement and private proposals
+
+W04 and W05 add project-list layout changes with protected surroundings and checkpointed comparison. MCP-02 adds opt-in, expiring private proposals to the isolated simulator. MCP-02C adds preparation, bounded submission, exact retry, retrieval and a one-command demo. The client checks advertised schemas and requested identities. Sanitized Worker errors retain completion and server metadata. Added SDK transport, subprocess and Worker checks. [Local guide](app/MCP-CLIENT.md) and [verification ledger](state.md) distinguish these paths from hosted connections and evaluation.

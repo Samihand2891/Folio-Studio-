@@ -1,3 +1,4 @@
+import {WebsiteProposal} from './WebsiteProposal'
 import {WebsiteBrief} from './WebsiteBrief'
 import type {WebsitePlan} from './websiteBrief'
 import {Appearance} from "./Appearance"
@@ -14,7 +15,7 @@ import {activeGroup,addGroup,free} from '../document'
 import {WorkCard} from '../renderer'
 import {WorkLibrary,WorkSettings} from './WorkSettings'
 import {FlowControls,MoveDialog,MoveHandle,guideMessage,layerName,usePlacement} from './LayoutEditor'
-import {flowChildren,hasLockedAncestor} from '../document'
+import {flowChildren,hasLockedAncestor,refinementPlan,sectionNodes,type RefinementDensity} from '../document'
 import {flowStyle} from '../renderer'
 import {Conflict} from './Conflict'
 import {ImageFrame, PhotoDialog, PhotoSettings} from './Photos'
@@ -83,12 +84,18 @@ function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Prop
   const [review,setReview]=useState(false)
   const [backup,setBackup]=useState(false)
   const [brief,setBrief]=useState(false)
+  const [proposal,setProposal]=useState<'website'|{scopeId:string,density:RefinementDensity}>()
   const [websitePlan,setWebsitePlan]=useState<WebsitePlan>()
   const [storage,setStorage]=useState(false)
   const [repair,setRepair]=useState(false)
   const [phone,setPhone]=useState(false)
   const [layers,setLayers]=useState(false)
   const [panel,setPanel]=useState<'rail'|'inspector'|null>(null)
+  const proposalPlan=proposal==='website'?websitePlan:proposal
+    ?refinementPlan(doc,proposal.scopeId,proposal.density,websitePlan?.protected)
+    :undefined
+  const projectList=node&&node.state==='included'&&page.state==='included'&&!blocked&&!free(node)&&
+    (node.kind==='section'||node.kind==='group')&&sectionNodes(doc,node.children).some(id=>doc.nodes[id].kind==='project')
   const unsafe=local==='Saving locally'||local==='Memory only'
   function leave(fn:()=>void) {
     if(unsafe){alert('Save your edits before leaving. Some changes are only in memory.');return}
@@ -159,6 +166,7 @@ function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Prop
       <button onClick={()=>{editor.finish();setStorage(true)}}>Storage and recovery</button>
       <VersionHistory outbox={outbox} projectId={project.projectId} editor={editor}/>
       <button onClick={()=>{editor.finish();setBrief(true)}}>Plan website</button>
+      <button disabled={!websitePlan} onClick={()=>{editor.finish();setProposal('website')}} title={websitePlan?'Build and compare your kept plan':'Keep a website plan first'}>Try website</button>
       <button onClick={()=>setPreview(true)}>Preview</button>
       <button onClick={()=>{editor.finish();setReview(true)}}>Review</button>
       <button className="primary" onClick={()=>{editor.finish();void outbox.flush()}} title="Ctrl / Cmd + S">Save progress</button>
@@ -166,6 +174,8 @@ function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Prop
     </header>
     <style>{siteCSS}</style>
     {brief&&<WebsiteBrief doc={doc} pageId={pageId} selected={selected} saved={websitePlan} save={setWebsitePlan} clear={()=>setWebsitePlan(undefined)} close={()=>setBrief(false)}/>}
+    {proposalPlan&&<WebsiteProposal outbox={outbox} projectId={project.projectId} editor={editor} plan={proposalPlan} close={()=>setProposal(undefined)}
+      revise={proposal==='website'?()=>{setProposal(undefined);setBrief(true)}:undefined}/>}
     {storage&&<WorkspaceStatus session={session} outbox={outbox} backup={()=>setBackup(true)} closed={onClosed} close={()=>setStorage(false)}/>}
     {backup&&<Backup projectId={project.projectId} doc={doc} outbox={outbox} session={session} close={()=>setBackup(false)}/>}
     {photo&&<PhotoDialog editor={editor} outbox={outbox} replace={photo.replace} close={()=>setPhoto(undefined)}/>}
@@ -247,6 +257,7 @@ function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Prop
         <div className="properties"><SampleNotice editor={editor}/><small>{page.name}{node?' / '+node.kind:''}</small>
           {phone&&node&&!blocked&&<Phone key={"phone-"+node.id} editor={editor} node={node}/>}
           {node&&<Layers key={"layer-"+node.id} editor={editor} node={node}/>}
+          {projectList&&<ProjectListLayout key={'refinement-'+node.id} tryLayout={density=>{editor.finish();setProposal({scopeId:node.id,density})}}/>}
           {blocked?<small>Unlock the layer to edit it.</small>:node?.kind==='image'?<PhotoSettings node={node} open={()=>setPhoto({replace:node.id})}/>:
           node?.kind==='project'?<WorkSettings key={node.id} node={node} editor={editor} outbox={outbox}/>:
           node&&isTextNode(node)?(hasLockedAncestor(doc,node.id)?<p>Unlock this block to edit its text or style.</p>:
@@ -259,4 +270,17 @@ function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Prop
     </main>
     {layout.choice&&<MoveDialog editor={editor} layout={layout}/>}
   </div>
+}
+
+function ProjectListLayout({tryLayout}:{tryLayout:(density:RefinementDensity)=>void}){
+  const [density,setDensity]=useState<RefinementDensity>('compact')
+  return <form className="project-list-layout" onSubmit={e=>{e.preventDefault();tryLayout(density)}}>
+    <label>Project list layout
+      <select value={density} onChange={e=>setDensity(e.target.value==='cards'?'cards':'compact')}>
+        <option value="compact">Compact rows</option>
+        <option value="cards">Cards</option>
+      </select>
+    </label>
+    <button type="submit">Try layout</button>
+  </form>
 }

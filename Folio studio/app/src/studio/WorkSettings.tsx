@@ -1,5 +1,5 @@
 import {useLayoutEffect,useRef,useState,type ReactNode} from 'react'
-import {addWork,copyWork,editNode,editWork,linkWork,nodeLocation,workPlacements,removeWork,unusedProjects,type DesignNode,type Snapshot} from '../document'
+import {addWork,copyWork,editNode,editWork,hasLockedAncestor,linkWork,nodeLocation,workPlacements,removeWork,unusedProjects,type DesignNode,type Snapshot} from '../document'
 import {readPhoto,type LocalImage} from './media'
 import {LinkPicker} from './Links'
 import {focusCanvasNode} from './PageActions'
@@ -76,6 +76,10 @@ export function WorkSettings({editor,node:n,outbox}:Props){
   <button disabled={!candidates.length} onClick={()=>setMode('link')}>Link content</button>
   {uses.length>1&&<button onClick={()=>run(()=>copyWork(s,s.pageId,true))}>Unlink</button>}
   <strong>Style this block</strong>
+  <label>Project layout<select value={n.layout.mode==='columns'?'columns':'stack'} disabled={hasLockedAncestor(doc,n.id)}
+    onChange={e=>run(()=>editNode(s,{layout:{...n.layout,mode:e.target.value==='columns'?'columns':'stack'}}))}>
+    <option value="stack">Card</option><option value="columns">Index row</option>
+  </select></label>
   <LinkPicker key={JSON.stringify(n.link)} doc={doc} value={n.link} label="Details destination" onChange={link=>run(()=>editNode(s,{link}))}/>
   <button onClick={()=>setMode('remove')}>Remove from this block</button>
   <button onClick={()=>setMode('delete')}>Delete project</button>

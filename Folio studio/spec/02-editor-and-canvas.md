@@ -6,7 +6,7 @@
 
 **Confirmed D14.** Create on laptop or desktop and adjust the phone layout there. The finished website supports phone viewing. Full phone authoring is outside the beta.
 
-**Proposed defaults.** Advanced selection tools and a richer reference library remain optional. The initial manual trial defers external AI and live integrations. [WEB-01](15-website-builder.md) uses the canvas as input to the core builder. Preserve explicit locks and let the creator distinguish a rough arrangement from an exact composition.
+**Proposed defaults.** Advanced selection tools and a richer reference library remain optional. The initial manual trial defers external AI and live integrations. [WEB-01](15-website-builder.md) uses the canvas as input to the core builder. The canvas is a simplified arrangement and feature-intent sketch, not the hosted website; the generated, validated website is separately previewed, edited and exported or published. Preserve explicit locks and let the creator distinguish a rough arrangement from an exact composition. An external agent may read only a consent-filtered projection and submit a constrained proposal; it never edits the canvas directly, applies a proposal, publishes or marks checks passed. W03 has no direct pre-Apply preview editing; after a checkpointed Apply, ordinary editing and version recovery apply. See [D20](14-decisions.md) and [chapter 15](15-website-builder.md).
 
 ## ED-01 · Create and organize a site
 

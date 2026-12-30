@@ -1,0 +1,12 @@
+.studio .website-proposal{width:min(1400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:inherit;white-space:normal;overflow-wrap:anywhere}
+.website-proposal header,.proposal-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.website-proposal h2{margin:4px 0}.website-proposal p,.website-proposal li{line-height:1.5}.proposal-controls{padding:12px 0;border-block:1px solid var(--line)}.proposal-controls [role=group]{display:flex;gap:6px}.proposal-controls label{display:flex;gap:8px;align-items:center}.proposal-controls select{max-width:240px;min-width:0}.proposal-comparison{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;margin-top:16px}.proposal-comparison>section,.proposal-comparison aside{min-width:0}.proposal-comparison .preview-region{height:560px;border:1px solid var(--line);border-radius:8px}.proposal-comparison aside{max-height:630px;overflow:auto}.website-proposal footer{border-top:1px solid var(--line);margin-top:16px;padding-top:8px}.website-proposal footer button{margin-right:10px}.website-proposal button{white-space:normal}.website-proposal ul{padding-left:20px}.website-proposal li{margin-block:10px}
+@media(max-width:800px){.proposal-comparison{grid-template-columns:1fr}.proposal-comparison aside{max-height:none}.studio .website-proposal{padding:16px}.proposal-controls label{max-width:100%;flex-wrap:wrap}.proposal-comparison .preview-region{height:440px}.proposal-controls select{max-width:100%}}
+
+.studio .proposal-controls button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+
+.project-list-layout{display:grid;gap:8px;padding-block:12px;border-block:1px solid var(--line)}
+.project-list-layout label{display:grid;gap:6px}
+.project-list-layout button{justify-self:start}
+.refinement-changes ul{padding-left:16px}
+.refinement-changes ul li{margin-block:4px}
+.refinement-changes code{color:var(--muted)}

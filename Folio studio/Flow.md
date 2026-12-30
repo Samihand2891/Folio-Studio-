@@ -78,3 +78,21 @@ T31 · Failed save → Storage and recovery → Export backup → clean expired 
 Template flow · My designs → browse → filter → inspect desktop and phone → name and create a copy → edit → review. Cancel before creation leaves all slots available. T41 supplies the shared registry.
 
 W01 · Plan website → set scope and protected choices → describe desired actions → correct the page map → preview the plan → keep for this session or cancel. Leaving the editor clears it.
+
+2026-12-29 · T22a. A wide project image enters a narrow card → the article track shrinks → the image keeps its crop and the project title and description wrap inside the article. No draft write occurs.
+
+2026-12-29 · Select a project → Style this block → Project layout → Index row or Card. Change the current placement only. Use Undo to restore the previous presentation.
+
+2026-12-29 · W02. A test client submits a W01 plan, request ID and exact saved revision → Worker resolves the included outline → local composer proposes layout and real links → validated visitor preview, typed changes and outcomes return to that client → creator may discard. A test-only separate project verifies Review and ZIP parity without changing the source. The editor still stops at Plan website until W03 connects the two steps.
+
+2026-12-29 · Shared pipeline direction (D20–D22, proposed future steps). Creator arranges the sketch and describes features → either the in-web deterministic builder or (later, external MCP) creator's own agent returns a constrained proposal → Folio validates/composes and shows a private desktop/phone preview → creator can Discard (source untouched), request feedback/changes or Apply after a checkpoint and W01 protection recheck → edit the real website → Review → ZIP. W03 has no pre-Apply preview editing; after Apply, Undo/version history recover the prior version. External agents use Folio OAuth and never edit/apply/publish/mark checks/export; no consumer-plan login or token forwarding inside Folio. Post-M2 creator-owned cloud deployment is a separate optional creator-consented step for final reviewed static sites only, with least-privilege revocable credentials, immutable artifact, history/rollback, creator provider billing and no agent auto-publish. None of these future steps is currently queued or implemented; M1 ZIP and M2 Folio hosting order remain unchanged.
+
+## 30 December 2026 · W03 and MCP-01
+
+Plan website → Keep plan in this editor → Try website → compare original and proposal → inspect Phone → Discard, Revise brief or Apply with checkpoint → edit → save → Review → ZIP. Separately run npm run mcp:demo from app to inspect a synthetic selection. No external submission enters the editor yet.
+
+### 30 December 2026 · Two local journeys
+
+In studio, select a saved project list, choose Compact rows or Cards and try the layout. Compare the current and proposed layout on desktop and phone. Discard to keep the source or apply with a checkpoint, then save, review and export. An unchanged or protected list needs no commit.
+
+In the [separate simulator](app/MCP-CLIENT.md), discover tools, inspect the sharing scope, prepare a versioned request from visible IDs, submit it and reopen the scoped receipt. Repeat the saved request unchanged after a lost response. Prepare again after changing the intent or source. No draft or visitor output changes. Stopping the launcher ends access.

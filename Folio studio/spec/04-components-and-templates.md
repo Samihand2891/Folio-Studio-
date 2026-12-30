@@ -106,6 +106,10 @@ An admitted creator chooses **Project** to place a new draft or recover an unuse
 
 Verify independent copies, editing, linking, unlinking, deletion impact and the resulting ZIP via `node tests/browser/work.mjs`. The detailed legacy fields in CMP-03 remain separate from this basic card.
 
+### T22b · Project index rows
+
+Select an unlocked project and change **Project layout** under **Style this block**. **Card** is the default. **Index row** uses the placement’s existing v2 column layout. At 560 px of card width or more, the optional image, linked heading and visible summary sit side by side. In narrower rows the summary falls below the title. A missing image leaves the space for text. Preserve the user’s actual crop, caption, links and summary visibility, even when the record is shared. Locked ancestors disable the control. Undo, save and reopen use the regular editor path. Preview, Review and downloaded HTML share the same behavior without requiring scripts. Check the layout and linked placement independently with [work-fit.ts](../app/tests/browser/work-fit.ts) and [work.mjs](../app/tests/browser/work.mjs).
+
 ## CMP-06 · Portfolio template library
 
 An admitted creator can browse the collection from My designs, search by name or purpose, filter by category and preview the actual editable composition at desktop and phone sizes. Show a clear way to reset an empty search. Opening or leaving a preview consumes zero design slots. Name the new copy and explicitly choose the starter. Respect capacity and explain how to recover from creation failures. Reuse the same mutation and document for an uncertain retry. Each subsequent deliberate use creates independent nodes, pages and records.

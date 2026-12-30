@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "asOf": "YYYY-MM-DD",
+  "nextRefresh": "YYYY-MM-DD",
+  "decision": "<one-sentence decision this research serves>",
+  "scope": "<competitors, segment, geography and boundaries>",
+  "assumptions": [
+    "<assumption made and why>"
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://example.com/pricing",
+      "title": "<page title>",
+      "publisher": "official",
+      "kind": "pricing",
+      "accessed": "YYYY-MM-DD",
+      "effectiveDate": "YYYY-MM-DD",
+      "supports": "<what claim this source supports>",
+      "quote": "<short exact quote or precise observation>"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "example-competitor",
+      "name": "<Competitor name>",
+      "url": "https://example.com",
+      "directness": "direct",
+      "whyDirect": "<specific overlap on job, buyer, output and consideration set>",
+      "whatWouldChangeRing": "<event or evidence that would move this competitor in or out>",
+      "segment": "<who the product appears built for and why>",
+      "pricingNote": "<why pricing is unknown, if applicable>",
+      "pricing": [
+        {
+          "plan": "<plan name>",
+          "price": 0,
+          "currency": "USD",
+          "cadence": "month",
+          "unit": "per site",
+          "notes": "<limits, credits, taxes, free/trial details>",
+          "source": "S1"
+        }
+      ],
+      "features": [
+        "<key shipped capability>"
+      ],
+      "uiPatterns": [
+        "<observed flow pattern, date/viewport>"
+      ],
+      "distribution": [
+        {
+          "mechanism": "<how a new user arrives>",
+          "feature": "<product feature enabling it>",
+          "evidence": "observed",
+          "source": "S1",
+          "note": "<what was observed/reported and what remains unknown>"
+        }
+      ],
+      "counterPosition": "<how Folio should compete and what not to copy>",
+      "sources": [
+        "S1"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "F1",
+      "name": "<feature>",
+      "category": "differentiator",
+      "competitors": [
+        "example-competitor"
+      ],
+      "distributionProof": "inferred",
+      "proofNote": "<why this is or is not proven distribution>",
+      "folioVerdict": "test",
+      "sources": [
+        "S1"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "ACT-1",
+      "type": "A1",
+      "title": "<action title>",
+      "targetSegment": "<who benefits>",
+      "proposedChange": "<specific bounded change>",
+      "hypothesis": "<if change then outcome because evidence>",
+      "evidence": [
+        "S1"
+      ],
+      "confidence": "medium",
+      "effort": "S",
+      "cost": "<cost estimate / cap>",
+      "risk": "<main risk>",
+      "guardrails": [
+        "<guardrail>"
+      ],
+      "approval": "none",
+      "metric": "<leading metric>",
+      "successCriterion": "<measurable success>",
+      "killCriterion": "<stop condition>",
+      "reviewDate": "YYYY-MM-DD",
+      "status": "proposed",
+      "dependencies": [
+        "<dependency>"
+      ],
+      "owner": "<owner role>"
+    }
+  ],
+  "reviews": [
+    {
+      "date": "YYYY-MM-DD",
+      "reviewer": "<owner/reviewer>",
+      "decision": "refresh",
+      "actionId": null,
+      "rationale": "<why>",
+      "nextStep": "<next action or refresh trigger>",
+      "evidence": [
+        "S1"
+      ]
+    }
+  ],
+  "openQuestions": [
+    "<open question and how to resolve it>"
+  ]
+}

@@ -15,11 +15,13 @@ export const websitePlanSchema = z.strictObject({
   action:z.string().max(300),
   scope:id,
   protected:z.array(id).max(2002),
-  routes:z.array(routeChoice).max(2030)
+  routes:z.array(routeChoice).max(2030),
+  refinement:z.enum(['compact','cards']).optional()
 })
 
 export type RouteChoice = z.infer<typeof routeChoice>
 export type WebsitePlan = z.infer<typeof websitePlanSchema>
+export type RefinementDensity = NonNullable<WebsitePlan['refinement']>
 
 export function outline(doc:Design, scope:string):RouteChoice[] {
   const rows:RouteChoice[]=[]
@@ -46,6 +48,15 @@ export function outline(doc:Design, scope:string):RouteChoice[] {
 
 export function initialPlan(doc:Design,scope='site'):WebsitePlan {
   return {version:1,brief:'',audience:'',action:'',scope,protected:[],routes:outline(doc,scope)}
+}
+
+// A follow-up has its own bounded intent. Never reuse the original site-wide
+// instructions, requested routes or public action on a smaller selection.
+export function refinementPlan(doc:Design,scope:string,refinement:RefinementDensity='compact',protectedIds:readonly string[]=[]):WebsitePlan {
+  const brief=refinement==='compact'
+    ?'Make this project list denser with one project per row.'
+    :'Show these projects as spacious cards.'
+  return {...initialPlan(doc,scope),brief,refinement,protected:[...protectedIds]}
 }
 
 export function routeErrors(routes:RouteChoice[]){

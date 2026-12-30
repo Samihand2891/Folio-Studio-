@@ -81,3 +81,19 @@ T31 · Support details allow only operation, build, status, known code, UUID req
 2026-12-29 · D19. Public portfolio research informs original starter structures. Store a complete editable copy at creation, retaining a descriptive source ID and version for history.
 
 W01 uses session memory for private planning. D19 adds nine editable portfolios grounded in eight public references. See app/TEMPLATE-RESEARCH.md for attribution and design lessons.
+
+2026-12-29 · T22a. A project image must be able to shrink within a grid track while retaining its saved crop. Allow the track to shrink to zero instead of clipping the article or rewriting individual image dimensions.
+
+2026-12-29 · T22b. Index rows use the existing column mode on project placements. Keep the summary and title attached to one shared record so editing cannot leave a second text block out of date. The 560 px breakpoint measures the card itself, so narrower columns work on desktop too.
+
+2026-12-29 · W02. Use a local, deterministic portfolio composer while provider and spending choices are open. Keep the source private and emit typed operations, a projected preview and feature outcomes. Generated details share their existing records. Keep the menu unchanged and use real section return links. The generator cannot promote private contact prose to a public link. See [provisional choices](spec/14-decisions.md).
+
+2026-12-29 · D20–D22. Treat the canvas as an arrangement and feature-intent sketch, not the hosted site. Use one shared pipeline with two front doors: in-web builder and external MCP agent produce constrained proposals; Folio deterministically validates, composes and previews; creators alone Discard/feedback or Apply after a checkpoint. Apply remains one undoable edit; agents never edit, apply, publish, mark checks or export; W03 adds no pre-Apply preview editing. Support creators' own external agents only through external MCP clients with their own provider plan; reject consumer-plan login, credential collection and token forwarding inside Folio. The deterministic W02 builder needs no AI; optional BYOK or an owner-funded capped DeepSeek trial remain later separate paths, and DeepSeek API is paid/prepaid, not free (MCP-D1 open). Keep M1 ZIP → M2 Folio hosting with rollback → optional post-M2 creator-owned cloud deployment adapters (likely Cloudflare Pages/Workers first, then Firebase Hosting/Google Cloud, provider-neutral GitHub and others later), limited to final reviewed static sites with explicit creator consent, least-privilege encrypted revocable credentials deleted on closure, immutable artifact, rollback/history, provider billing to creator, dynamic features unavailable and no agent auto-publish. Post-W02 review findings adopted as provisional implementation direction; no MCP ticket, provider connection, adapter or deployment is created or scheduled. See [decision register](spec/14-decisions.md), [MCP.md](MCP.md), [MCP-review.md](MCP-review.md) and [PUB-07](spec/09-publishing-and-export.md#pub-07--creator-owned-cloud-deployment-post-m2-proposed).
+
+## 30 December 2026 · W03 and MCP-01
+
+Use the shared renderer for W03 and preserve private local IDs across upload normalization and Undo. Isolate MCP-01 from studio storage. Require explicit name sharing even for a granted design. See [alternatives](design-decisions.md).
+
+### 30 December 2026 · D20–D21 implementation notes
+
+Keep refinement limited to the selected list and preserve the rest of the approved website. For agent proposals, default to four reads. Explicit local proposal mode grants one synthetic identity the two additional operations. Folio composes typed choices on a private copy. Only a receipt crosses back to the client. Reuse the existing checkpointed comparison for studio-generated work. External adoption, OAuth and funding remain separate. [Tradeoffs](design-decisions.md) are provisional.

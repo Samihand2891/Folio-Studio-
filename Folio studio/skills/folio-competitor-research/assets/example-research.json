@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-29",
+  "nextRefresh": "2027-01-28",
+  "decision": "Decide whether Folio's first portfolio starter should lead with a template gallery or a single generated case-study page. (Example fixture; fictional competitors.)",
+  "scope": "Fictional direct competitor ExampleDeck and partial competitor PromptSite; independent professional portfolio buyers; USD; demonstration only.",
+  "assumptions": [
+    "All competitor names, URLs and prices in this fixture are fictional and exist only to demonstrate the ledger shape.",
+    "ExampleDeck is treated as direct because it turns slide-like content into a hosted portfolio site for the same non-coder buyer."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://example.com/example-deck/pricing",
+      "title": "ExampleDeck pricing",
+      "publisher": "official",
+      "kind": "pricing",
+      "accessed": "2026-12-29",
+      "effectiveDate": "2026-12-01",
+      "supports": "ExampleDeck Free and Pro monthly prices, free watermark and export limit.",
+      "quote": "Fictional source excerpt for a documentation example."
+    },
+    {
+      "id": "S2",
+      "url": "https://example.com/example-deck/gallery",
+      "title": "ExampleDeck public template gallery",
+      "publisher": "official",
+      "kind": "product",
+      "accessed": "2026-12-29",
+      "effectiveDate": "2026-12-29",
+      "supports": "Public gallery and hosted example pages; only existence observed, not traffic or conversion.",
+      "quote": "Fictional observation: gallery lists portfolio examples with a Made with ExampleDeck footer."
+    },
+    {
+      "id": "S3",
+      "url": "https://example.com/prompt-site/pricing",
+      "title": "PromptSite pricing",
+      "publisher": "official",
+      "kind": "pricing",
+      "accessed": "2026-12-29",
+      "effectiveDate": "2026-12-15",
+      "supports": "PromptSite credit-based Pro plan and export restriction.",
+      "quote": "Fictional source excerpt for a documentation example."
+    }
+  ],
+  "competitors": [
+    {
+      "id": "example-deck",
+      "name": "ExampleDeck",
+      "url": "https://example.com/example-deck",
+      "directness": "direct",
+      "whyDirect": "ExampleDeck takes slide-like material from the same non-coder independent professional and produces a responsive portfolio site the buyer could choose instead of Folio; it shares job, buyer, output and consideration set.",
+      "whatWouldChangeRing": "If ExampleDeck only exported static slides or targeted sales teams, it would drop to partial or adjacent.",
+      "segment": "Independent professionals who are comfortable arranging slides but not writing frontend code.",
+      "pricingNote": "",
+      "pricing": [
+        {
+          "plan": "Free",
+          "price": 0,
+          "currency": "USD",
+          "cadence": "free",
+          "unit": "per site",
+          "notes": "Fictional plan: 1 site, hosted subdomain and a visible Made with badge.",
+          "source": "S1"
+        },
+        {
+          "plan": "Pro",
+          "price": 24,
+          "currency": "USD",
+          "cadence": "month",
+          "unit": "per site",
+          "notes": "Fictional plan: no badge, custom domain; annual price not verified in fixture.",
+          "source": "S1"
+        }
+      ],
+      "features": [
+        "Slide-like visual composition",
+        "AI copy suggestions",
+        "Hosted responsive site"
+      ],
+      "uiPatterns": [
+        "Public landing leads with a gallery of example outputs; signup opens a slide-like editor rather than a prompt box (observed 2026-12-29, public pages only)."
+      ],
+      "distribution": [
+        {
+          "mechanism": "Public template gallery and hosted examples",
+          "feature": "Public gallery pages and free-plan badge",
+          "evidence": "observed",
+          "source": "S2",
+          "note": "Gallery and footer badge are publicly visible. Traffic, ranking and conversion impact are unknown; treat as candidate distribution play, not proven."
+        }
+      ],
+      "counterPosition": "Do not fight on presentation-template volume. Lead with the deck-outline plus plain-language feature brief that produces a validated editable site with working project details and a portable ZIP; study ExampleDeck's gallery mechanics but do not clone its brand or output.",
+      "sources": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "prompt-site",
+      "name": "PromptSite",
+      "url": "https://example.com/prompt-site",
+      "directness": "partial",
+      "whyDirect": "Overlaps on generating a website from a prompt, but its credit-based, code-oriented workflow and export restriction make it only a partial substitute for Folio's non-coder audience.",
+      "whatWouldChangeRing": "If PromptSite adds a visual outline editor, removes the code-first flow and offers portable export for the same buyer, it becomes direct.",
+      "segment": "Technical founders and developers who want a working site quickly.",
+      "pricingNote": "",
+      "pricing": [
+        {
+          "plan": "Pro",
+          "price": 20,
+          "currency": "USD",
+          "cadence": "month",
+          "unit": "per workspace",
+          "notes": "Fictional plan: includes 100 generation credits; overage not verified in fixture.",
+          "source": "S3"
+        }
+      ],
+      "features": [
+        "Prompt-to-site generation",
+        "Code-oriented editor"
+      ],
+      "uiPatterns": [
+        "Prompt-first onboarding with a code preview beside the site (observed from public docs, 2026-12-29; logged-in flow not inspected)."
+      ],
+      "distribution": [
+        {
+          "mechanism": "Free generation credits",
+          "feature": "Credit-based trial",
+          "evidence": "inferred",
+          "source": "S3",
+          "note": "Pricing page says credits are included; actual trial-to-paid conversion is unknown."
+        }
+      ],
+      "counterPosition": "Avoid copying the prompt-only/code-first interface; emphasize visual composition and no-code control for non-coders, plus portability and portable ZIP.",
+      "sources": [
+        "S3"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "F1",
+      "name": "Public template gallery",
+      "category": "distribution",
+      "competitors": [
+        "example-deck"
+      ],
+      "distributionProof": "observed",
+      "proofNote": "Gallery is publicly visible with example pages; traffic and signup impact are not measured, so this is observed distribution mechanic evidence, not proven conversion.",
+      "folioVerdict": "test",
+      "sources": [
+        "S2"
+      ]
+    },
+    {
+      "id": "F2",
+      "name": "Prompt-to-site generation",
+      "category": "table-stakes",
+      "competitors": [
+        "example-deck",
+        "prompt-site"
+      ],
+      "distributionProof": "unknown",
+      "proofNote": "Feature exists in competitor descriptions; no independent evidence yet that generation itself drives distribution.",
+      "folioVerdict": "adopt",
+      "sources": [
+        "S1",
+        "S3"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "ACT-1",
+      "type": "A1",
+      "title": "Verify ExampleDeck and PromptSite pricing and free-tier limits",
+      "targetSegment": "Folio owner and product planning",
+      "proposedChange": "Re-open official pricing pages and capture full plan/cadence/unit/tax/credit limits in a dated ledger entry before any pricing decision.",
+      "hypothesis": "If the fixture's pricing leads omit credits and annual differences, then a fresh verified comparison will change the pricing recommendation because current evidence is incomplete.",
+      "evidence": [
+        "S1",
+        "S3"
+      ],
+      "confidence": "medium",
+      "effort": "S",
+      "cost": "$0 (public pages)",
+      "risk": "Pricing pages can change or show region-specific offers.",
+      "guardrails": [
+        "No account creation or scraping behind login",
+        "Record accessed date and quote for every price"
+      ],
+      "approval": "none",
+      "metric": "Share of direct/partial competitors with verified current prices",
+      "successCriterion": "100% of direct/partial competitors have a dated official price source or an explicit unknown gap",
+      "killCriterion": "Stop if a source cannot be accessed without bypassing access controls; record gap",
+      "reviewDate": "2027-01-05",
+      "status": "proposed",
+      "dependencies": [],
+      "owner": "Research agent"
+    },
+    {
+      "id": "ACT-2",
+      "type": "A2",
+      "title": "Draft an original portfolio starter that demonstrates portability",
+      "targetSegment": "Non-coder independent professionals",
+      "proposedChange": "Write a proposal for an original starter page with a project list and detail section, highlighted portable export and one editable feature-brief example; do not implement without owner approval.",
+      "hypothesis": "If the starter visibly demonstrates a deck-like outline becoming a working site and portable ZIP, then non-coder trialers will understand Folio's difference from hosted-only builders.",
+      "evidence": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "effort": "M",
+      "cost": "Design and local test only; $0 external spend",
+      "risk": "Could drift toward copying a gallery layout or spending effort before a user test.",
+      "guardrails": [
+        "Original composition only; no copied assets/code/brand",
+        "Do not modify app/specs until owner approves the ticket"
+      ],
+      "approval": "owner",
+      "metric": "Trialer can explain the portable output after viewing the starter",
+      "successCriterion": "At least 4 of 5 testers identify portable hosting and editable outcome without help",
+      "killCriterion": "Stop if proposal needs M2 hosting or exported assets to make sense",
+      "reviewDate": "2027-01-15",
+      "status": "approved",
+      "dependencies": [
+        "Owner review of proposal"
+      ],
+      "owner": "Product owner"
+    }
+  ],
+  "reviews": [
+    {
+      "date": "2026-12-29",
+      "reviewer": "Example reviewer",
+      "decision": "approve",
+      "actionId": "ACT-2",
+      "rationale": "The proposal is research-only and bounded; no code or publish action is authorized yet.",
+      "nextStep": "Prepare a one-page proposal for owner review and test comprehension with synthetic users.",
+      "evidence": [
+        "S2"
+      ]
+    }
+  ],
+  "openQuestions": [
+    "What is ExampleDeck's annual price and is there a trial credit limit? Resolve by checking its official pricing page at the next run.",
+    "Does the public gallery actually drive signups? Needs an independent traffic or reported acquisition source, not just page existence."
+  ]
+}

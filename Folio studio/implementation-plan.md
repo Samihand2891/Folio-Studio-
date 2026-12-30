@@ -359,6 +359,14 @@ Add a basic work record and placement. Implement independent copy, Link content 
 
 **Accept when** — Edit a copied Home title without changing Work. Link and change both titles. Recrop just Home. Duplicate a linked item and verify independence. Unlink, undo, reopen and confirm the relationships and exported visible fields.
 
+### T22a
+
+**Renderer · Fit project images to their columns**. Needs T22. A creator places a wide image in a project on a phone or in a narrower grid. Read chapters 03, 04 and 06 plus Editor.png, PPT.png and Work.png. Check the shared visitor rendering at seven widths. The image, title and body must stay within the card, preserve the intended crop, allow text to wrap and avoid horizontal scrolling. W02 exposed this existing defect. The backend bumps the review renderer version separately in W02.
+
+### T22b
+
+**Frontend · Read projects as an index**. Needs T22a. Read chapters 03, 04, 06 and 15 plus Editor.png, PPT.png and Work.png. Support an optional placement-level project row in the existing v2 layout. Let an editor switch back to a card. Test the heading, thumbnail, summary and link at wide and narrow widths with and without an image. Preserve shared records, crop and independently styled placements, undo, reload and offline rendering. W02 can then request this layout with existing typed operations.
+
 ### T23
 
 **Frontend · Start a writing site and add an entry**
@@ -650,7 +658,7 @@ A request to cancel may follow successful packaging. In that case, reload the ex
 
 ## Website builder
 
-D18 establishes this product direction. These proposed tickets are independent of the manual beta count. Use [WEB-01 through WEB-06](spec/15-website-builder.md) and [B15](spec/12-testing-and-acceptance.md#b15--website-builder) throughout. Frontend work requires the [studio design](spec/06-ui-design.md), Editor.png, PPT.png and Work.png. Record the generation method with each result.
+D18 and D20–D22 establish this product direction. These proposed tickets are independent of the manual beta count. Use [WEB-01 through WEB-07](spec/15-website-builder.md) and [B15/B17](spec/12-testing-and-acceptance.md) throughout. The canvas is a simplified arrangement and feature-intent sketch, not the hosted website. Both the in-web builder and a future external MCP agent feed the same constrained-proposal → validation/composition → private preview → creator Discard/feedback or checkpointed Apply pipeline; agents never edit, apply, publish, mark checks or export. Frontend work requires the [studio design](spec/06-ui-design.md), Editor.png, PPT.png and Work.png. Record the generation method with each result. The owner requested the local MCP client and W03 on 30 December. See [MCP-01](#mcp-01) for the first connection and [MCP.md](MCP.md) for subsequent slices. The post-M2 creator-owned cloud deployment adapters under D22 are separate, optional and unscheduled.
 
 ### W01
 
@@ -658,15 +666,15 @@ D18 establishes this product direction. These proposed tickets are independent o
 
 ### W02
 
-**Backend · Build an editorial portfolio candidate**. Needs W01, T12 and T28. Read chapters 07, 08, 10, 11 and 15. Resolve the authorized saved outline and bound brief, produce typed changes and per-feature outcomes, and validate a working lead project and detail routes. Exercise missing inputs, unsupported requests, stale revisions, foreign IDs and cancellation. Require evidence on unseen briefs before claiming generation. External processing requires provider, privacy and spending decisions.
+**Backend · Build an editorial portfolio candidate**. Needs W01, T12 and T28. Read chapters 07, 08, 10, 11 and 15. Resolve the authorized saved outline and bound brief, produce typed changes and per-feature outcomes, and validate a working lead project and detail routes. Exercise missing inputs, unsupported requests, stale revisions, foreign IDs and cancellation. Require evidence on unseen briefs before claiming generation. External processing requires provider, privacy and spending decisions. The [local contract and reproduction steps](app/WEBSITE-API.md) define the input, response and W03 boundary. Verify the shared project width and index row fixes in T22a and T22b alongside the candidate ZIPs.
 
 ### W03
 
-**Frontend · Try and adopt a working site**. Needs W02, T24 and T27. Read chapters 03–06, 09 and 15. Compare with the outline, follow each detail link and return, inspect phone composition, then apply, undo and reopen. Prove the checkpoint survives and the reviewed ZIP matches the accepted interactions.
+**Frontend · Try and adopt a working site**. Needs W02, T24 and T27. Read chapters 03–06, 08, 09, 10, 11, 12 and 15. Compare the local W02 proposal with the outline and current draft, follow each detail link and return, inspect desktop and phone composition, then Discard, request revisions/feedback or Apply after a recoverable checkpoint. Recheck the exact server head, current local draft and W01 open-editor protections against current editor state before Apply; if checkpoint or checks fail, preserve the proposal and source for retry. Successful Apply is one undoable validated edit that preserves omitted private/excluded content, invalidates old review and leaves live releases untouched; Undo/version history recover. W03 adds no direct editing of the preview before Apply and no agent apply/publish/check/export path. Prove the checkpoint survives, reopen and review the accepted site, and that the reviewed ZIP matches the accepted interactions (B17 local portion; B15 design assessment remains separate).
 
 ### W04
 
-**Backend · Refine a selected section**. Needs W02. Read chapters 07, 08, 10 and 15. Regenerate the project list against the approved revision while keeping the header locked. Reject changes outside scope and replay against stale or foreign sources. Show the exact affected IDs.
+**Backend · Refine a selected section**. Needs W02. Read chapters 07, 08, 10, 11 and 15. Regenerate or refine the project list against an accepted revision while keeping the header locked; keep this later targeted refinement distinct from W03's Apply-then-edit path. Reject changes outside scope and replay against stale or foreign sources. Show the exact affected IDs. Agent-proposed refinements remain constrained proposals requiring creator approval under D20.
 
 ### W05
 
@@ -685,3 +693,18 @@ Document · Needs T23. Read chapters 03–05, 12, Editor.png, PPT.png and Work.p
 ### T43
 
 Frontend · Needs T23, T40. Read chapters 04, 06, 12, Editor.png, PPT.png and Work.png. Make a searchable visual catalog with phone and desktop previews. Accept when cancelling leaves the workspace intact, choosing creates an editable copy, and Blank and Writing remain accessible. Verify with production catalog content before completion.
+
+
+## Local agent connection
+
+### MCP-01
+
+**Backend and protocol client · Inspect a shared design over loopback**. Needs T02 and T03. Run alongside W03. Read [MCP review](MCP-review.md), [tool contract](MCP.md#5-mcp-tool-contract), chapters 07, 08, 10–12 and 15. Expose four read tools on an isolated Worker. Supply a runnable SDK client and disposable fixture grants. Check protocol discovery, read scope, grant expiry and revocation, stale heads, linked records, omitted fields, limits and refusal outside development. Show how to inspect the actual selected design from the client. Pass the local read subset of MCP-A01, A02, A04, A05, A12, A13 and A15 without changing a design, calling a provider or registering hosted clients. W03 independently proves creator adoption. Later proposal submission, OAuth and hosted verification have their own gates.
+
+### MCP-02
+
+**Backend · Hand off a private proposal without editing the draft**. Needs MCP-01, W02, W03, T12, T25 and T28. Read [MCP review](MCP-review.md), [MCP contract](MCP.md#5-mcp-tool-contract), chapters 07, 08, 10–12 and 15. Keep loopback read-only by default. An explicit synthetic write grant can submit typed layout choices for a selected page on an exact saved head. Validate the full grant, scope and protections, invoke the shared deterministic composer, store the proposal privately and return only a bounded receipt. Verify MCP-A04, A06–A08, A10, A12, A15 and A16 in the isolated Worker, including conflicting retries, quota, expiry, cleanup and revocation. Do not change drafts, approvals, reviews or exports or permit model calls. Studio adoption of external proposals, hosted access and OAuth remain separate.
+
+### MCP-02C
+
+**Protocol client · Submit and reopen a synthetic proposal**. Needs MCP-01. Coordinate the private proposal input and output with MCP-02. Read [MCP.md](MCP.md) sections 5 and 11, [MCP-review.md](MCP-review.md), and chapters 08, 10–12 and 15. Preserve default read-only behavior. A developer explicitly enables an isolated proposal grant and can prepare a bounded request from visible IDs, submit it, retry with the same mutation ID and read the receipt. Support a one-command local example. Reject malformed or oversized input and handle a missing grant without exposing data. Verify against the MCP-02 Worker before marking Done. Neither client nor server can approve, edit, export, deploy or spend on behalf of the creator.

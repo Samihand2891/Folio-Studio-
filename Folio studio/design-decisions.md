@@ -78,3 +78,26 @@ T41 · Use registered document factories with stable source IDs and fresh editab
 T42–T43 · The first nine portfolio starters use editable shapes as image placeholders. This keeps the collection portable and avoids copying real portfolio assets. Actual photographs would give a truer impression of image-led designs but require an asset library with permission and copy handling. Gallery miniatures render the same document as the preview. Considered fixed thumbnails, which would require regenerating artwork whenever a template changes.
 
 W01 · A private editor dialog keeps the brief near the outline. Session memory avoids adding private requests to saved designs or backups. A durable brief would survive reload but requires its own consent, retention and deletion controls. The map is explicitly labeled as planning so a proposed route cannot be mistaken for a functioning feature.
+
+## 30 December 2026 · W03 and MCP-01
+
+| Choice | Alternative considered | Reason |
+| --- | --- | --- |
+| One interactive preview with selected version and device controls | Two side-by-side sheets | Retain reading width and working links. |
+| Group outcomes by readiness alongside changed routes | Repeat a badge for each feature | Surface incomplete services and avoid repeated labels. |
+| Inspect the phone proposal before enabling Apply | Allow desktop-only adoption | Catch responsive issues before committing. Review still verifies the saved result. |
+| Replay private changes as one edit after a named checkpoint | Replace the draft with the preview | Preserve hidden work, local media and Undo. |
+| Synthetic terminal demo with one-hour grants | Attach the client to existing studio sessions | Demonstrate isolated reads without sharing real drafts. |
+| Per-placement fields and opt-in project titles | Copy whole records and project metadata | Keep linked hidden summaries and private project names out of responses. |
+
+## 30 December 2026 · W04, W05, MCP-02 and MCP-02C
+
+| Choice | Alternative considered | Reason |
+| --- | --- | --- |
+| Offer compact rows or cards in the selected list inspector | Rebuild the page from another full brief | Keep the approved header, order and routes while changing density. |
+| Show the changed layout properties in W03 comparison and name a separate refinement checkpoint | Immediately change the canvas or show a second comparison window | Make scope and recovery clear without losing phone preview. |
+| Start with four reads and opt synthetic A into proposals | Give both fixtures submission rights by default | Demonstrate the permission boundary and keep inspection safe. |
+| Accept typed placement choices and return a receipt | Accept raw document patches or send the entire private proposal back | Keep composition and feature outcomes under Folio’s control and limit disclosure. |
+| Use separate prepare, submit and reopen commands plus a disposable roundtrip demo | A single command that generates and submits a new mutation on each retry | Let a developer inspect, save and retry one exact request. |
+| Discover the catalog every run and validate structured results | Hardcode tool names alone or parse display text | Fail early on missing or ambiguous definitions and incompatible replies. |
+| Use fixed local error guidance and a pinned loopback endpoint | Print raw provider errors or follow endpoint redirects | Avoid leaking request content and credentials. |

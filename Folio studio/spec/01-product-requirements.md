@@ -2,7 +2,7 @@
 
 ## PR-13 · Build the finished website
 
-The main creator journey is **Sketch → Describe features → Build → Try → Refine → Review → Download**. The canvas supplies structure and intent. Folio takes responsibility for the web design and working interactions. A creator can ask for shareable project details and a compact mobile index without manually constructing each route or breakpoint. See [WEB-01 through WEB-06](15-website-builder.md). The manual authoring journey below remains available throughout.
+The main creator journey is **Sketch → Describe features → Build → Try → Refine → Review → Download**. The canvas is a simplified arrangement and feature-intent sketch, not the website that gets hosted. Folio takes responsibility for the web design and working interactions and produces the real, reviewed, responsive website. A creator can ask for shareable project details and a compact mobile index without manually constructing each route or breakpoint. The in-web builder and a later external MCP agent are two front doors into this shared pipeline; agents propose and Folio validates and composes, while the creator alone Discards or applies after a checkpoint. See [D20–D22](14-decisions.md), [WEB-01 through WEB-07](15-website-builder.md) and the proposed [MCP service](../MCP.md). The manual authoring journey below remains available throughout. M1 delivers a portable ZIP, M2 adds Folio-managed hosting and rollback, and post-M2 creator-owned cloud deployment adapters remain optional and unscheduled (see [PUB-07](09-publishing-and-export.md#pub-07--creator-owned-cloud-deployment-post-m2-proposed)).
 
 ## Who should succeed
 

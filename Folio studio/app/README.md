@@ -46,3 +46,13 @@ See [BACKUP-API.md](BACKUP-API.md). Apply migrations through 0011. Run `PATH="$P
 ## Workspace storage and closure
 
 Apply migrations through 0012. Older staged manifests reserve their maximum 2 MiB until cleanup. The recovery Worker check now also covers quota races, export reservation release, stale review digest, A/B closure protection, immediate revocation, delayed anonymized removal and retry after injected R2 failure. Run `tsx tests/workers/retention.ts` for controlled-clock retention checks with all migrations. See BACKUP-API.md for T30 routes and the explicit hosted fresh-authentication gate. Internal removal is callable by an operator job; no production cron or remote job is configured.
+
+## Local website candidates
+
+See [WEBSITE-API.md](WEBSITE-API.md) for the W02 service, test commands and examples. Keep a plan, choose **Try website**, inspect Phone and choose **Apply with checkpoint**. Save and Review before downloading. See the [synthetic ZIP](evidence/w03-accepted.zip).
+
+## Local MCP client
+
+Run `npm run mcp:demo` for an isolated read of a synthetic design. See [the client guide](MCP-LOCAL.md) for interactive commands, fixture isolation, limits and tests.
+
+To submit and reopen a private synthetic proposal, run `npm run mcp:demo -- --proposals roundtrip transit`. See [the proposal client](MCP-CLIENT.md) for preparation, exact retries and access limits. This process is isolated from the editor.
