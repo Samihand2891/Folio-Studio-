@@ -12,14 +12,14 @@ import {agentSnapshotGrantSchema} from '../src/document'
 
 // This database lives only in the isolated process, never in .wrangler or
 // the studio. Stopping the harness invalidates every synthetic grant.
-async function prepare(db:D1Database){
+export async function prepare(db:D1Database,simulator=true){
   for(const file of (await readdir('migrations')).filter(f=>f.endsWith('.sql')).sort()){
     for(const sql of (await readFile('migrations/'+file,'utf8')).split(/;\s*(?=CREATE |ALTER )/)){
       if(sql.trim())await db.prepare(sql).run()
     }
   }
   await db.prepare(`CREATE TABLE mcp_local_grants (
-    token_hash TEXT PRIMARY KEY, resource TEXT NOT NULL, workspace_id TEXT UNIQUE NOT NULL,
+    token_hash TEXT PRIMARY KEY, resource TEXT NOT NULL, workspace_id TEXT ${simulator?'UNIQUE ':''}NOT NULL,
     subject TEXT NOT NULL, issuer TEXT NOT NULL, alias TEXT NOT NULL, scope TEXT NOT NULL,
     project_id TEXT NOT NULL, revision_id TEXT NOT NULL, selection TEXT NOT NULL,
     expires_at INTEGER NOT NULL, revoked INTEGER NOT NULL DEFAULT 0,
@@ -27,8 +27,8 @@ async function prepare(db:D1Database){
   await db.prepare('CREATE TABLE mcp_read_windows (workspace_id TEXT PRIMARY KEY, minute INTEGER, count INTEGER)').run()
 }
 
-async function seed(b:Bindings,actor:'A'|'B',large:boolean,proposals=false){
-  const s:Session={actor,issuer:'local',local:true,csrf:'',workspaceId:'sandbox-'+actor}
+export async function seedDesign(b:Bindings,actor:'A'|'B',large=false,proposals=false,issuer='local'){
+  const s:Session={actor,issuer,local:issuer==='local',csrf:'',workspaceId:'sandbox-'+actor}
   await b.DB.prepare('INSERT INTO memberships VALUES(?,?,?,?,1)').bind(s.workspaceId,s.issuer,actor+'@example.invalid',actor).run()
   const doc=roughOutline(),home=doc.site.homeId
   doc.site.title=actor==='A'?'Field notes':'Civic studies'
@@ -54,12 +54,18 @@ async function seed(b:Bindings,actor:'A'|'B',large:boolean,proposals=false){
   const {projectId,revisionId}=await createProject(b,s,{title:doc.site.title,document:doc,mutationId:crypto.randomUUID()})
   const unshared=await createProject(b,s,{title:'PRIVATE_UNSHARED',mutationId:crypto.randomUUID()})
   const grant=agentSnapshotGrantSchema.parse({revisionId,shareProjectTitle:actor==="A",pages,protectedIds:['intro']})
+  return {s,projectId,revisionId,home,unshared,grant,doc}
+}
+
+async function seed(b:Bindings,actor:'A'|'B',large:boolean,proposals=false){
+  const base=await seedDesign(b,actor,large,proposals)
+  const {s,projectId,revisionId,grant}=base
   const token='folio_local_'+randomBytes(32).toString('hex')
   await b.DB.prepare('INSERT INTO mcp_local_grants VALUES(?,?,?,?,?,?,?,?,?,?,?,0)')
     .bind(await digest(token),resource,s.workspaceId,s.actor,s.issuer,proposals?'Proposer A':'Reader '+actor,
       proposals?proposalScope:'folio:read',projectId,revisionId,
       JSON.stringify(grant),Date.now()+60*60*1000).run()
-  return {s,projectId,revisionId,home,unshared,token,doc}
+  return {...base,token}
 }
 
 export async function localWorker(dev=true,enabled=true,port=8791,proposals=false){

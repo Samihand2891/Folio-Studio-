@@ -323,7 +323,7 @@ try{
      }
     }
    }
-   if(javaScriptEnabled&&label==='index'){
+   if(label==='index'){
     // Fault-only check. The downloaded media are verified above.
     await visitor.setViewportSize({width:320,height:900})
     await visitor.goto(url('index.html'))
@@ -336,11 +336,13 @@ try{
     })
     const missing=await image.evaluate(img=>img.getBoundingClientRect().height)
     brokenImageHeights={loaded:height,missing}
-    assert.equal(await image.getAttribute('alt'),'A river between contour lines')
+    assert(height>0&&Math.abs(height-missing)<=1,`Thumbnail height changed from ${height} to ${missing} px`)
+    assert.equal(await visitor.locator('article').first().getByRole('img',{name:'A river between contour lines'}).count(),1)
     await visitor.locator('article h2').first().evaluate(heading=>{heading.textContent='LongUnbrokenProjectTitle'.repeat(7)})
     assert(await visitor.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
     const boxes=await visitor.locator('article').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().toJSON()))
     assert(boxes[0].bottom<=boxes[1].top)
+    if(javaScriptEnabled)await visitor.screenshot({path:resolve(evidence,'t22c-failed-thumbnail-320.png'),fullPage:true})
    }
    await context.close()
   }

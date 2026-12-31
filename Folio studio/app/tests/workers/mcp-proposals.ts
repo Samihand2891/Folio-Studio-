@@ -76,6 +76,21 @@ try{
     assert.equal((await call('folio_get_builder_contract',{},other)).structuredContent?.mode,'read-only')
 
     const initialInput=request()
+    const malformed=await fetch(resource,{
+      method:'POST',headers:{authorization:'Bearer '+A.token,accept:'application/json, text/event-stream',
+        'content-type':'application/json','mcp-protocol-version':'2026-07-28','mcp-method':'tools/call',
+        'mcp-name':'folio_submit_proposal'},
+      body:JSON.stringify({jsonrpc:'2.0',id:'missing-metadata',method:'tools/call',params:{
+        name:'folio_submit_proposal',arguments:{...initialInput,contractVersion:2}
+      }})
+    })
+    assert.equal(malformed.status,400)
+    const malformedReply=await malformed.json() as {id:string,error:{code:number},result?:unknown}
+    assert.equal(malformedReply.id,'missing-metadata')
+    assert.equal(malformedReply.error.code,-32602)
+    assert.equal(malformedReply.result,undefined)
+    assert.equal(await db.prepare('SELECT count(*) AS n FROM mcp_write_windows').first('n'),0)
+
     for(const [patch,field] of [
       [{changes:[]},'arguments'],
       [{plan:'<script>secret-marker</script>'},'arguments'],

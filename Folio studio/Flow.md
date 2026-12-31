@@ -96,3 +96,9 @@ Plan website → Keep plan in this editor → Try website → compare original a
 In studio, select a saved project list, choose Compact rows or Cards and try the layout. Compare the current and proposed layout on desktop and phone. Discard to keep the source or apply with a checkpoint, then save, review and export. An unchanged or protected list needs no commit.
 
 In the [separate simulator](app/MCP-CLIENT.md), discover tools, inspect the sharing scope, prepare a versioned request from visible IDs, submit it and reopen the scoped receipt. Repeat the saved request unchanged after a lost response. Prepare again after changing the intent or source. No draft or visitor output changes. Stopping the launcher ends access.
+
+## 30 December 2026 · D23 app genre
+
+Genre flow under [D23](spec/14-decisions.md#d23--app-genre-and-visual-design-status) and [UI-11](spec/06-ui-design.md#ui-11--app-genre-and-design-status): the creator works inside a quiet studio workbench → templates and preview content carry atmosphere → the generated and exported portfolio delivers the loud result. Character stays in small brand or template touches; Data supports save, review and diagnostic feedback only. The studio chrome never inherits portfolio atmosphere or colors, and the loud portfolio never leaks into editor controls. The actual visual design is not yet decided and will be decided later; this flow records genre boundaries, not final styling.
+
+30 December 2026 · The local client checks tool support at discovery and checks the returned page against the submission. Retry an interrupted request with the original file while its grant and head remain valid. Reinspect after either changes. A missing sized thumbnail keeps its frame and accessible description. Recheck desktop and phone before creating an export with the updated renderer.

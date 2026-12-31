@@ -2,13 +2,14 @@ import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import { agentSnapshotSchema } from '../src/document/agentSnapshot';
 import { submitProposalSchema, getProposalSchema, proposalReceiptSchema } from '../src/document/mcpProposal';
-import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { Client, SdkHttpError, StreamableHTTPClientTransport, UnsupportedProtocolVersionError } from '@modelcontextprotocol/client';
 import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const endpoint = 'http://127.0.0.1:8791/mcp';
 const timeout = 10_000;
+const localCredential = /folio_local_[0-9a-f]{64}/i;
 const usage = `Usage: npm run mcp:client -- COMMAND [--fixture A|B]
   inspect (default) | tools | whoami | projects | contract
   design [projectId [revisionId [pageId]]]
@@ -20,7 +21,7 @@ The local session is read-only by default. Start npm run mcp:serve -- --proposal
 to enable private proposals for synthetic A. Prepare prints a request without
 submitting it. Submit accepts one UTF-8 JSON object on standard input.
 Retry by submitting the identical file. Roundtrip creates and reads a proposal.
-Only the creator can adopt changes in the studio.
+The simulator cannot send receipts to the studio or apply changes.
 
 Uses FOLIO_MCP_TOKEN or private launcher files (default A).
 SDK 2.6.0, protocol 2026-07-28. Requests time out after 10 seconds.`;
@@ -29,6 +30,8 @@ SDK 2.6.0, protocol 2026-07-28. Requests time out after 10 seconds.`;
 class ClientError extends Error {}
 export function reportClientError(error: unknown) {
   console.error(error instanceof ClientError ? error.message :
+    error instanceof SdkHttpError && error.status === 429 ? 'Local request limit reached. Wait a minute and retry the identical request.' :
+    error instanceof UnsupportedProtocolVersionError ? 'Local Folio MCP requires protocol 2026-07-28. Check the server version.' :
     'Folio MCP request failed. Check the local service and grant. For an interrupted submission, retry the identical request.');
   process.exitCode = 1;
 }
@@ -52,9 +55,14 @@ export async function connectFolio(token: string): Promise<Client> {
   const client = new Client({ name: 'folio-local-client', version: '1.0.0' }, {
     versionNegotiation: { mode: { pin: '2026-07-28' } }, logger: {},
   });
-  try { await client.connect(transport, { timeout }); return client; }
-  catch {
+  try {
+    await client.connect(transport, { timeout });
+    if (!client.getServerCapabilities()?.tools) throw new ClientError('The local server did not advertise MCP tools.');
+    return client;
+  } catch (error) {
     await closeClient(client);
+    if (error instanceof ClientError || error instanceof UnsupportedProtocolVersionError ||
+        (error instanceof SdkHttpError && error.status === 429)) throw error;
     throw new ClientError('Cannot connect to local Folio MCP. Start npm run mcp:serve and check the local grant.');
   }
 }
@@ -102,6 +110,7 @@ const hints = new Map<string, string>([
 ]);
 
 async function call({ client, tools }: Session, name: string, args: Record<string, unknown> = {}): Promise<Record<string, unknown>> {
+  if (localCredential.test(JSON.stringify(args))) throw new ClientError('A local credential cannot be a tool argument.');
   const matches = tools.filter(tool => tool.name === name);
   if (matches.length !== 1 || !matches[0].outputSchema) {
     throw new ClientError(`Expected exactly one advertised ${name} tool with a result schema.`);
@@ -182,8 +191,9 @@ async function proposalCommand(client: Session, command: string, id?: string, in
   const request = input ?? await prepareProposal(client, id ?? 'transit');
   if (command === 'prepare') return request;
   const receipt = checked(proposalReceiptSchema, await call(client, 'folio_submit_proposal', request));
-  if (receipt.projectId !== request.projectId || receipt.baseRevisionId !== request.baseRevisionId) {
-    throw new ClientError('The receipt does not match the prepared project and revision.');
+  if (receipt.projectId !== request.projectId || receipt.baseRevisionId !== request.baseRevisionId ||
+      receipt.affected.pageIds[0] !== request.selection) {
+    throw new ClientError('The receipt does not match the prepared project, revision and page.');
   }
   if (command === 'submit') return receipt;
   const reopened = await get(receipt.proposalId);
@@ -213,15 +223,20 @@ export async function runClient(argv: string[], tokenFor = credential): Promise<
     || args.length > maxArgs || (command === 'proposal' && !args.length)) throw new ClientError(usage);
   const submission = command === 'submit' ? await readSubmission() : undefined;
   const connection = await connectFolio(await tokenFor(fixture));
+  function print(value: unknown) {
+    const json = JSON.stringify(value, null, 2);
+    if (localCredential.test(json)) throw new ClientError('Refusing to print a local credential.');
+    console.log(json);
+  }
   const interrupted = () => { void closeClient(connection).finally(() => { process.exitCode = 130; }); };
   process.once('SIGINT', interrupted);
   process.once('SIGTERM', interrupted);
   try {
     const catalog = await connection.listTools({}, { timeout });
-    if (command === 'tools') { console.log(JSON.stringify(catalog, null, 2)); return; }
+    if (command === 'tools') { print(catalog); return; }
     const client = { client: connection, tools: catalog.tools };
     if (proposal) {
-      console.log(JSON.stringify(await proposalCommand(client, command, args[0], submission), null, 2));
+      print(await proposalCommand(client, command, args[0], submission));
       return;
     }
     const output: Record<string, unknown> = {};
@@ -247,7 +262,7 @@ export async function runClient(argv: string[], tokenFor = credential): Promise<
       } else if (command === 'design') throw new ClientError('No shared saved design found. Run projects and supply projectId and revisionId.');
       else output.design = null;
     }
-    console.log(JSON.stringify(command === 'inspect' ? output : Object.values(output)[0], null, 2));
+    print(command === 'inspect' ? output : Object.values(output)[0]);
   } finally {
     process.removeListener('SIGINT', interrupted);
     process.removeListener('SIGTERM', interrupted);

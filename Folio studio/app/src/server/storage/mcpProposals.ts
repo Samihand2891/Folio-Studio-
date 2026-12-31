@@ -13,7 +13,7 @@ const current=`FROM mcp_local_grants g JOIN memberships m
   ON m.workspace_id=g.workspace_id AND m.subject=g.subject AND m.issuer=g.issuer AND m.active=1
   JOIN projects p ON p.workspace_id=g.workspace_id AND p.id=g.project_id AND p.head=g.revision_id
   JOIN revisions r ON r.workspace_id=p.workspace_id AND r.project_id=p.id AND r.id=p.head AND r.snapshot_state='retained'
-  WHERE g.issuer='local' AND g.subject='A' AND g.scope='${proposalScope}' AND g.revoked=0`
+  WHERE g.scope='${proposalScope}' AND g.revoked=0`
 
 // The launcher installs this schema in the disposable simulator only. Ownership,
 // scope and revision are checked in the INSERT itself, after the R2 read.
@@ -57,7 +57,7 @@ export async function takeWrite(db:D1Database,workspace:string,now:number){
 export type StoredProposal={
   id:string,mutationId:string,requestDigest:string,expiresAt:number,body:string|null,bodyDigest:string|null,sourceDigest:string
 }
-export type GrantBinding={g:ReadGrant,hash:string,resource:string}
+export type GrantBinding={g:ReadGrant,hash:string,resource:string,tokenExpiry:number}
 const bound=`${current} AND g.workspace_id=?1 AND g.subject=?2 AND g.issuer=?3 AND g.token_hash=?4
   AND g.resource=?5 AND g.project_id=?6 AND g.revision_id=?7 AND g.selection=?8 AND g.expires_at=?9 AND g.expires_at>?10`
 const params=({g,hash,resource}:GrantBinding)=>[...scopeArgs(g),hash,resource,g.projectId,g.revisionId,g.selection,g.expiresAt,Date.now()]
@@ -67,6 +67,7 @@ const matches=`AND q.token_hash=g.token_hash AND q.workspace_id=g.workspace_id A
   AND q.issuer=g.issuer AND q.project_id=g.project_id AND q.revision_id=g.revision_id AND q.source_digest=r.digest`
 
 export async function readProposal(db:D1Database,grant:GrantBinding,by:'id'|'mutation_id',id:string){
+  if(grant.tokenExpiry<=Date.now())return null
   return db.prepare(`SELECT ${fields} FROM mcp_local_proposals q WHERE q.${by}=?11 AND EXISTS(SELECT 1 ${bound} ${matches})`)
     .bind(...params(grant),id).first<StoredProposal>()
 }
@@ -74,10 +75,10 @@ export async function readProposal(db:D1Database,grant:GrantBinding,by:'id'|'mut
 export async function insertProposal(db:D1Database,grant:GrantBinding,row:StoredProposal,bytes:number){
   await db.prepare(`INSERT INTO mcp_local_proposals
     SELECT g.workspace_id,g.subject,g.issuer,g.token_hash,g.project_id,g.revision_id,r.digest,?11,?12,?13,?14,?15,?16,?17
-    ${bound} AND r.digest=?18 AND ?14>?10 AND ${proposalQuotaBytes}+?17<=1073741824
+    ${bound} AND ?19>?10 AND r.digest=?18 AND ?14>?10 AND ${proposalQuotaBytes}+?17<=1073741824
     AND (SELECT count(*) FROM mcp_local_proposals WHERE workspace_id=?1 AND body IS NOT NULL AND expires_at>?10)<${pendingProposalLimit}
     ON CONFLICT DO NOTHING`).bind(...params(grant),row.id,row.mutationId,row.requestDigest,row.expiresAt,
-      row.body,row.bodyDigest,bytes+holdBytes,row.sourceDigest).run()
+      row.body,row.bodyDigest,bytes+holdBytes,row.sourceDigest,grant.tokenExpiry).run()
 }
 
 // Only a verified studio Session can reach these service helpers. No MCP tool

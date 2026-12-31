@@ -6,6 +6,8 @@
 
 **Confirmed D14** — Author on a laptop or desktop and adjust phone layouts there. Phone viewing is required. Phone authoring is outside the beta.
 
+**Confirmed D23** — **Loud is the product genre; Quiet is the studio chrome** — “Quiet workbench, Loud result.” Atmosphere belongs inside portfolio templates, Character only in small brand or template touches and Data only as supporting diagnostics. The actual visual design is not yet decided and will be decided later; see [UI-11](#ui-11--app-genre-and-design-status).
+
 **Proposed defaults** — A tablet preset is optional. The exported site must respond at in-between widths even without separate tablet controls. Specific dimensions and visual treatments below are starting points for usability tests.
 
 ## UI-01 · Getting to a draft
@@ -68,7 +70,7 @@ Read the save state from [Data and sync](08-data-and-sync.md). Display local dur
 
 ## UI-06 · Visual and accessibility checks
 
-Keep studio controls visually separate from the portfolio theme. Start with neutral panels, a quiet dotted workspace, one violet action color, 14 px control text, 4 px spacing increments and restrained borders. Use the accent for selection and the primary action in each mode. A dark portfolio must never recolor the inspector or make selection disappear. Use a two-tone outline over mixed backgrounds.
+Keep studio controls visually separate from the portfolio theme. Start with neutral panels, a quiet dotted workspace, one violet action color, 14 px control text, 4 px spacing increments and restrained borders. Use the accent for selection and the primary action in each mode. A dark portfolio must never recolor the inspector or make selection disappear. Use a two-tone outline over mixed backgrounds. Treat these values as provisional starting points, not the final visual design; D23 sets the genre direction and defers the actual visual design to a later decision (see [UI-11](#ui-11--app-genre-and-design-status)).
 
 - Give icons accessible names, expose shortcuts on focus and provide a labeled button for every essential action. Keyboard users can reach the canvas, layer list and inspector without traversing every thumbnail's content. Restore focus after dialogs. Keep browser zoom and text editing functional.
 - Aim for at least 4.5 to 1 contrast for ordinary text and 3 to 1 for essential non-text controls. Pair color with text or icons. Use 44 px touch targets for primary phone controls. Supply larger alternate controls for precision handles.
@@ -169,6 +171,17 @@ Choose **Style this block** → **Project layout** on an unlocked project to swi
 - **External agent path (later).** Use "Connect your agent" or "Use your own Claude Code, Codex or other MCP client", never "Connect your Claude/ChatGPT account". The consent/setup screen shows the selected pages, placements and fields that will leave Folio, that the agent's provider receives them under its own terms, what is omitted, and the requested scopes. Creators choose or narrow the grant, revoke access and let proposals expire. There is no consumer-plan login, token-paste field or cookie collection, and no provider plan can be connected inside Folio.
 - **Proposal review and recovery.** Show a private preview beside the outline/current draft, labeled by method and source, with affected pages/links, feature outcomes, blockers and warnings. The creator can Discard (saved draft untouched), request revisions, edit manually, revoke access or let the proposal expire. Apply requires a recoverable checkpoint; if it fails, keep the proposal available for retry. After Apply, Undo/version history recover the prior version. Agents never apply, edit, publish, mark device checks passed or export.
 - **Optional paid and deployment controls (later only).** If an owner-funded capped trial or BYOK is separately approved, show provider disclosure, remaining allowance, caps, kill switch and delete/rotate controls; never advertise DeepSeek as free or accept consumer-plan credentials. Post-M2 cloud deployment controls appear only if an adapter is approved: explicit creator confirmation of the final reviewed static site, target provider/project, least-privilege credential scopes, provider billing to the creator, rollback/history, and disconnect/delete. No agent or MCP tool can auto-publish. See [PUB-07](09-publishing-and-export.md#pub-07--creator-owned-cloud-deployment-post-m2-proposed), [chapter 11](11-security-and-costs.md) and [MCP.md](../MCP.md).
+
+## UI-11 · App genre and design status
+
+**Confirmed D23.** Loud is the product genre; Quiet is the studio chrome — “Quiet workbench, Loud result.” The owner adopted Buildercult's five-genre framing (Quiet, Character, Atmosphere, Data, Loud) from [the video](https://youtu.be/w7k7Z-6Cg44).
+
+- **Quiet studio.** Keep the workbench, panels, controls, dialogs, settings and diagnostics visually restrained and subordinate to the creator's work. Studio chrome does not carry portfolio atmosphere or compete with the work. A dark or expressive portfolio must never recolor or dramatize the studio chrome.
+- **Loud result.** Put the expressive, memorable outcome in the portfolio and generated website: templates, content composition, typography and presentation belong to the creator's result. Preview and exported sites show that result without leaking into the editor chrome.
+- **Atmosphere.** Atmosphere belongs inside portfolio templates, preview content and rendered sites only. Never apply atmospheric backdrops, moods or effects to the studio chrome as a whole.
+- **Character.** Limit Character to small brand and template touches. Do not build the studio around a mascot, decorative scene or novelty controls. Founder-specific elements such as the headphone cat remain part of the founder portfolio template, not the general studio chrome.
+- **Data.** Use Data only as supporting diagnostics: save state, storage and review feedback, usage and support details. Do not turn the studio into a dashboard of decorative metrics.
+- **Visual design status.** **The actual visual design is not yet decided and will be decided later.** This decision sets the genre and follow-through boundaries only. Palette, typography, layout, spacing, component styling, illustration and motion remain open; the provisional starting points in UI-06, existing screenshots and earlier prototypes are historical or tentative, not a completed visual system.
 
 ## W03 · Inspect before adopting
 

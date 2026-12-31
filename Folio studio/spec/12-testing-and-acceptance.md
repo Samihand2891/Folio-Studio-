@@ -100,7 +100,7 @@ T31 · Run app/tests/browser/quota.mjs on disposable R. Inject a 429 with privat
 
 Give the builder the same rough intro, portrait and three project records twice. Request an editorial case-study portfolio and a compact engineering index. Compare the resulting hierarchy, type, spacing, navigation, imagery and mobile reading order. Require visibly distinct compositions with preserved facts and protected choices. Ask an independent reviewer to identify the lead project and primary visitor action and explain any ambiguity.
 
-Exercise a real detail link and return path, a missing email and a service-dependent form. Check each feature status against actual behavior. Revise one section, reject a stale proposal, undo an accepted change and reopen. Inspect all seven widths, keyboard focus, long titles, broken images and extracted offline links. Verify private brief markers are absent. Record generation source and failures. A static fixture tests plumbing only. B15 gates claims of builder readiness independently of B01–B13.
+Exercise a real detail link and return path, a missing email and a service-dependent form. Check each feature status against actual behavior. Revise one section, reject a stale proposal, undo an accepted change and reopen. Inspect all seven widths, keyboard focus, long titles, broken images and extracted offline links. Verify private brief markers are absent. Record generation source and failures. See [the initial W05 comparison](../design-decisions.md#w05-independent-implementation-review) for observations to check with participants. A static fixture tests plumbing only. B15 gates claims of builder readiness independently of B01–B13.
 
 ### B13 · Studio appearance extension
 
@@ -146,10 +146,18 @@ Run [test:mcp](../app/tests/workers/mcp.ts) without the standalone launcher. Dis
 From app, run the following suites separately with the launcher stopped. The [guide](../app/MCP-CLIENT.md) gives a repeatable manual example.
 
 - `npm run test:mcp-wire` uses the SDK against a simulated HTTP peer. Check discovery, request headers and metadata, one bearer header, JSON and event-stream replies, pagination, duplicate or missing schemas, malformed and text-only successes, redaction, abort and both SDK and transport timeouts. No token file from an active launcher is needed.
-- `npm run test:mcp` exercises the real local Worker. Require a supported version list on -32022, HTTP 400 and -32020 for conflicting method, name or revision headers, and HTTP 404 and -32601 for an unknown method. Verify private catalog caching, structured invalid-argument errors and intact completion metadata.
+- `npm run test:mcp` exercises the real local Worker. Require the request ID and a supported version list on -32022 with arbitrary version strings suppressed. Missing protocol metadata must return HTTP 400 and -32602 even if the tool arguments are also invalid. Require HTTP 400 and -32020 for conflicting method, name or revision headers, and HTTP 404 and -32601 for an unknown method. Verify private catalog caching, structured invalid-argument errors and intact completion metadata.
 - `npm run test:mcp-proposals` exercises server authorization, typed composition, retry races, limits, expiry and cleanup. Check the agent receives a scoped receipt only and private changes cannot escape the selected list.
 - `npm run test:mcp-client` launches real CLI subprocesses against the disposable Worker. Prepare, explicitly submit, retry identical input, reject conflicting reuse and reopen by ID. Verify read-only refusal, input bounds, no private markers, unchanged source and zero outbound calls.
 
 ### W04 and W05 · Scoped refinement
 
 Run the refinement contracts, Worker website suite and [browser journey](../app/tests/browser/refine.ts) using disposable R. Verify exact changed IDs for compact rows and cards, preserved header, records, links, unrelated layout and phone guards. Compare both devices and inspect differences. Reject stale sources, unsupported map changes and out-of-scope operations. Verify Discard, checkpoint, Undo, reopening, Review and portable output for each brief. Keep automated evidence separate from independent visual assessment and guided creator sessions.
+
+### B17 · Client failure cases
+
+For discovery, return only an incompatible revision, then return the pinned revision without the tools capability. In both cases require one discovery request and no catalog or tool calls. Exercise HTTP throttling, a reply with both result and error, a wrong JSON-RPC version and a header mismatch. Require nonzero exit, empty standard output, fixed local guidance and no automatic replay. Reject a local credential in a tool argument before dispatch and refuse to print one reflected by a peer. Verify the original receipt is inaccessible after grant replacement on the same head. After a save, deny the previous grant and deny reuse of the stale base with a fresh grant.
+
+### B13 and B15 · Broken thumbnails
+
+For [T22c](03-layout-and-responsiveness.md#t22c--missing-thumbnail-fallback), replace the first loaded thumbnail in the extracted index at 320 CSS pixels with a missing URL. Check the height changes by at most one pixel, the image retains its accessible name, an unbroken title wraps and the next row clears it. Run with scripts enabled and disabled. The renderer change requires fresh desktop and phone checks for any new export. Previously downloaded ZIPs remain untouched.

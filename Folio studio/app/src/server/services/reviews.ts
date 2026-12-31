@@ -6,7 +6,7 @@ import {type Bindings,type Session,checkActive} from './session'
 import {getProject} from './projects'
 import {insertReview,reviewRow,updateCheck} from '../storage/reviews'
 
-const rendererVersion='folio-static-3:flow-1:gallery-1:projects-3:text-2:structure-1:layers-1:writing-1:phone-1:review-1'
+const rendererVersion='folio-static-3:flow-1:gallery-1:projects-4:text-2:structure-1:layers-1:writing-1:phone-1:review-1'
 const stale=()=>new ApiError(409,'review-stale','Review the latest saved version.')
 const createInput=z.strictObject({mutationId:z.uuid(),revisionId:z.uuid()})
 const checkInput=z.strictObject({digest:z.string().regex(/^[0-9a-f]{64}$/),device:z.enum(['desktop','phone']),status:z.enum(['pass','fail'])})

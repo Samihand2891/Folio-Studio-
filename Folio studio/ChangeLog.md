@@ -98,3 +98,11 @@ Added W03 proposal comparison, protected adoption, browser Back and recovery. Ad
 ### 30 December 2026 · Scoped refinement and private proposals
 
 W04 and W05 add project-list layout changes with protected surroundings and checkpointed comparison. MCP-02 adds opt-in, expiring private proposals to the isolated simulator. MCP-02C adds preparation, bounded submission, exact retry, retrieval and a one-command demo. The client checks advertised schemas and requested identities. Sanitized Worker errors retain completion and server metadata. Added SDK transport, subprocess and Worker checks. [Local guide](app/MCP-CLIENT.md) and [verification ledger](state.md) distinguish these paths from hosted connections and evaluation.
+
+### 30 December 2026 · D23 app genre
+
+Recorded the confirmed app genre in [spec/14-decisions.md](spec/14-decisions.md), [spec/06-ui-design.md](spec/06-ui-design.md), [spec/00-overview.md](spec/00-overview.md), [Decisions.md](Decisions.md) and [design-decisions.md](design-decisions.md): Loud is the product genre; Quiet is the studio chrome — “Quiet workbench, Loud result.” Atmosphere belongs inside portfolio templates, Character only in small brand or template touches and Data only as supporting diagnostics. The actual visual design (palette, typography, layout, components, illustration and motion) is not yet decided and will be decided later. Documentation only; no app code, provider call, deployment, commit or completed visual system.
+
+### 30 December 2026 · Protocol checks and thumbnail fallback
+
+MCP-02C stops on missing tool support, distinguishes incompatible revisions and local throttling, checks the selected page on submit and rejects local credentials in arguments and output. The wire tests exercise malformed envelopes and mismatched headers. T22c keeps sized images in their frame on load failure and updates the renderer version for Review. See the [verification ledger](state.md) and [W05 design observations](design-decisions.md#w05-independent-implementation-review).

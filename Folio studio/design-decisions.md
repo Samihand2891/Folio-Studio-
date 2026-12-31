@@ -101,3 +101,27 @@ W01 · A private editor dialog keeps the brief near the outline. Session memory 
 | Use separate prepare, submit and reopen commands plus a disposable roundtrip demo | A single command that generates and submits a new mutation on each retry | Let a developer inspect, save and retry one exact request. |
 | Discover the catalog every run and validate structured results | Hardcode tool names alone or parse display text | Fail early on missing or ambiguous definitions and incompatible replies. |
 | Use fixed local error guidance and a pinned loopback endpoint | Print raw provider errors or follow endpoint redirects | Avoid leaking request content and credentials. |
+
+## 30 December 2026 · D23 app genre
+
+| Choice | Alternative considered | Reason |
+| --- | --- | --- |
+| Quiet studio chrome around a Loud product result, with Atmosphere inside portfolio templates, Character only in small brand or template touches and Data only as supporting diagnostics | A fully Loud studio, atmospheric chrome, or decorative data dashboards | The editor is a quiet workbench for creating expressive portfolios; the generated site carries the loud result without competing with the creator's work. Founder motifs such as the headphone cat stay in a template, not the general studio chrome. |
+
+D23 fixes the genre and follow-through boundaries only. The actual visual design (palette, typography, layout, spacing, components, illustration and motion) is not yet decided and will be decided later; provisional styles above are not a final visual system. See [decision register](spec/14-decisions.md#d23--app-genre-and-visual-design-status).
+
+## 30 December 2026 · Local protocol and fallback choices
+
+| Choice | Alternative considered | Reason |
+| --- | --- | --- |
+| Reject missing tool support at discovery | Present an empty catalog as success | Distinguish an incompatible peer from a working connection. |
+| Stop on unexpected credentials and use local error text | Show the server response for debugging | Keep the grant out of tool arguments, terminal output and redirected JSON. |
+| Keep an authored thumbnail’s proportions and its accessible name | Expand the image to fit fallback text or remove it | Preserve reading order and positioning in a compact phone layout. |
+
+### W05 independent implementation review
+
+I compared the exported [editorial desktop](app/evidence/w05-editorial-1440.png) and [phone](app/evidence/w05-editorial-390.png), [index desktop](app/evidence/w05-index-1440.png) and [phone](app/evidence/w05-index-390.png), and [refined desktop](app/evidence/w05-refined-1440.png) and [phone](app/evidence/w05-refined-390.png) captures.
+
+Transit Study leads the editorial design. Its title opens the case study. On a 900 px tall desktop the large illustration pushes that title below the first screen. On phone all illustrations share the same width, so order carries most of the emphasis. In the index, “Jump to projects” points to River Atlas first. The smaller thumbnails and aligned summaries make scanning easier. The refinement keeps Robin Li’s introduction, Transit Study first and all three title links. The compact phone summary column wraps frequently but remains readable.
+
+For evaluation, compare keeping the large editorial illustration with moving the linked title above it. Check whether people find the case study unaided. This inspection involved no participants and does not settle B15 or D23.

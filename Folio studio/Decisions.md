@@ -97,3 +97,9 @@ Use the shared renderer for W03 and preserve private local IDs across upload nor
 ### 30 December 2026 · D20–D21 implementation notes
 
 Keep refinement limited to the selected list and preserve the rest of the approved website. For agent proposals, default to four reads. Explicit local proposal mode grants one synthetic identity the two additional operations. Folio composes typed choices on a private copy. Only a receipt crosses back to the client. Reuse the existing checkpointed comparison for studio-generated work. External adoption, OAuth and funding remain separate. [Tradeoffs](design-decisions.md) are provisional.
+
+## 30 December 2026 · D23 app genre
+
+Loud is the product genre; Quiet is the studio chrome — “Quiet workbench, Loud result.” Based on Buildercult's five-genre framing (Quiet, Character, Atmosphere, Data, Loud) in [the video](https://youtu.be/w7k7Z-6Cg44). The studio workbench stays quiet; the generated portfolio carries the loud result. Atmosphere belongs inside portfolio templates, Character only in small brand or template touches, and Data only as supporting diagnostics. The actual visual design is not yet decided and will be decided later; palette, typography, layout, components, illustration and motion remain open, and existing provisional interface notes or screenshots are not a completed visual system. See [decision register](spec/14-decisions.md#d23--app-genre-and-visual-design-status) and [UI-11](spec/06-ui-design.md#ui-11--app-genre-and-design-status).
+
+30 December 2026 · Keep the MCP client on the pinned SDK revision and reject missing capabilities early. Reuse the shared photo renderer for failed thumbnails with known dimensions. Preserve alternative descriptions and require a new Review after a renderer change. The [W05 observations](design-decisions.md#w05-independent-implementation-review) leave visual direction open under D23.

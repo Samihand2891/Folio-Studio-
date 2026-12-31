@@ -18,7 +18,7 @@ export function localOnly(origin:string,b:Bindings,dev:boolean){
   return dev && origin==='http://127.0.0.1:4321' && b.LOCAL_FIXTURES==='on' && !b.STUDIO_ORIGIN
 }
 const keys=new Map<string,ReturnType<typeof createRemoteJWKSet>>()
-async function verified(request:Request,b:Bindings,local:boolean){
+async function verified(request:Request,b:Bindings,local:boolean,fixtureKeys?:JWTVerifyGetKey){
  if(local){
    const value=request.headers.get('cookie')?.match(/(?:^|;\s*)folio-local=([^;]+)/)?.[1]
    if(!value||value==='expired')throw expired()
@@ -27,6 +27,7 @@ async function verified(request:Request,b:Bindings,local:boolean){
  }
  const issuer=b.ACCESS_ISSUER,audience=b.ACCESS_AUDIENCE,proof=request.headers.get('Cf-Access-Jwt-Assertion')
  if(!issuer||!audience||!proof||!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer))throw expired()
+ if(fixtureKeys)return verifyAssertion(proof,issuer,audience,fixtureKeys)
  let jwks=keys.get(issuer)
  if(!jwks){
    jwks=createRemoteJWKSet(new URL(issuer+'/cdn-cgi/access/certs'))
@@ -41,11 +42,11 @@ export async function verifyAssertion(proof:string,issuer:string,audience:string
    return {actor:payload.sub,email:payload.email.trim(),issuer,proof,authenticatedAt:typeof payload.auth_time==='number'?payload.auth_time*1000:undefined}
  }catch{throw expired()}
 }
-export async function admit(request:Request,b:Bindings,dev:boolean):Promise<Session>{
+export async function admit(request:Request,b:Bindings,dev:boolean,fixtureKeys?:JWTVerifyGetKey):Promise<Session>{
  const origin=new URL(request.url).origin
  const local=localOnly(origin,b,dev)
  if(!local&&(!origin.startsWith('https://')||origin!==b.STUDIO_ORIGIN))throw denied()
- const {proof,...id}=await verified(request,b,local)
+ const {proof,...id}=await verified(request,b,local,dev?fixtureKeys:undefined)
  const csrf=await digest('folio-write:'+proof)
  if(!['GET','HEAD'].includes(request.method)&&
     (request.headers.get('Origin')!==origin||request.headers.get('X-Folio-CSRF')!==csrf))throw denied()

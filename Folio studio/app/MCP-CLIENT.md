@@ -59,3 +59,9 @@ The [client test](tests/workers/mcp-client.ts) starts real CLI subprocesses and 
 The client connects only to `http://127.0.0.1:8791/mcp` using SDK 2.6.0 and revision 2026-07-28. It discovers the service, reads the catalog including subsequent pages and calls only a single matching tool with an output schema. Success requires structured data. Receipt validation also checks the project and saved revision after submission and the requested ID on retrieval. There is no automatic downgrade or retry on interruption.
 
 The [wire suite](tests/workers/mcp-wire.ts) uses a simulated HTTP peer and includes a ten-second transport timeout. The real Worker suites use JSON replies. Event streams and redirects are simulated in the wire suite. For transient errors retry the exact saved JSON. If the proposal expired or the grant changed, start from a fresh inspection. If access is denied, check the launcher, grant and fixture before changing the request. The one-hour grant and launcher lifetime take precedence over the 24-hour proposal retention limit.
+
+### When a call stops
+
+Discovery must advertise revision `2026-07-28` and tools. Older-only peers and peers without tools stop before a catalog request. A header mismatch or malformed reply fails the command. For HTTP 429 from the local minute window, wait a minute and retry the same file. CLI output stays empty on failure. The client refuses local credentials embedded in tool arguments or results. A submission receipt must name the prepared project, revision and selected page. Retrieval must return the requested proposal ID.
+
+A replacement grant cannot read a previous grant’s receipts, even on the same saved head. A new head invalidates the grant and its pending receipts. Inspect again and prepare a new request after either change. Reusing the same choices under a new grant starts a separate proposal.

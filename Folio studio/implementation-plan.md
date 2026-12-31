@@ -367,6 +367,10 @@ Add a basic work record and placement. Implement independent copy, Link content 
 
 **Frontend · Read projects as an index**. Needs T22a. Read chapters 03, 04, 06 and 15 plus Editor.png, PPT.png and Work.png. Support an optional placement-level project row in the existing v2 layout. Let an editor switch back to a card. Test the heading, thumbnail, summary and link at wide and narrow widths with and without an image. Preserve shared records, crop and independently styled placements, undo, reload and offline rendering. W02 can then request this layout with existing typed operations.
 
+### T22c
+
+**Renderer · Keep failed thumbnails in their frame**. Needs [T22b](#t22b). Follow [LAY-03](spec/03-layout-and-responsiveness.md#lay-03--flow-by-default) and [PUB-01](spec/09-publishing-and-export.md#pub-01--from-a-working-copy-to-reviewed-output). Use the same authored thumbnail proportions before and after a media load failure, with accessible alternative text. Verify the W05 index at 320 px from the extracted ZIP, retain fit and reading order with a long title, and rerun the seven-width project fit fixture. The renderer version must invalidate an older Review and require fresh device checks.
+
 ### T23
 
 **Frontend · Start a writing site and add an entry**
@@ -708,3 +712,9 @@ Frontend · Needs T23, T40. Read chapters 04, 06, 12, Editor.png, PPT.png and Wo
 ### MCP-02C
 
 **Protocol client · Submit and reopen a synthetic proposal**. Needs MCP-01. Coordinate the private proposal input and output with MCP-02. Read [MCP.md](MCP.md) sections 5 and 11, [MCP-review.md](MCP-review.md), and chapters 08, 10–12 and 15. Preserve default read-only behavior. A developer explicitly enables an isolated proposal grant and can prepare a bounded request from visible IDs, submit it, retry with the same mutation ID and read the receipt. Support a one-command local example. Reject malformed or oversized input and handle a missing grant without exposing data. Verify against the MCP-02 Worker before marking Done. Neither client nor server can approve, edit, export, deploy or spend on behalf of the creator.
+
+### MCP-03
+
+**Backend · Authorize a selected design through local Folio OAuth**. Needs MCP-01, MCP-02, T35 and T37. Follow [MCP.md](MCP.md#4-mcp-protocol-oauth-and-scopes), MCP-A03, [MCP-review.md](MCP-review.md), ARC-02, SEC-05 and B17. Run a dedicated resource and authorization Worker and a separately isolated studio consent backend with synthetic verified identities. Publish protected-resource and issuer metadata, pre-register local public clients and exact redirect URIs, show the scoped projection before explicit approval, and bind one-time S256 exchange and rotating refresh to the exact resource and grant. Refresh requires both a client request and creator approval. List and revoke connections within the verified workspace.
+
+**Accept when** — Local Workers prove metadata, host isolation, denied and foreign consent, code exchange with one concurrent winner, wrong verifier/client/redirect/audience, stale and expired identities and grants, expiry, refresh reuse revocation, scoped reads and opt-in proposal tools. Regress MCP-01/02/02C. App design, MCP-05, third-party client verification and hosted integration are separate.

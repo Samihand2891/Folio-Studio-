@@ -6,6 +6,8 @@ export function Photo({node,src}:{node:DesignNode,src:string}){
    <img data-phone-crop={node.phone?.crop} src={src} alt={node.decorative?'':node.alt||'Image'}
      width={width} height={height}
      style={{...{'--phone-crop':node.phone?.crop},display:'block',width:'100%',height:'auto',aspectRatio:width&&height?width+'/'+height:undefined,
+       // Keep broken-image fallback text from increasing the authored frame height.
+       minHeight:width&&height?0:undefined,
        objectFit:node.crop??'contain',objectPosition:focalX+'% '+focalY+'%',
        clipPath:node.mask==='circle'?'circle(closest-side at center)':undefined,
        borderRadius:node.mask==='circle'?'50%':node.style?.radius}}/>

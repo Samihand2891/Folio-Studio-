@@ -90,3 +90,7 @@ An issue records its page, node, severity and first failing width. Fix selects t
 ### T22a · Project card width
 
 An included project’s image can be wider than the space available on a phone or in a grid column. In the shared renderer the article uses one flexible column with a zero minimum. Constrain its image to that column, keep the intended aspect ratio, crop and focal point and wrap long names and prose within the card. Never hide horizontal overflow to disguise a clipped image. The saved dimensions and media remain unchanged. Test three 860 px images and a 148-character unbroken title at all seven widths with [work-fit.ts](../app/tests/browser/work-fit.ts).
+
+### T22c · Missing thumbnail fallback
+
+When a creator sets both image dimensions, reserve that aspect ratio in the shared photo renderer even if the browser substitutes a broken image. Keep the alternative description available to assistive technology. An image without an authored ratio keeps its normal sizing. Captions and project text wrap separately. A broken resource in a hosted copy must not push later rows over one another. This fallback does not waive checks for missing display files during Review. Restoring the original file must recover the ordinary crop and position without a saved design change.

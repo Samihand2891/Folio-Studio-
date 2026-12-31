@@ -46,9 +46,21 @@ try{
   assert.equal(await db.prepare('SELECT count(*) as n FROM mcp_read_windows').first('n'),0)
   const unsupported=await raw(A.token,{version:'2200-01-01'})
   assert.equal(unsupported.status,400)
-  const versionError=(await unsupported.json() as any).error
-  assert.equal(versionError.code,-32022)
-  assert.deepEqual(versionError.data.supported,[version])
+  const versionError=await unsupported.json() as any
+  assert.equal(versionError.id,1)
+  assert.equal(versionError.error.code,-32022)
+  assert.deepEqual(versionError.error.data,{supported:[version],requested:'2200-01-01'})
+  for(const requested of ['2025-11-25','secret-marker']){
+    const legacy=await raw(A.token,{method:'initialize',version:'2025-11-25',body:JSON.stringify({
+      jsonrpc:'2.0',id:'legacy-init',method:'initialize',params:{protocolVersion:requested}
+    })})
+    assert.equal(legacy.status,400)
+    const rejection=await legacy.json() as any
+    assert.equal(rejection.id,'legacy-init')
+    assert.equal(rejection.error.code,-32022)
+    assert.deepEqual(rejection.error.data,{supported:[version],...(requested==='2025-11-25'?{requested}:{})})
+    checkClean(rejection)
+  }
   for(const headers of [{'mcp-method':'tools/list'},{'mcp-protocol-version':'2200-01-01'},{'mcp-name':'secret-marker'}] as Record<string,string>[]){
     const mismatch=await raw(A.token,{method:'tools/call',name:'folio_whoami',headers})
     assert.equal(mismatch.status,400)

@@ -17,7 +17,8 @@
     "mcp:demo": "node --import tsx tools/mcp-local.ts --demo",
     "test:mcp-proposals": "tsx tests/workers/mcp-proposals.ts",
     "test:mcp-client": "tsx tests/workers/mcp-client.ts",
-    "test:mcp-wire": "tsx tests/workers/mcp-wire.ts"
+    "test:mcp-wire": "tsx tests/workers/mcp-wire.ts",
+    "test:mcp-oauth": "tsx tests/workers/mcp-oauth.ts"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

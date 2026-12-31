@@ -12,8 +12,15 @@ export function failure(e:unknown){
 }
 
 export async function readJson(request:Request,max=2097152+4096):Promise<unknown>{
+ if(request.headers.get('content-type')?.split(';')[0]!=='application/json')throw new ApiError(422,'json','Send a JSON body.')
+ const data=await readBody(request,max)
+ try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data))}
+ catch{throw new ApiError(422,'json','Repair the JSON body.')}
+}
+
+export async function readBody(request:Request,max:number){
  const reader=request.body?.getReader()
- if(!reader||request.headers.get('content-type')?.split(';')[0]!=='application/json')throw new ApiError(422,'json','Send a JSON body.')
+ if(!reader)throw new ApiError(422,'body','Send a request body.')
  const chunks:Uint8Array[]=[]
  let bytes=0
  for(;;){
@@ -25,6 +32,5 @@ export async function readJson(request:Request,max=2097152+4096):Promise<unknown
  const data=new Uint8Array(bytes)
  let offset=0
  for(const chunk of chunks){data.set(chunk,offset);offset+=chunk.length}
- try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data))}
- catch{throw new ApiError(422,'json','Repair the JSON body.')}
+ return data
 }

@@ -36,6 +36,8 @@ The SDK client and server are pinned at 2.6.0 with [per-request protocol 2026-07
 
 A changed head, expired grant or revoked membership requires a new session. A missing or invalid grant returns 401. A forbidden origin or scope returns 403. Malformed JSON, payload over 128 KiB and unsupported content type return 400, 413 and 415. A workspace permits 60 authenticated requests per minute including discovery. Respect Retry-After on 429. A result over 64 KiB returns too_large. Narrow to a granted page or reduce the grant. Denied selections never expand access.
 
+Unsupported revisions return HTTP 400 and JSON-RPC `-32022` with the supported revision list. A requested version is echoed only in `YYYY-MM-DD` format. Header disagreements return HTTP 400 and `-32020`. Missing or invalid request metadata returns HTTP 400 and `-32602`, even when the proposal arguments also fail validation. Once a tool call reaches argument validation, invalid proposal fields return a completed HTTP 200 tool error with a safe field path. These responses preserve the JSON-RPC request ID.
+
 ## Opt-in synthetic proposals
 
 Run the complete submit and reopen example in one process, or keep the isolated Worker running to retry a prepared request across client invocations.

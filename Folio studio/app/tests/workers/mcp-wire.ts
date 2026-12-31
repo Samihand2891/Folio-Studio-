@@ -29,7 +29,8 @@ const original={fetch:globalThis.fetch,log:console.log,error:console.error,exit:
 const discover={supportedVersions:[version],serverInfo:{name:'fixture',version:'1.0.0'},capabilities:{tools:{}}}
 const valid={content:[{type:'text',text:'Reader'}],structuredContent:{alias:'Reader'}}
 const methods=['server/discover','tools/list','tools/call']
-const cases=['json','sse','paged','denied','redirect','unsupported','missing','duplicate','noSchema',
+const discoveryFailures=['denied','redirect','unsupported','older','noTools']
+const cases=['json','sse','paged',...discoveryFailures,'reflectedToken','tokenArgument','rateLimit','badRpc','ambiguous','mismatch','missing','duplicate','noSchema',
   'wrongShape','textOnly','toolError','nestedError','invalidToken','abort','timeout','fetchTimeout'] as const
 for(const mode of cases){
   const seen:{req:Request,rpc:any}[]=[]
@@ -48,22 +49,32 @@ for(const mode of cases){
       if(mode==='unsupported')return Response.json({...envelope,error:{code:-32022,message:'secret-marker',
         data:{supported:['2025-11-25'],requested:version}}},{status:400})
       let result:unknown
-      if(rpc.method==='server/discover')result=discover
+      if(rpc.method==='server/discover'){
+        result=mode==='older'?{...discover,supportedVersions:['2025-11-25']}:
+          mode==='noTools'?{...discover,capabilities:{}}:discover
+      }
       else if(rpc.method==='tools/list'){
         const tools=mode==='missing'?[]:mode==='duplicate'?[tool,tool]:mode==='noSchema'?[{...tool,outputSchema:undefined}]:[tool]
         result={ttlMs:0,cacheScope:'private',...(mode==='paged'&&!rpc.params.cursor?{tools:[],nextCursor:'second'}:{tools})}
+      }else if(mode==='rateLimit'){
+        return new Response('secret-marker',{status:429,headers:{'Retry-After':'40'}})
+      }else if(mode==='mismatch'){
+        return Response.json({...envelope,error:{code:-32020,message:'secret-marker'}},{status:400})
       }else if(mode==='abort'||mode==='timeout'||mode==='fetchTimeout'){
         pending.resolve()
         await new Promise<void>(resolve=>req.signal.addEventListener('abort',()=>resolve(),{once:true}))
         aborted=true
         throw req.signal.reason
       }else{
-        result=mode==='nestedError'?{isError:true,content:[],structuredContent:{error:{code:'rate_limited',message:'secret-marker'}}}:
+        result=mode==='reflectedToken'?{...valid,structuredContent:{alias:token}}:
+          mode==='nestedError'?{isError:true,content:[],structuredContent:{error:{code:'rate_limited',message:'secret-marker'}}}:
           mode==='wrongShape'?{...valid,structuredContent:{alias:123}}:
           mode==='textOnly'?{content:[{type:'text',text:JSON.stringify(valid.structuredContent)}]}:
           mode==='toolError'?{isError:true,content:[{type:'text',text:'secret-marker'}],structuredContent:{code:'secret_marker'}}:valid
       }
       const response={...envelope,result:{resultType:'complete',_meta:{'io.modelcontextprotocol/serverInfo':discover.serverInfo},...result as object}}
+      if(rpc.method==='tools/call'&&mode==='badRpc')return Response.json({...response,jsonrpc:'1.0'})
+      if(rpc.method==='tools/call'&&mode==='ambiguous')return Response.json({...response,error:{code:-32602,message:'secret-marker'}})
       return mode==='sse'?new Response('event: message\ndata: '+JSON.stringify(response)+'\n\n',{headers:{'content-type':'text/event-stream'}}):
         Response.json(response)
     }
@@ -82,7 +93,9 @@ for(const mode of cases){
         if(mode==='fetchTimeout')assert.ok(performance.now()-start>=9800&&performance.now()-start<14500)
       }finally{await client.close()}
     }else{
-      await runClient(['whoami'],async()=>mode==='invalidToken'?'secret-marker':token).catch(reportClientError)
+      const args=mode==='tokenArgument'?['design',crypto.randomUUID(),crypto.randomUUID(),token]:
+        [mode==='noTools'?'tools':'whoami']
+      await runClient(args,async()=>mode==='invalidToken'?'secret-marker':token).catch(reportClientError)
       if(['json','sse','paged'].includes(mode)){
         assert.equal(stderr,'',mode)
         assert.deepEqual(JSON.parse(stdout),valid.structuredContent)
@@ -90,12 +103,16 @@ for(const mode of cases){
         assert.equal(stdout,'',mode)
         assert.equal(process.exitCode,1,mode)
         assert.ok(stderr,mode)
+        if(mode==='tokenArgument')assert.match(stderr,/cannot be a tool argument/)
+        if(mode==='rateLimit')assert.match(stderr,/limit reached/)
+        if(mode==='noTools')assert.match(stderr,/advertise MCP tools/)
+        if(mode==='older')assert.match(stderr,/2026-07-28/)
         if(mode==='nestedError')assert.match(stderr,/rate_limited.*Wait before retrying/)
         assert.doesNotMatch(stderr,/secret[-_]marker|folio_local_|example.invalid/)
       }
     }
-    const expected=mode==='invalidToken'?[]:['denied','redirect','unsupported'].includes(mode)?methods.slice(0,1):
-      ['missing','duplicate','noSchema'].includes(mode)?methods.slice(0,2):
+    const expected=mode==='invalidToken'?[]:discoveryFailures.includes(mode)?methods.slice(0,1):
+      ['missing','duplicate','noSchema','tokenArgument'].includes(mode)?methods.slice(0,2):
       mode==='paged'?[methods[0],methods[1],methods[1],methods[2]]:methods
     assert.deepEqual(seen.map(({rpc})=>rpc.method),expected,mode)
     if(mode==='paged')assert.equal(seen[2].rpc.params.cursor,'second')
