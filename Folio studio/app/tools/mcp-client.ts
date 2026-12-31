@@ -7,9 +7,9 @@ import { constants } from 'node:fs';
 import { open } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const endpoint = 'http://127.0.0.1:8791/mcp';
+const localEndpoint = 'http://127.0.0.1:8791/mcp';
 const timeout = 10_000;
-const localCredential = /folio_local_[0-9a-f]{64}/i;
+const localCredential = /folio_(?:local_[0-9a-f]{64}|at_[a-z0-9_-]{43})/i;
 const usage = `Usage: npm run mcp:client -- COMMAND [--fixture A|B]
   inspect (default) | tools | whoami | projects | contract
   design [projectId [revisionId [pageId]]]
@@ -39,6 +39,16 @@ export function reportClientError(error: unknown) {
 /** Connect to the isolated local service. The caller must close the returned client. */
 export async function connectFolio(token: string): Promise<Client> {
   if (!/^folio_local_[a-f0-9]{64}$/.test(token)) throw new ClientError('Local token is invalid. Restart npm run mcp:serve.');
+  return connect(localEndpoint, token, (url, init) => fetch(url, init));
+}
+
+type RequestLocal = (url: string, init: RequestInit) => Promise<Response>;
+export function connectOAuth(token: string, request: RequestLocal) {
+  if (!/^folio_at_[a-zA-Z0-9_-]{43}$/.test(token)) throw new ClientError('Invalid OAuth credential.');
+  return connect('https://127.0.0.1:8792/mcp', token, request);
+}
+
+async function connect(endpoint: string, token: string, request: RequestLocal) {
   const transport = new StreamableHTTPClientTransport(new URL(endpoint), {
     authProvider: { token: async () => token },
     requestInit: { redirect: 'error', credentials: 'omit' },
@@ -48,7 +58,7 @@ export async function connectFolio(token: string): Promise<Client> {
       if (url !== endpoint) throw new Error('Unexpected endpoint.');
       const headers = new Headers(init?.headers);
       headers.delete('cookie');
-      return fetch(input, { ...init, headers, redirect: 'error', credentials: 'omit',
+      return request(url, { ...init, headers, redirect: 'error', credentials: 'omit',
         signal: init?.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(timeout)]) : AbortSignal.timeout(timeout) });
     },
   });
@@ -201,7 +211,7 @@ async function proposalCommand(client: Session, command: string, id?: string, in
   return { reopened: true, receipt: reopened };
 }
 
-export async function runClient(argv: string[], tokenFor = credential): Promise<void> {
+export async function runClient(argv: string[], tokenFor = credential, connector = connectFolio): Promise<void> {
   const args = [...argv];
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) { console.log(help); return; }
   let fixture: 'A' | 'B' = 'A';
@@ -222,7 +232,7 @@ export async function runClient(argv: string[], tokenFor = credential): Promise<
     || args.some(value => !/^[a-zA-Z0-9_-]{1,150}$/.test(value))
     || args.length > maxArgs || (command === 'proposal' && !args.length)) throw new ClientError(usage);
   const submission = command === 'submit' ? await readSubmission() : undefined;
-  const connection = await connectFolio(await tokenFor(fixture));
+  const connection = await connector(await tokenFor(fixture));
   function print(value: unknown) {
     const json = JSON.stringify(value, null, 2);
     if (localCredential.test(json)) throw new ClientError('Refusing to print a local credential.');

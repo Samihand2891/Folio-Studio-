@@ -106,3 +106,5 @@ Recorded the confirmed app genre in [spec/14-decisions.md](spec/14-decisions.md)
 ### 30 December 2026 · Protocol checks and thumbnail fallback
 
 MCP-02C stops on missing tool support, distinguishes incompatible revisions and local throttling, checks the selected page on submit and rejects local credentials in arguments and output. The wire tests exercise malformed envelopes and mismatched headers. T22c keeps sized images in their frame on load failure and updates the renderer version for Review. See the [verification ledger](state.md) and [W05 design observations](design-decisions.md#w05-independent-implementation-review).
+
+2026-12-31 · MCP-03 and MCP-03C. Completed isolated OAuth consent, token lifecycle, connections and the SDK CLI roundtrip. Added malformed callback and scope regressions. See the [local demo](app/MCP-CLIENT.md#try-oauth-locally). No hosted change.

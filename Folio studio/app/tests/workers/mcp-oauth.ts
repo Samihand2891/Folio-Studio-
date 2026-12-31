@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict'
 import {createHash,randomBytes} from 'node:crypto'
-import {request as httpsRequest} from 'node:https'
-import {checkServerIdentity} from 'node:tls'
 import {Client,StreamableHTTPClientTransport} from '@modelcontextprotocol/client'
-import {oauthSandbox} from '../../tools/mcp-oauth'
+import {oauthSandbox,usingCertificate} from '../../tools/mcp-oauth'
 import {issuer,resource,resourceMetadata,studioOrigin} from '../../src/server/services/mcpOAuth'
 import {agentSnapshotSchema,type AgentSnapshotGrant} from '../../src/document'
 import {closeWorkspace,closureChallenge,digest,removeClosedWorkspace,saveRevision} from '../../src/server'
@@ -14,27 +12,6 @@ const db=b.DB
 const clientId='folio-local-client',redirectUri='http://127.0.0.1:8793/callback'
 const verifier=randomBytes(32).toString('base64url')
 const challenge=createHash('sha256').update(verifier).digest('base64url')
-const usingCertificate=(ca:string)=>async (url:string,init:RequestInit={})=>{
-  const address=new URL(url)
-  assert.ok([issuer,studioOrigin].includes(address.origin))
-  const headers=Object.fromEntries(new Headers(init.headers))
-  const body=init.body==null?undefined:Buffer.from(await new Response(init.body).arrayBuffer())
-  if(body)headers['content-length']=String(body.byteLength)
-  return new Promise<Response>((resolve,reject)=>{
-    const request=httpsRequest(address,{headers,method:init.method,ca,family:4,signal:init.signal??undefined,
-      checkServerIdentity:(_host,cert)=>checkServerIdentity(address.hostname,cert)},reply=>{
-      const chunks:Buffer[]=[]
-      reply.on('data',chunk=>chunks.push(chunk))
-      reply.on('error',reject)
-      reply.on('end',()=>resolve(new Response(chunks.length?new Uint8Array(Buffer.concat(chunks)):null,{
-        status:reply.statusCode,headers:reply.headers as HeadersInit
-      })))
-    })
-    request.on('error',reject)
-    request.setTimeout(10_000,()=>request.destroy(new Error('Local Worker request timed out.')))
-    request.end(body)
-  })
-}
 const call=usingCertificate(certificate)
 const json=async <T>(response:Awaited<ReturnType<typeof call>>,status=200):Promise<T>=>{
   if(response.status!==status)assert.fail('Expected '+status+' but received '+response.status+' at '+new URL(response.url||issuer).pathname)

@@ -1,6 +1,6 @@
 # Folio Studio · MCP service and agent connector
 
-**Local implementation and proposed hosted service · 30 December 2026.** This document proposes Folio's MCP service under the owner's finalized direction D20–D22 in the [decision register](spec/14-decisions.md) and the [post-W02 review](MCP-review.md). The [local MCP-01 client and Worker](app/MCP-LOCAL.md) and [W03 studio comparison](app/WEBSITE-API.md) were implemented on 30 December. The [MCP-02C CLI](app/MCP-CLIENT.md) exercises MCP-02 on synthetic fixtures. The live consent flow and studio receipt inbox remain proposals. Existing [specifications](spec/00-overview.md), [decisions](spec/14-decisions.md) and [agent instructions](AGENTS.md) govern. Read [state.md](state.md) first.
+**Local implementation and proposed hosted service · 31 December 2026.** This document proposes Folio's MCP service under the owner's finalized direction D20–D22 in the [decision register](spec/14-decisions.md) and the [post-W02 review](MCP-review.md). The [local MCP-01 client and Worker](app/MCP-LOCAL.md) and [W03 studio comparison](app/WEBSITE-API.md) were implemented on 30 December. The [MCP-02C CLI](app/MCP-CLIENT.md) exercises MCP-02 on synthetic fixtures. The [MCP-03C OAuth demo](app/MCP-CLIENT.md#try-oauth-locally) uses the MCP-03 HTTPS Workers with signed synthetic identities and fixed public clients. The hosted consent flow and studio receipt inbox remain proposals. Existing [specifications](spec/00-overview.md), [decisions](spec/14-decisions.md) and [agent instructions](AGENTS.md) govern. Read [state.md](state.md) first.
 
 Nothing here authorizes a Cloudflare deployment, a paid provider call, a top-up, use of a real user's data, or collection of a Codex/Claude/ChatGPT/Claude.ai consumer-plan credential. Hosting remains paused until the owner finishes development and evaluation and explicitly signals `go` with two Access test emails. D20–D22 confirm the shared two-front-door pipeline and boundaries below; only synthetic loopback grants exist, and open decisions in §10 remain open.
 
@@ -11,7 +11,7 @@ Folio has two front doors into one shared pipeline: sketch/canvas plus feature b
 ```text
 External MCP client (creator's own Claude Code, Codex, OpenCode, etc.)
   reasons with the creator's own provider plan; Folio never receives provider tokens
-        │ Streamable HTTP + Folio OAuth (proposed MCP-03)
+        │ Streamable HTTP + Folio OAuth (MCP-03 local proof)
         ▼
 Proposed Folio MCP host — read-only consent-filtered projection + constrained proposal submission
         │ validated private expiring proposal handoff (MCP-02)

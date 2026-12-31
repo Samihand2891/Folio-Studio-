@@ -18,6 +18,8 @@
     "test:mcp-proposals": "tsx tests/workers/mcp-proposals.ts",
     "test:mcp-client": "tsx tests/workers/mcp-client.ts",
     "test:mcp-wire": "tsx tests/workers/mcp-wire.ts",
+    "mcp:oauth": "tsx tools/mcp-oauth-client.ts",
+    "test:mcp-oauth-client": "tsx tests/workers/mcp-oauth-client.ts",
     "test:mcp-oauth": "tsx tests/workers/mcp-oauth.ts"
   },
   "devDependencies": {

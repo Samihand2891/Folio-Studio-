@@ -65,3 +65,20 @@ The [wire suite](tests/workers/mcp-wire.ts) uses a simulated HTTP peer and inclu
 Discovery must advertise revision `2026-07-28` and tools. Older-only peers and peers without tools stop before a catalog request. A header mismatch or malformed reply fails the command. For HTTP 429 from the local minute window, wait a minute and retry the same file. CLI output stays empty on failure. The client refuses local credentials embedded in tool arguments or results. A submission receipt must name the prepared project, revision and selected page. Retrieval must return the requested proposal ID.
 
 A replacement grant cannot read a previous grant’s receipts, even on the same saved head. A new head invalidates the grant and its pending receipts. Inspect again and prepare a new request after either change. Reusing the same choices under a new grant starts a separate proposal.
+
+## Try OAuth locally
+
+From `app/`, use the locked Node dependencies and OpenSSL with port 8792 free. Each command starts a fresh HTTPS sandbox with synthetic Home. No running studio, real account, provider key or existing token is needed.
+
+```sh
+npm run mcp:oauth
+npm run mcp:oauth -- --approve-demo inspect
+npm run mcp:oauth -- roundtrip transit
+npm run mcp:oauth -- --approve-demo roundtrip transit
+```
+
+Without the flag, inspect the proposed fields and snapshot. The client then denies the request and exits without exchanging a code. The flag explicitly approves the same synthetic selection in a new session with new IDs. Read commands include inspect, whoami, projects, design, tools and contract. Only roundtrip requests proposal access. Choose transit (default), river or orchard. Look for `"reopened": true` and inspect the receipt status. No edit is applied. Use the persistent 8791 launcher above for manual file retries across commands.
+
+The fixture acts out the studio browser leg with a signed test identity. It checks the callback Location directly without listening on 8793. Discovery, authorization, exchange and SDK calls use HTTPS with the temporary certificate. The client never asks for offline access. On failure, release any competing local test on 8792 and start a fresh session. No connection or proposal survives shutdown. This is a local protocol exercise. Hosted sign-in, external client compatibility and the studio inbox need separate verification.
+
+Run `npm run test:mcp-oauth` followed by `npm run test:mcp-oauth-client` for the Worker and command checks.

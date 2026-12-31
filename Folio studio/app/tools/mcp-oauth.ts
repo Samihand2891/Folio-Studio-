@@ -1,3 +1,5 @@
+import {request as httpsRequest} from 'node:https'
+import {checkServerIdentity} from 'node:tls'
 import {build} from 'esbuild'
 import {Miniflare,convertV4MiniflareOptions} from 'miniflare'
 import {exportJWK,generateKeyPair,SignJWT} from 'jose'
@@ -59,4 +61,27 @@ export async function oauthSandbox(dev=true,enabled=true){
       .setSubject(actor).setIssuedAt().setExpirationTime(expired?'1 second ago':'10 minutes').sign(keys.privateKey)
     return {mf,b,designs:{A,B},assertion,outbound:()=>outbound,certificate:tls.httpsCert}
   }catch(error){await mf.dispose();throw error}
+}
+
+export const usingCertificate=(ca:string)=>async (url:string,init:RequestInit={})=>{
+  const address=new URL(url)
+  if(![issuer,studioOrigin].includes(address.origin)||address.username||address.password||address.hash)
+    throw new Error('Invalid local OAuth origin.')
+  const headers=Object.fromEntries(new Headers(init.headers))
+  const body=init.body==null?undefined:Buffer.from(await new Response(init.body).arrayBuffer())
+  if(body)headers['content-length']=String(body.byteLength)
+  return new Promise<Response>((resolve,reject)=>{
+    const request=httpsRequest(address,{headers,method:init.method,ca,family:4,signal:init.signal??undefined,
+      checkServerIdentity:(_host,cert)=>checkServerIdentity(address.hostname,cert)},reply=>{
+      const chunks:Buffer[]=[]
+      reply.on('data',chunk=>chunks.push(chunk))
+      reply.on('error',reject)
+      reply.on('end',()=>resolve(new Response(chunks.length?new Uint8Array(Buffer.concat(chunks)):null,{
+        status:reply.statusCode,headers:reply.headers as HeadersInit
+      })))
+    })
+    request.on('error',reject)
+    request.setTimeout(10_000,()=>request.destroy(new Error('Local Worker request timed out.')))
+    request.end(body)
+  })
 }

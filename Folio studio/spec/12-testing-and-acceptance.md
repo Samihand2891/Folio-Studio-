@@ -161,3 +161,7 @@ For discovery, return only an incompatible revision, then return the pinned revi
 ### B13 and B15 · Broken thumbnails
 
 For [T22c](03-layout-and-responsiveness.md#t22c--missing-thumbnail-fallback), replace the first loaded thumbnail in the extracted index at 320 CSS pixels with a missing URL. Check the height changes by at most one pixel, the image retains its accessible name, an unbroken title wraps and the next row clears it. Run with scripts enabled and disabled. The renderer change requires fresh desktop and phone checks for any new export. Previously downloaded ZIPs remain untouched.
+
+### B17 · Local OAuth supplement
+
+Run both [OAuth suites](../app/MCP-CLIENT.md#try-oauth-locally) sequentially. Verify a single winning preview and exchange, denial, cross-account refusal, expiration, refresh reuse, revocation, membership and head changes. Require exact equality between the consent snapshot and the read result. Confirm default denial creates no grant. An approved roundtrip must reopen the same private receipt without changing the project head. Alter issuer metadata, callback state, destination, code multiplicity, token scope and lifetime. Fail before exposing data or using the invalid token. Require zero outbound Worker requests. Record hosted compatibility separately.

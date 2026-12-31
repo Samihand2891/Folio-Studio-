@@ -96,3 +96,7 @@ A creator can recover a private design without a website review. The local Worke
 Creators can check workspace usage, see which retained items occupy space and request cleanup. Private backups remain available at capacity. See [safeguards and closure](11-security-and-costs.md) before testing account removal.
 
 T29 provides explicit private device/cloud backups and new-design v2 restore, independent of Review. Segmented sets retain verified originals separately. Incomplete sources remain labeled and cannot justify discarding device recovery.
+
+### Local connector status
+
+[MCP-03 and MCP-03C](../app/MCP-CLIENT.md#try-oauth-locally) exercise local OAuth and a private proposal roundtrip with synthetic designs. Only the creator can adopt work. Studio receipt integration, external clients and hosting remain separate from the M1 ZIP.

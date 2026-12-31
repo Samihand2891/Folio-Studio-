@@ -74,3 +74,11 @@ npm run test:mcp-proposals
 ```
 
 The [read checks](tests/workers/mcp.ts) and [proposal checks](tests/workers/mcp-proposals.ts) use actual loopback MCP with isolated D1/R2. Controlled interleaving exercises cancellation, save and revocation. The harness denies and counts outbound Worker requests. The proposal tests compare draft, review, and export inventories before and after submission and discard. They also exercise mismatched fields, concurrent retries, scope, quota and owner-only cleanup.
+
+## Separate OAuth sandbox
+
+[Try the local OAuth client](MCP-CLIENT.md#try-oauth-locally). The development harness creates temporary TLS material and disposable storage. It routes the protected resource and issuer to https://127.0.0.1:8792 and verified synthetic studio requests to https://localhost:8792. It uses two pre-registered public clients with fixed callback addresses. There is no dynamic registration. The 8791 launcher remains independent.
+
+The resource advertises protected-resource metadata on a 401. The issuer exposes authorization server metadata, GET /authorize and POST /token. The studio uses GET /api/session, GET /api/mcp/consent with the pending request handle, POST /api/mcp/consent/preview, POST /api/mcp/consent/decision, GET /api/mcp/connections and DELETE /api/mcp/connections/{id}. Require authenticated studio membership and same-origin CSRF proof on writes. A pending handle starts unbound. First successful preview binds the account, workspace and session proof. Decisions use the saved preview. Approval issues a one-time code for the registered redirect, S256 challenge, resource and selected revision. Denial issues no grant.
+
+Access lasts at most 15 minutes. Only explicit offline consent enables refresh rotation within a 30-day family lifetime. Reuse invalidates the family. Revocation, membership loss and changing the saved head invalidate access. Run the two suites sequentially on 8792. The harness installs its own tables without migrating the studio.
