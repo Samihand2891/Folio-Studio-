@@ -57,7 +57,7 @@ function scopes(input:string){
   return allScopes.filter(s=>values.includes(s))
 }
 
-export async function beginAuthorization(db:D1Database,p:URLSearchParams){
+export async function beginAuthorization(db:D1Database,p:URLSearchParams,browser=false){
   uniqueParams(p)
   const client=clientFor(p.get('client_id')),redirectUri=p.get('redirect_uri')
   if(!client||redirectUri!==client.redirect)throw new OAuthError('invalid_request')
@@ -73,7 +73,7 @@ export async function beginAuthorization(db:D1Database,p:URLSearchParams){
     if(!await store.startAuthorization(db,await digest(request),{clientId:client.id,redirectUri,challenge,resource,state,scope})){
       throw new OAuthError('temporarily_unavailable')
     }
-    return studioOrigin+'/api/mcp/consent?request='+request
+    return studioOrigin+(browser?'/mcp/consent':'/api/mcp/consent')+'?request='+request
   }catch(error){
     if(!(error instanceof OAuthError))throw error
     return authorizationReply({redirectUri,state},{error:error.code})
@@ -176,8 +176,7 @@ export async function previewConsent(b:Bindings,s:Session,input:z.infer<typeof p
 export async function decideConsent(b:Bindings,s:Session,input:z.infer<typeof decisionSchema>){
   const {row,hash,client}=await pendingFor(b,s,input.request)
   if(input.decision==='deny'){
-    const previewHash=input.preview?await digest(input.preview):null
-    if(!await store.denyConsent(b.DB,s,hash,previewHash))throw changed()
+    if(!await store.denyConsent(b.DB,s,hash))throw changed()
     return authorizationReply(row,{error:'access_denied'})
   }
   const code=secret()

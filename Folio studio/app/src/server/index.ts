@@ -11,3 +11,4 @@ export * from './services/backups'
 
 export * from './services/workspace'
 export {createWebsiteCandidate} from './services/website'
+export const loadOAuthStudioFixture=()=>import('./mcp/oauthStudioWorker')

@@ -1,11 +1,14 @@
-import {AgentSnapshotError,materializeCandidate,parse,projectVisitor,proposalReceiptSchema,submitProposalSchema,
+import {z} from 'zod'
+import {AgentSnapshotError,id as documentId,materializeCandidate,parse,projectVisitor,proposalReceiptSchema,sectionNodes,submitProposalSchema,
   type AgentSnapshotGrant,type ProposalReceipt,type SubmitProposal,type WebsiteChange,type FeatureOutcome,type ReviewIssue} from '../../../document'
 import {ApiError,digest} from '../../http'
 import {ownsManifest} from '../../storage/assets'
 import {head} from '../../storage/projects'
-import {cleanupProposals,discardProposal,insertProposal,ownerProposal,readProposal,takeWrite,proposalLifetimeMs,
+import {cleanupProposals,discardProposal,insertProposal,ownerProposal,ownerProposals,readProposal,takeWrite,proposalLifetimeMs,
   type GrantBinding,type StoredProposal} from '../../storage/mcpProposals'
-import type {Session} from '../session'
+import {checkActive,type Session} from '../session'
+import {commit,currentHead,saveReceipt} from '../../storage/revisions'
+import {verifyAssets} from '../assets'
 import {composeProposal,ProposalError,receiptFor} from './compose'
 import {proposalsEnabled,resource,type LocalBindings} from './config'
 
@@ -116,18 +119,94 @@ function ownerAccess(b:LocalBindings,s:Session){
 // not publish these as tool calls or give its bearer tokens studio authority.
 export async function openOwnerProposal(b:LocalBindings,s:Session,id:string){
   ownerAccess(b,s)
-  const row=await ownerProposal(b.DB,s,id,resource)
-  if(!row)throw new ProposalError('not_found')
-  const body=await proposalBody(row)
-  const source=await head(b,s,row.projectId)
-  if(!source||source.revisionId!==row.revisionId||source.digest!==row.sourceDigest||
-    body.receipt.projectId!==row.projectId||body.receipt.baseRevisionId!==row.revisionId)throw new ProposalError('not_found')
+  const {body,source,row}=await readOwnerProposal(b,s,id,resource)
   const document=projectVisitor(materializeCandidate(parse(source.document),body.changes)).document
   if(!await ownerProposal(b.DB,s,id,resource))throw new ProposalError('not_found')
   return {...body,document,sourceDigest:row.sourceDigest}
 }
 
+async function readOwnerProposal(b:LocalBindings,s:Session,id:string,origin:string,projectId?:string){
+  const row=await ownerProposal(b.DB,s,id,origin)
+  if(!row||(projectId&&row.projectId!==projectId))throw new ProposalError('not_found')
+  const body=await proposalBody(row)
+  const source=await head(b,s,row.projectId)
+  if(!source||source.revisionId!==row.revisionId||source.digest!==row.sourceDigest||
+    body.receipt.projectId!==row.projectId||body.receipt.baseRevisionId!==row.revisionId)throw new ProposalError('not_found')
+  return {body,source,row}
+}
+
 export async function discardOwnerProposal(b:LocalBindings,s:Session,id:string){
   ownerAccess(b,s)
   if(!await discardProposal(b.DB,s,id,resource))throw new ProposalError('not_found')
+}
+
+const applyInput=z.strictObject({
+  mutationId:z.uuid(),baseRevisionId:z.uuid(),sourceDigest:z.string().regex(/^[a-f0-9]{64}$/),
+  protectedIds:z.array(documentId).max(2002)
+})
+const gone=()=>new ApiError(404,'proposal-unavailable','This proposal is no longer available for this design. Refresh the inbox.')
+const changed=()=>new ApiError(409,'proposal-changed','The saved design or proposal changed. Reopen the current design before applying.')
+
+// The HTTPS studio Worker supplies the verified session and its fixed resource.
+export async function studioProposals(b:LocalBindings,s:Session,projectId:string,origin:string){
+  if(!await currentHead(b.DB,s,projectId))throw gone()
+  return {proposals:await ownerProposals(b.DB,s,projectId,origin)}
+}
+export async function studioProposal(b:LocalBindings,s:Session,projectId:string,id:string,origin:string){
+  const {body,source,row}=await readOwnerProposal(b,s,id,origin,projectId)
+  const document=projectVisitor(materializeCandidate(parse(source.document),body.changes)).document
+  if(!await ownerProposal(b.DB,s,id,origin))throw gone()
+  return {...body,document,sourceDigest:row.sourceDigest,clientName:row.clientName}
+}
+export async function discardStudioProposal(b:LocalBindings,s:Session,projectId:string,id:string,origin:string){
+  // Preserve the existing idempotent discard behavior for lost replies. Scope
+  // even an already discarded proposal to this exact workspace and project.
+  if(!await discardProposal(b.DB,s,id,origin,projectId))throw gone()
+  return {discarded:true}
+}
+
+export async function applyStudioProposal(b:LocalBindings,s:Session,projectId:string,id:string,origin:string,data:unknown){
+  const parsed=applyInput.safeParse(data)
+  if(!parsed.success)throw new ApiError(422,'invalid-apply','Open the current proposal before applying.')
+  const {mutationId,baseRevisionId,sourceDigest,protectedIds}=parsed.data
+  const requestDigest=await digest(JSON.stringify({type:'mcp-proposal',id,projectId,...parsed.data}))
+  const receipt=async()=>{
+    const row=await saveReceipt(b.DB,s,projectId,mutationId)
+    if(!row)return null
+    if(row.requestDigest!==requestDigest)throw new ApiError(409,'replay','Retry the original proposal without changing it.')
+    return {projectId,revisionId:row.revisionId,digest:row.digest}
+  }
+  const prior=await receipt()
+  if(prior)return prior
+  let loaded
+  try{loaded=await readOwnerProposal(b,s,id,origin,projectId)}
+  catch(error){const saved=await receipt();if(saved)return saved;throw error}
+  const {body,source,row}=loaded
+  if(!row.bodyDigest||row.revisionId!==baseRevisionId||row.sourceDigest!==sourceDigest)throw changed()
+  if(!body.changes.length||body.issues.some(issue=>issue.severity==='block'))
+    throw new ApiError(422,'blocked-proposal','Resolve the proposal findings before applying.')
+  const original=parse(source.document)
+  const protectedSet=new Set([...body.protectedIds,...protectedIds])
+  const frozen=new Set(sectionNodes(original,[...protectedSet].flatMap(id=>original.pages[id]?.sections??(original.nodes[id]?[id]:[]))))
+  const document=materializeCandidate(original,body.changes)
+  function protectedPage(id:string){
+    for(let pageId:string|undefined=id;pageId;pageId=document.pages[pageId]?.parentId){
+      if(protectedSet.has(pageId))return true
+    }
+    return false
+  }
+  const changesProtected=body.changes.some(change=>change.kind==='setTheme'||
+    (change.kind==='addPage'&&protectedPage(change.page.id))||
+    (change.kind==='updateNode'&&(frozen.has(change.id)||
+      ((change.changes.children||change.changes.layout)&&sectionNodes(original,[change.id]).some(id=>frozen.has(id))))))
+  if(protectedSet.has('phone')||body.affected.pageIds.some(protectedPage)||changesProtected)
+    throw new ApiError(409,'protected-proposal','The proposal affects a protected part of this design.')
+  await verifyAssets(b,s,document.assets)
+  await commit(b,s,{projectId,baseRevisionId,mutationId,requestDigest,title:document.site.title,
+    body:JSON.stringify(document),manifest:JSON.stringify(document.assets),proposal:{id,bodyDigest:row.bodyDigest,resource:origin}})
+  await checkActive(b.DB,s)
+  const saved=await receipt()
+  if(saved)return saved
+  if(!await ownerProposal(b.DB,s,id,origin))throw changed()
+  throw new ApiError(429,'limit','Retry Apply or check workspace capacity. The saved design is unchanged.')
 }

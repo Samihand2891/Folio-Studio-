@@ -20,6 +20,7 @@
     "test:mcp-wire": "tsx tests/workers/mcp-wire.ts",
     "mcp:oauth": "tsx tools/mcp-oauth-client.ts",
     "test:mcp-oauth-client": "tsx tests/workers/mcp-oauth-client.ts",
+    "test:mcp-studio": "astro build --mode mcp-studio-fixture --outDir test-results/mcp-studio-build && tsx tests/browser/mcp-studio.ts",
     "test:mcp-oauth": "tsx tests/workers/mcp-oauth.ts"
   },
   "devDependencies": {

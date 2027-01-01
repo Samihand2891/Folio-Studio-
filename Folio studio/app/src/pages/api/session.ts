@@ -1,5 +1,6 @@
 import type {APIRoute} from 'astro'
 export const GET:APIRoute=({locals})=>{
  const {actor,workspaceId,csrf,local}=locals.session
- return Response.json({accountId:actor,workspaceId,csrf,local,limits:{projects:5,pages:30}})
+ return Response.json({accountId:actor,workspaceId,csrf,local,
+  ...(import.meta.env.MODE==='mcp-studio-fixture'?{agentConnections:true}:{}),limits:{projects:5,pages:30}})
 }

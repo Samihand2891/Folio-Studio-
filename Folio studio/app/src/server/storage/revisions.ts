@@ -3,6 +3,7 @@ import {activeOwner,scopeArgs,type Scope} from './accounts'
 import type {Bindings} from '../services/session'
 import {stage} from './projects'
 import {digest} from '../http'
+import {proposalCommitGuard} from './mcpProposals'
 
 type Revision = {
  projectId:string
@@ -55,6 +56,7 @@ export type Commit = {
  restoreFrom?:string
  manifest:string
  body:string
+ proposal?:{id:string,bodyDigest:string,resource:string}
 }
 
 export async function commit(b:Bindings,s:Scope,c:Commit){
@@ -73,11 +75,18 @@ export async function commit(b:Bindings,s:Scope,c:Commit){
    AND (SELECT COUNT(*) FROM revisions WHERE workspace_id=?1 AND created_at>?8-60000 AND origin IN ('save','restore'))<60
    AND ${storageBytes}+?10<=1073741824 AND ${matchesManifest('?11')}
    AND (?13 IS NULL OR EXISTS(SELECT 1 FROM revisions WHERE workspace_id=?1 AND project_id=?4
-     AND id=?13 AND snapshot_state='retained'))`)
-   .bind(...scopeArgs(s),projectId,baseRevisionId,title,id,now,mutationId,bytes,c.manifest,operation,c.restoreFrom??null),
+     AND id=?13 AND snapshot_state='retained')) ${c.proposal?proposalCommitGuard:''}`)
+   .bind(...scopeArgs(s),projectId,baseRevisionId,title,id,now,mutationId,bytes,c.manifest,operation,c.restoreFrom??null,
+     ...(c.proposal?[c.proposal.id,c.proposal.bodyDigest,c.proposal.resource]:[])),
   db.prepare(`INSERT INTO revisions(workspace_id,project_id,id,parent_id,body_key,digest,bytes,created_at,origin)
    SELECT workspace_id,id,head,?,?,?,?,updated_at,? FROM projects
    WHERE workspace_id=? AND id=? AND head=?`).bind(baseRevisionId,key,hash,bytes,operation,s.workspaceId,projectId,id),
+  // The new revision is the guard for the checkpoint too. A rejected Apply
+  // never pins an old head, and a failed pin rolls back the entire commit.
+  ...(c.proposal?[db.prepare(`INSERT INTO checkpoints
+    SELECT workspace_id,project_id,parent_id,id,'Before received proposal',created_at,?,?,?,0
+    FROM revisions WHERE workspace_id=? AND project_id=? AND id=?`)
+    .bind(s.actor,mutationId,requestDigest,s.workspaceId,projectId,id)]:[]),
   linkAssets(db,s,projectId,id,c.manifest),
   db.prepare(`INSERT INTO receipts SELECT workspace_id,?,?,project_id,?,?,project_id,id FROM revisions
    WHERE workspace_id=? AND project_id=? AND id=?`).bind(s.actor,operation,mutationId,requestDigest,s.workspaceId,projectId,id)

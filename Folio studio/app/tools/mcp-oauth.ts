@@ -4,7 +4,7 @@ import {build} from 'esbuild'
 import {Miniflare,convertV4MiniflareOptions} from 'miniflare'
 import {exportJWK,generateKeyPair,SignJWT} from 'jose'
 import {execFile} from 'node:child_process'
-import {mkdtemp,readFile,rm} from 'node:fs/promises'
+import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {promisify} from 'node:util'
@@ -24,7 +24,7 @@ async function certificate(){
   }finally{await rm(folder,{recursive:true,force:true})}
 }
 
-export async function oauthSandbox(dev=true,enabled=true){
+export async function oauthSandbox(dev=true,enabled=true,studioBuild?:string){
   const authority='https://folio-local-oauth.cloudflareaccess.com'
   const audience='folio-local-oauth-studio'
   const keys=await generateKeyPair('RS256')
@@ -37,13 +37,21 @@ export async function oauthSandbox(dev=true,enabled=true){
   ]
   let outbound=0
   const workers=await Promise.all(entries.map(async ({entry,name,origin,extra})=>{
-    const bundle=await build({entryPoints:['src/server/mcp/'+entry],bundle:true,write:false,format:'esm',
-      platform:'browser',conditions:['workerd','worker'],target:'es2022',define:{'import.meta.env.DEV':String(dev)},external:['node:*']})
-    return {name,routes:[origin+'/*'],modules:true as const,script:bundle.outputFiles[0].text,
+    const common={name,routes:[origin+'/*'],modules:true as const,
       compatibilityDate:'2026-06-01',compatibilityFlags:['nodejs_compat','enable_request_signal'],
       d1Databases:{DB:'folio-oauth-fixture'},r2Buckets:{BUCKET:'folio-oauth-fixture'},
-      bindings:{LOCAL_FIXTURES:'on',MCP_OAUTH_LOCAL:enabled?'on':'off',...extra},
+      bindings:{LOCAL_FIXTURES:'on',MCP_OAUTH_LOCAL:enabled?'on':'off',MCP_OAUTH_BROWSER:studioBuild?'on':'off',...extra},
       outboundService:async()=>{outbound++;return new Response(null,{status:403})}}
+    if(name==='studio'&&studioBuild){
+      const modulesRoot=join(studioBuild,'server')
+      const chunks=(await readdir(modulesRoot,{recursive:true})).filter(path=>path!=='entry.mjs'&&path.endsWith('.mjs'))
+      const modules=['entry.mjs',...chunks].map(path=>({type:'ESModule' as const,path:join(modulesRoot,path)}))
+      return {...common,modulesRoot,modules,assets:{directory:join(studioBuild,'client'),binding:'ASSETS'},
+        images:{binding:'IMAGES'},kvNamespaces:{SESSION:'folio-studio-fixture'}}
+    }
+    const bundle=await build({entryPoints:['src/server/mcp/'+entry],bundle:true,write:false,format:'esm',
+      platform:'browser',conditions:['workerd','worker'],target:'es2022',define:{'import.meta.env.DEV':String(dev)},external:['node:*']})
+    return {...common,script:bundle.outputFiles[0].text}
   }))
   const tls=await certificate()
   const mf=new Miniflare(convertV4MiniflareOptions({cf:false,logRequests:false,

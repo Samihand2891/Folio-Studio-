@@ -80,10 +80,12 @@ export async function saveConsent(db:D1Database,s:ConsentOwner,hash:string,previ
   return result.meta.changes===1
 }
 
-export async function denyConsent(db:D1Database,s:ConsentOwner,hash:string,previewHash:string|null){
+export async function denyConsent(db:D1Database,s:ConsentOwner,hash:string){
+  // Deny cancels the request regardless of which preview reached the browser.
+  // Once bound, only the same owner and session proof can cancel it.
   const result=await db.prepare(`DELETE FROM mcp_oauth_requests WHERE hash=?5 AND expires_at>?6
-    AND (workspace_id IS NULL OR (${pendingOwner})) AND preview_hash IS ?7 AND ${ownerGuard}`)
-    .bind(...ownerParams(s,hash),previewHash).run()
+    AND (workspace_id IS NULL OR (${pendingOwner})) AND ${ownerGuard}`)
+    .bind(...ownerParams(s,hash)).run()
   return result.meta.changes===1
 }
 

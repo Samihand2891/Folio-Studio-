@@ -1,0 +1,17 @@
+.agent-consent{width:min(100% - 2rem,46rem);margin:2rem auto 3rem}
+.agent-consent h1,.agent-panel h2{margin:0 0 .5rem}
+.agent-consent fieldset,.agent-disclosure{border:1px solid var(--line);padding:1rem;margin:1rem 0;border-radius:8px;min-inline-size:0}
+.agent-consent legend{font-weight:650}
+.agent-consent label{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.4rem 0;overflow-wrap:anywhere}
+.agent-consent select{max-width:100%}
+.agent-consent summary,.agent-panel summary{cursor:pointer}
+.agent-share-page{border-top:1px solid var(--line);padding:.25rem 0}
+.agent-placement{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;padding-inline-start:.75rem}
+.agent-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.25rem .75rem}
+.agent-actions,.agent-panel footer{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap}
+.agent-disclosure pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:20rem;overflow:auto}
+.agent-break{overflow-wrap:anywhere}
+.agent-panel{width:min(calc(100% - 2rem),38rem)}
+.agent-panel ol,.agent-panel ul{padding-inline-start:1.25rem}
+.agent-panel li{margin-block:.75rem}
+.agent-panel code{overflow-wrap:anywhere}

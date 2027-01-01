@@ -1,6 +1,6 @@
 import type { Design } from '../document'
 
-export type Session = { accountId: string, workspaceId: string, csrf: string, local: boolean, limits: { projects: number, pages: number } }
+export type Session = { accountId: string, workspaceId: string, csrf: string, local: boolean, agentConnections?:boolean, limits: { projects: number, pages: number } }
 export type Summary = { projectId: string, revisionId: string, updatedAt: number, title: string }
 export type Project = Omit<Summary, 'title'> & { document: Design, digest: string }
 export class Failure extends Error {

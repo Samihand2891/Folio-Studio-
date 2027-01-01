@@ -4,7 +4,7 @@ import {authorizationServer,authorizeOAuth,beginAuthorization,issuer,OAuthError,
   resource,resourceMetadata,token} from '../services/mcpOAuth'
 import {deny,headers,serveTools} from './worker'
 
-export type OAuthBindings=Bindings & {MCP_OAUTH_LOCAL?:string;MCP_FIXTURE_PUBLIC_KEY?:string}
+export type OAuthBindings=Bindings & {MCP_OAUTH_LOCAL?:string;MCP_FIXTURE_PUBLIC_KEY?:string;MCP_OAUTH_BROWSER?:string}
 export const privateHeaders={...headers,'Referrer-Policy':'no-referrer',
   'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"}
 export function oauthJson(data:unknown,status=200){
@@ -33,7 +33,7 @@ export async function serveOAuth(request:Request,b:OAuthBindings,dev:boolean){
   if(request.method==='GET'&&url.href===issuer+'/.well-known/oauth-authorization-server')return oauthJson(authorizationServer)
   if(request.method==='GET'&&url.pathname==='/authorize'){
     if(url.search.length>4096)return oauthJson({error:'invalid_request'},400)
-    return redirect(await beginAuthorization(b.DB,url.searchParams))
+    return redirect(await beginAuthorization(b.DB,url.searchParams,b.MCP_OAUTH_BROWSER==='on'))
   }
   if(request.method==='POST'&&url.href===issuer+'/token'){
     if(request.headers.has('authorization'))return oauthJson({error:'invalid_client'},400)

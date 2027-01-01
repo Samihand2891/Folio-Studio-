@@ -1,4 +1,5 @@
 import {WebsiteProposal} from './WebsiteProposal'
+import {ProposalInbox} from './AgentConnections'
 import {WebsiteBrief} from './WebsiteBrief'
 import type {WebsitePlan} from './websiteBrief'
 import {Appearance} from "./Appearance"
@@ -86,6 +87,8 @@ function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Prop
   const [brief,setBrief]=useState(false)
   const [proposal,setProposal]=useState<'website'|{scopeId:string,density:RefinementDensity}>()
   const [websitePlan,setWebsitePlan]=useState<WebsitePlan>()
+  const [inbox,setInbox]=useState(false)
+  const [received,setReceived]=useState<string>()
   const [storage,setStorage]=useState(false)
   const [repair,setRepair]=useState(false)
   const [phone,setPhone]=useState(false)
@@ -167,6 +170,7 @@ function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Prop
       <VersionHistory outbox={outbox} projectId={project.projectId} editor={editor}/>
       <button onClick={()=>{editor.finish();setBrief(true)}}>Plan website</button>
       <button disabled={!websitePlan} onClick={()=>{editor.finish();setProposal('website')}} title={websitePlan?'Build and compare your kept plan':'Keep a website plan first'}>Try website</button>
+      {session.agentConnections&&<button onClick={()=>{editor.finish();setInbox(true)}}>Received proposals</button>}
       <button onClick={()=>setPreview(true)}>Preview</button>
       <button onClick={()=>{editor.finish();setReview(true)}}>Review</button>
       <button className="primary" onClick={()=>{editor.finish();void outbox.flush()}} title="Ctrl / Cmd + S">Save progress</button>
@@ -176,6 +180,9 @@ function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Prop
     {brief&&<WebsiteBrief doc={doc} pageId={pageId} selected={selected} saved={websitePlan} save={setWebsitePlan} clear={()=>setWebsitePlan(undefined)} close={()=>setBrief(false)}/>}
     {proposalPlan&&<WebsiteProposal outbox={outbox} projectId={project.projectId} editor={editor} plan={proposalPlan} close={()=>setProposal(undefined)}
       revise={proposal==='website'?()=>{setProposal(undefined);setBrief(true)}:undefined}/>}
+    {inbox&&<ProposalInbox projectId={project.projectId} close={()=>setInbox(false)} open={id=>{setInbox(false);setReceived(id)}}/>}
+    {received&&<WebsiteProposal outbox={outbox} projectId={project.projectId} editor={editor} received={received}
+      protectedIds={websitePlan?.protected??[]} close={()=>setReceived(undefined)} back={()=>{setReceived(undefined);setInbox(true)}}/>}
     {storage&&<WorkspaceStatus session={session} outbox={outbox} backup={()=>setBackup(true)} closed={onClosed} close={()=>setStorage(false)}/>}
     {backup&&<Backup projectId={project.projectId} doc={doc} outbox={outbox} session={session} close={()=>setBackup(false)}/>}
     {photo&&<PhotoDialog editor={editor} outbox={outbox} replace={photo.replace} close={()=>setPhoto(undefined)}/>}

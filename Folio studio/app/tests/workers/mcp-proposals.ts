@@ -4,7 +4,7 @@ import {sandbox} from '../../tools/mcp-local'
 import {agentSnapshotGrantSchema,materializeCandidate,proposalReceiptSchema,type Design,type SubmitProposal} from '../../src/document'
 import {createReview,digest,saveRevision} from '../../src/server'
 import {authorize,resource} from '../../src/server/services/mcp'
-import {discardOwnerProposal,openOwnerProposal} from '../../src/server/services/mcp/proposals'
+import {applyStudioProposal,discardOwnerProposal,openOwnerProposal} from '../../src/server/services/mcp/proposals'
 import {cleanupProposals,pendingProposalLimit,proposalLifetimeMs,proposalScope,takeWrite} from '../../src/server/storage/mcpProposals'
 
 const {mf,b,grants:{A,B},outbound}=await sandbox(false,true)
@@ -272,7 +272,50 @@ try{
     assert.equal(await count(),0)
     assert.equal((await authorize(b,'Bearer '+A.token)).status,401)
     await assert.rejects(openOwnerProposal(b,A.s,expiring.proposalId),{code:'not_found'})
+
+    // Invalidate an opened proposal while the R2 stage is completing. The
+    // next SQL batch must save neither a new revision nor a checkpoint.
+    for(const action of ['revoke','discard','save'] as const){
+      await resetTraffic()
+      await regrant()
+      const pending=await ok(submit(request({details:'none'})))
+      const opened=await openOwnerProposal(b,A.s,pending.proposalId)
+      const mutationId=crypto.randomUUID(),base=revisionId
+      const bucket=new Proxy(b.BUCKET,{get(target,property){
+        if(property!=='put')return Reflect.get(target,property)
+        return async(...args:Parameters<R2Bucket['put']>)=>{
+          const staged=await target.put(...args)
+          if(action==='revoke')
+            await db.prepare('UPDATE mcp_local_grants SET revoked=1 WHERE workspace_id=?').bind(A.s.workspaceId).run()
+          else if(action==='discard')await discardOwnerProposal(b,A.s,pending.proposalId)
+          else await save(A.doc)
+          return staged
+        }
+      }})
+      await assert.rejects(applyStudioProposal({...b,BUCKET:bucket},A.s,A.projectId,pending.proposalId,resource,{
+        baseRevisionId:base,sourceDigest:opened.sourceDigest,mutationId,protectedIds:[]
+      }),{code:'proposal-changed'})
+      assert.equal(await db.prepare('SELECT head FROM projects WHERE id=?').bind(A.projectId).first('head'),revisionId)
+      assert.equal(await db.prepare('SELECT COUNT(*) AS n FROM receipts WHERE mutation_id=?').bind(mutationId).first('n'),0)
+      assert.equal(await db.prepare('SELECT COUNT(*) AS n FROM checkpoints WHERE mutation_id=?').bind(mutationId).first('n'),0)
+      await db.prepare('DELETE FROM mcp_local_grants WHERE workspace_id=?').bind(A.s.workspaceId).run()
+    }
+    await resetTraffic()
+    await regrant()
+    const concurrent=await ok(submit(request({details:'none'})))
+    const opened=await openOwnerProposal(b,A.s,concurrent.proposalId)
+    const applyInput={baseRevisionId:revisionId,sourceDigest:opened.sourceDigest,mutationId:crypto.randomUUID(),protectedIds:[]}
+    await assert.rejects(applyStudioProposal(b,A.s,A.projectId,concurrent.proposalId,resource,{
+      ...applyInput,sourceDigest:'0'.repeat(64)
+    }),{code:'proposal-changed'})
+    const apply=()=>applyStudioProposal(b,A.s,A.projectId,concurrent.proposalId,resource,applyInput)
+    const [first,retry]=await Promise.all([apply(),apply()])
+    assert.deepEqual(first,retry)
+    assert.equal(await db.prepare('SELECT COUNT(*) AS n FROM checkpoints WHERE mutation_id=?')
+      .bind(applyInput.mutationId).first('n'),1)
+    assert.equal(await db.prepare('SELECT COUNT(*) AS n FROM receipts WHERE mutation_id=?')
+      .bind(applyInput.mutationId).first('n'),1)
     assert.equal(outbound(),0)
-    console.log('Isolated Worker proposals passed validation, receipt races, scope, quotas, owner lifecycle, expiry and zero outbound calls.')
+    console.log('Isolated Worker proposals passed validation, receipt races, scope, quotas, owner lifecycle, expiry, adoption fences and zero outbound calls.')
   }finally{await Promise.all([a.close(),other.close()])}
 }finally{await mf.dispose()}

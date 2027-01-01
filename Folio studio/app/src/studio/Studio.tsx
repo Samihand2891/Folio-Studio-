@@ -1,4 +1,5 @@
 import {Appearance} from "./Appearance"
+import {AgentConnections} from './AgentConnections'
 import {WorkspaceStatus} from './WorkspaceStatus'
 import {ImportBackup} from './ImportBackup'
 import {WritingCard} from './Writing'
@@ -30,13 +31,16 @@ function Workspace({ projects, session, open, onClosed }: Extract<View,{kind:'wo
   const [title, setTitle] = useState('')
   const [importing,setImporting]=useState(false)
   const [storage,setStorage]=useState(false)
+  const [agents,setAgents]=useState(false)
   return <main className="workspace">
     <div className="workspace-title">
       <h1>My designs</h1>
       <span>{projects.length} of {session.limits.projects} designs</span>
     </div>
     <div className="workspace-actions"><button onClick={()=>setImporting(true)}>Restore backup</button>
-    <button onClick={()=>setStorage(true)}>Storage and recovery</button></div>
+    <button onClick={()=>setStorage(true)}>Storage and recovery</button>
+    {session.agentConnections&&<button onClick={()=>setAgents(true)}>Agent connections</button>}</div>
+    {agents&&<AgentConnections session={session} projects={projects} close={()=>setAgents(false)}/>}
     {storage&&<WorkspaceStatus session={session} close={()=>setStorage(false)} closed={onClosed}/>}
     {importing&&<ImportBackup session={session} close={()=>setImporting(false)} opened={projectId=>open({opening:projectId})}/>}
     <h2 className="workspace-section-heading">Start a design</h2>

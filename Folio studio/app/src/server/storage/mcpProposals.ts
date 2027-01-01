@@ -84,19 +84,41 @@ export async function insertProposal(db:D1Database,grant:GrantBinding,row:Stored
 // Only a verified studio Session can reach these service helpers. No MCP tool
 // can retrieve the private body or discard another pending proposal.
 export async function ownerProposal(db:D1Database,s:Scope,id:string,resource:string){
-  return db.prepare(`SELECT ${fields},g.selection,g.project_id AS projectId,g.revision_id AS revisionId
+  return db.prepare(`SELECT ${fields},g.selection,g.alias AS clientName,g.project_id AS projectId,g.revision_id AS revisionId
     FROM mcp_local_proposals q JOIN mcp_local_grants g ON g.token_hash=q.token_hash
     WHERE q.workspace_id=?1 AND q.subject=?2 AND q.issuer=?3 AND q.id=?4 AND q.body IS NOT NULL AND q.expires_at>?5
       AND EXISTS(SELECT 1 ${current} AND g.resource=?6 AND g.expires_at>?5 ${matches})`)
-    .bind(...scopeArgs(s),id,Date.now(),resource).first<StoredProposal & {selection:string,projectId:string,revisionId:string}>()
+    .bind(...scopeArgs(s),id,Date.now(),resource).first<StoredProposal & {selection:string,clientName:string,projectId:string,revisionId:string}>()
 }
 
+export async function ownerProposals(db:D1Database,s:Scope,projectId:string,resource:string){
+  const rows=await db.prepare(`SELECT q.id AS proposalId,q.revision_id AS baseRevisionId,
+      q.expires_at AS expiresAt,g.alias AS clientName
+    FROM mcp_local_proposals q JOIN mcp_local_grants g ON g.token_hash=q.token_hash
+    WHERE q.workspace_id=?1 AND q.subject=?2 AND q.issuer=?3 AND q.project_id=?4
+      AND q.body IS NOT NULL AND q.expires_at>?5
+      AND EXISTS(SELECT 1 ${current} AND g.resource=?6 AND g.expires_at>?5 ${matches})
+    ORDER BY q.expires_at DESC,q.id LIMIT ${pendingProposalLimit}`)
+    .bind(...scopeArgs(s),projectId,Date.now(),resource).all<{
+      proposalId:string,baseRevisionId:string,expiresAt:number,clientName:string
+    }>()
+  return rows.results
+}
+
+// Uses the same owner/head predicates as inbox reads, inside the head update.
+export const proposalCommitGuard=`AND EXISTS(SELECT 1 FROM mcp_local_proposals q
+  JOIN mcp_local_grants g ON g.token_hash=q.token_hash
+  WHERE q.workspace_id=?1 AND q.subject=?2 AND q.issuer=?3 AND q.project_id=?4 AND q.revision_id=?5
+  AND q.id=?14 AND q.body IS NOT NULL AND q.body_digest=?15 AND q.expires_at>?8
+  AND EXISTS(SELECT 1 ${current} AND g.resource=?16 AND g.expires_at>?8 ${matches}))`
+
 const clear=`UPDATE mcp_local_proposals AS q SET body=NULL,body_digest=NULL,bytes=${holdBytes}`
-export async function discardProposal(db:D1Database,s:Scope,id:string,resource:string){
+export async function discardProposal(db:D1Database,s:Scope,id:string,resource:string,projectId?:string){
   const result=await db.prepare(`${clear}
     WHERE q.workspace_id=?1 AND q.subject=?2 AND q.issuer=?3 AND q.id=?4 AND q.expires_at>?5
+      AND (?7 IS NULL OR q.project_id=?7)
       AND EXISTS(SELECT 1 ${current} AND g.resource=?6 AND g.expires_at>?5 ${matches})`)
-    .bind(...scopeArgs(s),id,Date.now(),resource).run()
+    .bind(...scopeArgs(s),id,Date.now(),resource,projectId??null).run()
   return result.meta.changes===1
 }
 

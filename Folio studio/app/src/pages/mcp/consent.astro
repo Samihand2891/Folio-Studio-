@@ -1,0 +1,17 @@
+---
+import Appearance from "../_Appearance.astro"
+import { AgentConsent } from '../../studio'
+if(import.meta.env.MODE!=='mcp-studio-fixture')return new Response(null,{status:404})
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Appearance/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Connect an agent · Folio Studio</title>
+  </head>
+  <body>
+    <AgentConsent client:only="react"><p slot="fallback">Opening connection request…</p></AgentConsent>
+  </body>
+</html>

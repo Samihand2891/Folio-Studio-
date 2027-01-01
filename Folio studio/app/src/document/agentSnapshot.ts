@@ -50,6 +50,28 @@ export class AgentSnapshotError extends Error {
  }
 }
 
+export function agentVisiblePage(source:Design,pageId:string){
+ for(let cursor:string|undefined=pageId;cursor;cursor=source.pages[cursor]?.parentId){
+  if(source.pages[cursor]?.state!=='included')return false
+ }
+ return !!source.pages[pageId]
+}
+
+function agentVisiblePlacement(source:Design,id:string){
+ const node=source.nodes[id]
+ return node?.state==='included'&&!node.layout.hidden&&!node.phone?.hidden&&
+  (!node.recordId||source.records[node.recordId]?.state==='included')?node:undefined
+}
+
+export function agentPlacementIds(source:Design,pageId:string):string[]{
+ if(!agentVisiblePage(source,pageId))return []
+ function visit(id:string):string[]{
+  const node=agentVisiblePlacement(source,id)
+  return node?[id,...node.children.flatMap(visit)]:[]
+ }
+ return source.pages[pageId].sections.flatMap(visit)
+}
+
 /** Pure disclosure transform. Authentication, grant lifecycle and fresh head checks belong to the caller. */
 export function projectAgentSnapshot(source:Design,grantInput:AgentSnapshotGrant,requestInput:AgentSnapshotSelection,revisionId:string):AgentSnapshot {
  const parsedGrant=agentSnapshotGrantSchema.safeParse(grantInput),parsedRequest=agentSnapshotSelectionSchema.safeParse(requestInput)
@@ -60,16 +82,10 @@ export function projectAgentSnapshot(source:Design,grantInput:AgentSnapshotGrant
  if(request.pageId&&!grant.pages.some(p=>p.pageId===request.pageId))throw new AgentSnapshotError('not_found')
  const selected=grant.pages.filter(p=>!request.pageId||p.pageId===request.pageId)
  const protectedIds=new Set(grant.protectedIds)
- const eligible=(pageId:string)=>{
-  for(let cursor:string|undefined=pageId;cursor;cursor=source.pages[cursor]?.parentId){
-   if(source.pages[cursor]?.state!=='included')return false
-  }
-  return !!source.pages[pageId]
- }
  // Build all visible granted targets before links, so destinations cannot reveal omitted targets.
  const targets=new Set<string>(),pageTargets=new Set<string>()
  const prepared=selected.map(selection=>{
-  if(!eligible(selection.pageId))throw new AgentSnapshotError('not_found')
+  if(!agentVisiblePage(source,selection.pageId))throw new AgentSnapshotError('not_found')
   const placementIds=new Set(selection.placementIds)
   if(placementIds.size!==selection.placementIds.length)throw new AgentSnapshotError('invalid_selection')
   const overrides=new Map((selection.placementFields??[]).map(p=>[p.nodeId,p.fields]))
@@ -82,9 +98,8 @@ export function projectAgentSnapshot(source:Design,grantInput:AgentSnapshotGrant
   }
   source.pages[selection.pageId].sections.forEach(collect)
   function visit(nodeId:string,locked=false,protectedTarget=false):string[]{
-   const n=source.nodes[nodeId]
+   const n=agentVisiblePlacement(source,nodeId)
    if(!n)return []
-   if(n.state!=='included'||n.layout.hidden||n.phone?.hidden||(n.recordId&&source.records[n.recordId]?.state!=='included'))return []
    const effectiveLock=locked||!!n.locked,effectiveProtection=protectedTarget||protectedIds.has(nodeId)
    const children=n.children.flatMap(child=>visit(child,effectiveLock,effectiveProtection))
    if(!placementIds.has(nodeId))return children

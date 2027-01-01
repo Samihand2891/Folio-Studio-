@@ -82,3 +82,5 @@ Without the flag, inspect the proposed fields and snapshot. The client then deni
 The fixture acts out the studio browser leg with a signed test identity. It checks the callback Location directly without listening on 8793. Discovery, authorization, exchange and SDK calls use HTTPS with the temporary certificate. The client never asks for offline access. On failure, release any competing local test on 8792 and start a fresh session. No connection or proposal survives shutdown. This is a local protocol exercise. Hosted sign-in, external client compatibility and the studio inbox need separate verification.
 
 Run `npm run test:mcp-oauth` followed by `npm run test:mcp-oauth-client` for the Worker and command checks.
+
+For the full creator journey, run `npm run test:mcp-studio` from `app/`. It verifies browser consent, connection management, and received-proposal adoption in a separate disposable sandbox. See the [studio walkthrough](MCP-LOCAL.md#studio-walkthrough-mcp-05).
