@@ -12,12 +12,16 @@ import {agentSnapshotGrantSchema} from '../src/document'
 
 // This database lives only in the isolated process, never in .wrangler or
 // the studio. Stopping the harness invalidates every synthetic grant.
-export async function prepare(db:D1Database,simulator=true){
+export async function localMigrations(db:D1Database){
   for(const file of (await readdir('migrations')).filter(f=>f.endsWith('.sql')).sort()){
     for(const sql of (await readFile('migrations/'+file,'utf8')).split(/;\s*(?=CREATE |ALTER )/)){
       if(sql.trim())await db.prepare(sql).run()
     }
   }
+}
+
+export async function prepare(db:D1Database,simulator=true){
+  await localMigrations(db)
   await db.prepare(`CREATE TABLE mcp_local_grants (
     token_hash TEXT PRIMARY KEY, resource TEXT NOT NULL, workspace_id TEXT ${simulator?'UNIQUE ':''}NOT NULL,
     subject TEXT NOT NULL, issuer TEXT NOT NULL, alias TEXT NOT NULL, scope TEXT NOT NULL,

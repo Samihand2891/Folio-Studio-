@@ -1,7 +1,7 @@
 // The only HTML shells contain bundled application code. Creator documents
 // load separately via JSON and never enter this transformation.
 export function secureResponse(response:Response, path:string, id:string, dev:boolean){
- const shell=(path==='/'||path==='/local'||path==='/mcp/consent') && response.status===200 &&
+ const shell=(path==='/'||path==='/local'||path==='/mcp/consent'||path==='/login') && response.status===200 &&
    response.headers.get('content-type')?.startsWith('text/html')
  const nonce=crypto.randomUUID().replaceAll('-','')
  const result=shell ? new HTMLRewriter().on('script:not([src])',{

@@ -232,7 +232,7 @@ function Canvas({project,session,home,signOut,onClosed,previous,failedRead}:Prop
           <button className="compact" onClick={()=>setPanel(panel==='inspector'?null:'inspector')}>Design</button>
         </div>
         <div className="scroll" ref={layout.scaleRef}>
-          {cloud==='Sign in to sync'&&<p role="alert">Sign in with your original account, then retry. <a href={session.local?'/local':'/'} target="_blank" rel="noopener noreferrer">Sign in</a> <button onClick={()=>void outbox.flush()}>Retry sync</button></p>}
+          {cloud==='Sign in to sync'&&<p role="alert">Sign in with your original account, then retry. <a href={session.signIn==='folio'?'/login':session.local?'/local':'/'} target="_blank" rel="noopener noreferrer">Sign in</a> <button onClick={()=>void outbox.flush()}>Retry sync</button></p>}
           {repair&&<p role="status">Repair the selected item, then <button onClick={()=>{editor.finish();setRepair(false);setReview(true)}}>Return to Review</button> to recheck the latest saved version.</p>}
           {cloud==='Conflict'&&<Conflict outbox={outbox} project={project} home={home}/>}
           {cloud==='Save failed'&&<p role="alert">{outbox.lastFailure?.code==='capacity'?'Storage limit reached. Open Storage and recovery to back up pending edits or clean expired files.':outbox.mediaError||'Could not save to the cloud.'} <button onClick={()=>void outbox.flush()}>Retry sync</button></p>}

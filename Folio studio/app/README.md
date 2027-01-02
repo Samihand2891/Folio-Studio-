@@ -56,3 +56,7 @@ See [WEBSITE-API.md](WEBSITE-API.md) for the W02 service, test commands and exam
 Run `npm run mcp:demo` for an isolated read of a synthetic design. See [the client guide](MCP-LOCAL.md) for interactive commands, fixture isolation, limits and tests.
 
 To submit and reopen a private synthetic proposal, run `npm run mcp:demo -- --proposals roundtrip transit`. See [the proposal client](MCP-CLIENT.md) for preparation, exact retries and access limits. This process is isolated from the editor.
+
+## Folio sign-in
+
+See [LOGIN.md](LOGIN.md) for the isolated password demo, Chromium verification and the authorized Google setup. The existing workspace picker and Access path remain the default outside this opt-in mode.

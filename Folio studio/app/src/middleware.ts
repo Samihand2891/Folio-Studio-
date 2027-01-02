@@ -1,6 +1,6 @@
 import {defineMiddleware} from 'astro:middleware'
 import {env} from 'cloudflare:workers'
-import {admit,secureResponse,localOnly,failure,loadOAuthStudioFixture,type Bindings} from './server'
+import {admit,admitFolio,ApiError,secureResponse,localOnly,failure,folioAuthAvailable,handleFolioAuth,loadOAuthStudioFixture,type Bindings} from './server'
 export const onRequest=defineMiddleware(async ({url,request,locals,cookies},next)=>{
  const bindings=env as unknown as Bindings
  let res:Response
@@ -17,6 +17,20 @@ export const onRequest=defineMiddleware(async ({url,request,locals,cookies},next
        res=await next()
      }
    }else if(url.pathname.startsWith('/api/mcp/')||url.pathname==='/mcp/consent'){
+     res=new Response(null,{status:404})
+   }else if(folioAuthAvailable(url,bindings)){
+     if(url.pathname.startsWith('/api/auth/'))res=await handleFolioAuth(request,bindings)
+     else if(url.pathname==='/login')res=request.method==='GET'?await next():new Response(null,{status:405})
+     else if(url.pathname==='/local')res=new Response(null,{status:404})
+     else{
+       try { locals.session=await admitFolio(request,bindings) }
+       catch(error){
+         if(request.method!=='GET'||url.pathname!=='/'||!(error instanceof ApiError)||![401,403].includes(error.status))throw error
+         return secureResponse(new Response(null,{status:302,headers:{Location:error.status===403?'/login?result=invite':'/login'}}),url.pathname,id,false)
+       }
+       res=await next()
+     }
+   }else if(url.pathname==='/login'||url.pathname.startsWith('/api/auth/')||bindings.FOLIO_AUTH==='on'){
      res=new Response(null,{status:404})
    }else if(url.pathname==='/local'){
      res=local && request.method==='GET' ? await next() : new Response(null,{status:404})

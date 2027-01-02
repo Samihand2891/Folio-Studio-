@@ -10,8 +10,12 @@ export type Bindings = {
   ACCESS_ISSUER?:string
   ACCESS_AUDIENCE?:string
   LOCAL_FIXTURES?:string
+  FOLIO_AUTH?:string
+  FOLIO_AUTH_SECRET?:string
+  GOOGLE_CLIENT_ID?:string
+  GOOGLE_CLIENT_SECRET?:string
 }
-export type Session=Scope & {csrf:string,local:boolean,authenticatedAt?:number,proofDigest?:string}
+export type Session=Scope & {csrf:string,local:boolean,signIn?:'folio',authenticatedAt?:number,proofDigest?:string}
 const denied=()=>new ApiError(403,'denied','Access denied. Check your invitation.')
 const expired=()=>new ApiError(401,'signin','Sign in again.')
 export function localOnly(origin:string,b:Bindings,dev:boolean){
@@ -46,7 +50,12 @@ export async function admit(request:Request,b:Bindings,dev:boolean,fixtureKeys?:
  const origin=new URL(request.url).origin
  const local=localOnly(origin,b,dev)
  if(!local&&(!origin.startsWith('https://')||origin!==b.STUDIO_ORIGIN))throw denied()
- const {proof,...id}=await verified(request,b,local,dev?fixtureKeys:undefined)
+ return admitIdentity(request,b,await verified(request,b,local,dev?fixtureKeys:undefined),local)
+}
+export async function admitIdentity(request:Request,b:Bindings,
+ identity:{actor:string,email:string,issuer:string,proof:string,authenticatedAt?:number},local:boolean):Promise<Session>{
+ const origin=new URL(request.url).origin
+ const {proof,...id}=identity
  const csrf=await digest('folio-write:'+proof)
  if(!['GET','HEAD'].includes(request.method)&&
     (request.headers.get('Origin')!==origin||request.headers.get('X-Folio-CSRF')!==csrf))throw denied()

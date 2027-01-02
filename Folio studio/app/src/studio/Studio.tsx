@@ -157,14 +157,23 @@ export default function Studio() {
       document.removeEventListener('visibilitychange',recheck)
     }
   },[])
-  function signOut(){
-    const local=owner.current?.local
+  async function signOut(){
+    const session=owner.current
+    if(session?.signIn==='folio'){
+      try{
+        await request('auth/sign-out',{method:'POST'})
+      }catch{
+        alert('Could not sign out. Try again when connected.')
+        return
+      }
+    }
+    const local=session?.local
     clear()
     if(local) document.cookie='folio-local=; Max-Age=0; Path=/; SameSite=Strict'
     const channel=new BroadcastChannel('folio.session')
     channel.postMessage('signed-out')
     channel.close()
-    location.replace(local?'/':'/cdn-cgi/access/logout')
+    location.replace(session?.signIn==='folio'?'/login':local?'/':'/cdn-cgi/access/logout')
   }
 
   function completedClosure(){

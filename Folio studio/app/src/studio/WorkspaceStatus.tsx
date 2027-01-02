@@ -19,7 +19,7 @@ export function WorkspaceStatus({session,outbox,backup,closed,close}:{session:Se
  const [challenge,setChallenge]=useState<Challenge>(),[fresh,setFresh]=useState(false),[ack,setAck]=useState(false),[phrase,setPhrase]=useState('')
  const [closing,setClosing]=useState(false),[verifiedClosed,setVerifiedClosed]=useState(false)
  const [diagnostics,setDiagnostics]=useState(false)
- const allowed=!session.local||['C','R'].includes(session.accountId)
+ const allowed=session.signIn!=='folio'&&(!session.local||['C','R'].includes(session.accountId))
  const cursors=useRef<Record<string,string|undefined>>({})
  useEffect(()=>{dialog.current!.showModal();void load()},[])
  async function run(action:()=>Promise<void>){
@@ -80,7 +80,7 @@ export function WorkspaceStatus({session,outbox,backup,closed,close}:{session:Se
    {diagnostics&&<><label>Support details<textarea aria-label="Support details" readOnly rows={10} value={detail}/></label><button onClick={()=>void copyDetails()}>Copy support details</button></>}
    <h3>Close workspace</h3>
    <p>Closing revokes access immediately and schedules controlled removal after 30 days. Keep your backups first. Downloaded files, disconnected devices and provider backups remain outside this operation.</p>
-   {!allowed&&<p>Closure is disabled for the protected local A/B fixtures.</p>}
+   {!allowed&&<p>{session.signIn==='folio'?'This sign-in method cannot verify the fresh authentication required for closure.':'Closure is disabled for the protected local A/B fixtures.'}</p>}
    {!closing?<button disabled={busy||!allowed} onClick={()=>void begin()}>Review workspace closure</button>:<>
     <p>Closure verification expires at {new Date(challenge!.expiresAt).toLocaleTimeString()}. Nothing has been removed.</p>
     {challenge?.requiresSignIn&&<p>Sign out and sign in freshly in another tab, then verify here. The server refuses closure without fresh authentication evidence. <a href="/cdn-cgi/access/logout" target="_blank" rel="noreferrer">Open sign-in reset</a></p>}

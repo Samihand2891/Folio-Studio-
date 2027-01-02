@@ -14,7 +14,7 @@ import {prepareProposals} from '../src/server/storage/mcpProposals'
 import {issuer,studioOrigin} from '../src/server/services/mcpOAuth'
 import type {Bindings} from '../src/server/services/session'
 
-async function certificate(){
+export async function certificate(){
   const folder=await mkdtemp(join(tmpdir(),'folio-oauth-'))
   try{
     await promisify(execFile)('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','1',
